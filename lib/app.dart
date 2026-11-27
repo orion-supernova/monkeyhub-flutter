@@ -60,6 +60,7 @@ import 'data/matches_store.dart';
 import 'fight/view/fight_online_screen.dart';
 import 'data/records_store.dart';
 import 'data/settings_store.dart';
+import 'l10n/app_language.dart';
 import 'diagnostics/device_report.dart';
 import 'diagnostics/diag_buffer.dart';
 import 'diagnostics/diag_log.dart';
@@ -2193,7 +2194,12 @@ class _MonkeyHubAppState extends State<MonkeyHubApp>
             // Portuguese apart from European) — Locale(languageCode,
             // countryCode) needs those passed separately, not concatenated
             // into one string, so split on the underscore.
+            //
+            // Only where the app owns the language. On iOS and Android 13+ the
+            // OS per-app language is the one setting, and Flutter's platform
+            // locale already reflects it (see AppLanguage).
             locale: () {
+              if (!AppLanguage.instance.usesStoredOverride) return null;
               final code = SettingsStore.instance.localeCode;
               if (code == null) return null;
               final parts = code.split('_');

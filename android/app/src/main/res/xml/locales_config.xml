@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The languages Android 13+ offers under Settings > Apps > MonkeyHub >
+     Language. Must match AppLocalizations.supportedLocales (lib/l10n/*.arb). -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="tr" />
+    <locale android:name="es" />
+    <locale android:name="fr" />
+    <locale android:name="pt" />
+    <locale android:name="pt-BR" />
+    <locale android:name="sv" />
+    <locale android:name="ar" />
+    <locale android:name="zh" />
+    <locale android:name="hi" />
+    <locale android:name="ko" />
+    <locale android:name="ja" />
+</locale-config>

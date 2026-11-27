@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/settings_store.dart';
+import '../l10n/app_language.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/ios_kit.dart';
 import '../widgets/settings_pickers.dart';
@@ -9,12 +10,22 @@ import '../widgets/settings_pickers.dart';
 /// every language the app ships, as one checked list — iOS's own Language
 /// page.
 ///
-/// [SettingsStore.localeCode] is null for "follow the system language" —
-/// picking English or Turkish here pins the app regardless of the device,
-/// which matters on a shared family handset where members read different
-/// languages.
+/// Null is "follow the system language"; picking English or Turkish pins the
+/// app regardless of the device. Where that pin is stored depends on
+/// [AppLanguage.owner]: Android 13+ writes the system per-app language (so
+/// Android's own Settings page shows the same choice), elsewhere
+/// [SettingsStore.localeCode]. Never shown on iOS, where the Language row
+/// opens the Settings app instead.
 class LanguageScreen extends StatelessWidget {
   const LanguageScreen({super.key});
+
+  /// The autonym for [code], or null for an unknown one.
+  static String? nameFor(AppLocalizations l10n, String? code) {
+    for (final (c, name) in _languages(l10n)) {
+      if (c == code) return name;
+    }
+    return null;
+  }
 
   /// (locale code, autonym) for every language the app ships. Each name is
   /// written in its own language, the way iOS lists them — someone looking for
@@ -36,14 +47,21 @@ class LanguageScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = AppLanguage.instance;
+    final system = lang.owner == LanguageOwner.androidSystem;
     return AnimatedBuilder(
-      animation: SettingsStore.instance,
+      animation: Listenable.merge([SettingsStore.instance, lang.androidCode]),
       builder: (context, _) {
         final l10n = AppLocalizations.of(context);
-        final current = SettingsStore.instance.localeCode;
+        final current =
+            system ? lang.androidCode.value : SettingsStore.instance.localeCode;
         void set(String? code) {
           pickFeedback();
-          SettingsStore.instance.setLocaleCode(code);
+          if (system) {
+            lang.setAndroid(code);
+          } else {
+            SettingsStore.instance.setLocaleCode(code);
+          }
         }
 
         return SettingsPage(

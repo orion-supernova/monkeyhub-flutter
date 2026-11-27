@@ -17,6 +17,7 @@ import 'companions/brain_manager.dart';
 import 'companions/device_capability.dart';
 import 'data/linux_secure_storage.dart';
 import 'data/settings_store.dart';
+import 'l10n/app_language.dart';
 import 'diagnostics/diag_boot.dart';
 import 'media/storage/data_usage_store.dart';
 import 'media/storage/media_ledger.dart';
@@ -152,6 +153,10 @@ Future<void> main() async {
     // What the vibration motor can do, asked once, so the first haptic ramp
     // already knows its tier.
     HapticTick.load(),
+    // Which side owns the display language (iOS Settings, Android's
+    // per-app language, or the in-app picker), so the first frame's locale
+    // comes from the right one.
+    AppLanguage.instance.load(),
   ]);
 
   // Strictly AFTER dotenv, and strictly before runApp. After, because a store

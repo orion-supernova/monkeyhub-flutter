@@ -65,6 +65,7 @@
     <application
         android:label="MonkeyHub"
         android:name="${applicationName}"
+        android:localeConfig="@xml/locales_config"
         android:icon="@mipmap/ic_launcher">
         <!-- AdMob app id: rewarded ads pay bananas (docs/design/rewarded-ads.md). -->
         <meta-data

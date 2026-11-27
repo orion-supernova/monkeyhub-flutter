@@ -14,6 +14,7 @@ import '../companions/brain_manager.dart';
 import '../companions/companion.dart';
 import '../data/chat_folder_store.dart';
 import '../data/settings_store.dart';
+import '../l10n/app_language.dart';
 import '../widgets/app_toast.dart';
 import 'navigation/scroll_memory.dart';
 import '../data/ui_selection_store.dart';
@@ -302,34 +303,26 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   String get _languageLabel {
     final l10n = AppLocalizations.of(context);
-    switch (SettingsStore.instance.localeCode) {
-      case 'en':
-        return l10n.languageValueEnglish;
-      case 'tr':
-        return l10n.languageValueTurkish;
-      case 'es':
-        return l10n.languageValueSpanish;
-      case 'fr':
-        return l10n.languageValueFrench;
-      case 'pt':
-        return l10n.languageValuePortuguese;
-      case 'pt_BR':
-        return l10n.languageValuePortugueseBrazil;
-      case 'sv':
-        return l10n.languageValueSwedish;
-      case 'ar':
-        return l10n.languageValueArabic;
-      case 'zh':
-        return l10n.languageValueChinese;
-      case 'hi':
-        return l10n.languageValueHindi;
-      case 'ko':
-        return l10n.languageValueKorean;
-      case 'ja':
-        return l10n.languageValueJapanese;
-      default:
-        return l10n.languageValueSystem;
+    final lang = AppLanguage.instance;
+    final code = switch (lang.owner) {
+      // The app keeps no copy on iOS: show what it actually resolved to.
+      LanguageOwner.iosSettings => AppLanguage.resolvedCode(context),
+      LanguageOwner.androidSystem => lang.androidCode.value,
+      LanguageOwner.inApp => SettingsStore.instance.localeCode,
+    };
+    return LanguageScreen.nameFor(l10n, code) ??
+        LanguageScreen.nameFor(l10n, code?.split('_').first) ??
+        l10n.languageValueSystem;
+  }
+
+  /// iOS hands language to the Settings app (the only place that also
+  /// translates CallKit and other system UI); everywhere else, our picker.
+  void _openLanguage() {
+    if (AppLanguage.instance.owner == LanguageOwner.iosSettings) {
+      AppLanguage.instance.openIosSettings();
+      return;
     }
+    _open('language', (_) => const LanguageScreen());
   }
 
   String get _bubbleStyleLabel {
@@ -625,7 +618,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   title: l10n.settingsHubLanguage,
                   value: _languageLabel,
                   selected: _isOpen('language'),
-                  onTap: () => _open('language', (_) => const LanguageScreen()),
+                  onTap: _openLanguage,
                 ),
                 // Nothing is cached to disk on the web, so there is nothing
                 // there for this page to measure or clear.
@@ -1075,7 +1068,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           tone: TileTone.blue,
           kw: l10n.settingsSearchKwLanguage,
           enKw: en.settingsSearchKwLanguage,
-          onOpen: () => _open('language', (_) => const LanguageScreen())),
+          onOpen: _openLanguage),
       if (!kIsWeb)
         page('dataStorage',
             title: l10n.dataStorageTitle,

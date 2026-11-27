@@ -172,6 +172,8 @@ class MainActivity : FlutterActivity(), GamepadsCompatibleActivity {
         // daily game's clock stops on it.
         PhoneCallBridge.register(this, flutterEngine)
         MapsBridge.register(this, flutterEngine)
+        // monkeyhub/app_language — the system per-app language (Android 13+).
+        AppLanguageBridge.register(this, flutterEngine)
         // monkeyhub/continue_credential — "Continue as @name" through Google
         // Password Manager, so a second device of the account skips pairing.
         ContinueCredentialBridge.register(this, flutterEngine)
