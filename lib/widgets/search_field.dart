@@ -154,6 +154,8 @@ class SearchField extends StatefulWidget {
 
   /// Cancel leaving the screen — the search screen pops itself here. Given
   /// one, Cancel only unfocuses before calling it; without, Cancel clears.
+  /// It is also the screen's way out, so once shown it stays: losing focus
+  /// (a pushed room, a sheet) must not take the exit away with the keyboard.
   final VoidCallback? onCancel;
 
   /// Return on the keyboard (whose key reads "Search").
@@ -183,6 +185,7 @@ class _SearchFieldState extends State<SearchField> with RouteLanding {
 
   bool _asked = false;
   bool _focused = false;
+  bool _wasFocused = false;
   bool _traditional =
       FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
 
@@ -206,11 +209,15 @@ class _SearchFieldState extends State<SearchField> with RouteLanding {
     _listened?.removeListener(_onFocus);
     _listened = _node..addListener(_onFocus);
     _focused = _node.hasFocus;
+    _wasFocused = _wasFocused || _focused;
   }
 
   void _onFocus() {
     if (!mounted || _focused == _node.hasFocus) return;
-    setState(() => _focused = _node.hasFocus);
+    setState(() {
+      _focused = _node.hasFocus;
+      _wasFocused = _wasFocused || _focused;
+    });
   }
 
   void _onHighlightMode(FocusHighlightMode mode) {
@@ -284,7 +291,7 @@ class _SearchFieldState extends State<SearchField> with RouteLanding {
         Expanded(child: flown),
         _CancelSlot(
           controller: widget.controller!,
-          focused: _focused,
+          focused: _focused || (widget.onCancel != null && _wasFocused),
           onCancel: _cancel,
           compact: widget.compact,
         ),
@@ -510,7 +517,8 @@ class _SearchFieldState extends State<SearchField> with RouteLanding {
 }
 
 /// The search bar's trailing Cancel: slides in while the field is focused or
-/// holds text, slides out once it is neither. Instant under reduced motion.
+/// holds text, slides out once it is neither (a leaving Cancel stays, see
+/// [SearchField.onCancel]). Instant under reduced motion.
 class _CancelSlot extends StatelessWidget {
   const _CancelSlot({
     required this.controller,

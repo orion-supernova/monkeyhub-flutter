@@ -56,6 +56,10 @@ Future<void> enterPublicRoom(
     return;
   }
 
+  // Both sheets below cover the search field: drop its keyboard, and drop it
+  // for good so closing the sheet doesn't bring it back.
+  FocusManager.instance.primaryFocus?.unfocus();
+
   // Child gate first: no point previewing a room they can't enter yet.
   if (family?.isChild == true) {
     final uid = repo.userId;

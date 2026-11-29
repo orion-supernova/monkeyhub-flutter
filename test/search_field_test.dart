@@ -288,6 +288,37 @@ void main() {
       );
     });
 
+    testWidgets('a Cancel that leaves survives losing the keyboard', (
+      tester,
+    ) async {
+      // Open a room and swipe back: the field is no longer focused, and the
+      // way out of the search screen went with it.
+      final c = TextEditingController();
+      addTearDown(c.dispose);
+      var cancelled = 0;
+      await tester.pumpWidget(
+        host(
+          Scaffold(
+            body: SafeArea(
+              child: SearchField(
+                controller: c,
+                hintText: 'Search rooms',
+                onChanged: (_) {},
+                onCancel: () => cancelled++,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byType(TextField));
+      await tester.pumpAndSettle();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(CupertinoIcons.xmark));
+      expect(cancelled, 1);
+    });
+
     testWidgets('inside a sheet (showCancel: false) there is no Cancel', (
       tester,
     ) async {
