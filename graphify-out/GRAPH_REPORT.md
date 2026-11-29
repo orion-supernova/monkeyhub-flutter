@@ -1,16 +1,16 @@
-# Graph Report - monkeyhub  (2026-11-27)
+# Graph Report - monkeyhub  (2026-11-30)
 
 ## Corpus Check
-- 7976 files · ~9,408,312 words
+- 7976 files · ~9,408,480 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 160143 nodes · 224189 edges · 5811 communities (5377 shown, 434 thin omitted)
+- 160144 nodes · 224190 edges · 5790 communities (5357 shown, 433 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3195 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a5fb4e01`
+- Built from commit: `f48dadd4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2712,53 +2712,32 @@
 - [[_COMMUNITY_Community 5749|Community 5749]]
 - [[_COMMUNITY_Community 5750|Community 5750]]
 - [[_COMMUNITY_Community 5751|Community 5751]]
-- [[_COMMUNITY_Community 5752|Community 5752]]
-- [[_COMMUNITY_Community 5753|Community 5753]]
-- [[_COMMUNITY_Community 5754|Community 5754]]
-- [[_COMMUNITY_Community 5755|Community 5755]]
-- [[_COMMUNITY_Community 5756|Community 5756]]
-- [[_COMMUNITY_Community 5757|Community 5757]]
 - [[_COMMUNITY_Community 5758|Community 5758]]
 - [[_COMMUNITY_Community 5759|Community 5759]]
 - [[_COMMUNITY_Community 5760|Community 5760]]
 - [[_COMMUNITY_Community 5761|Community 5761]]
 - [[_COMMUNITY_Community 5762|Community 5762]]
-- [[_COMMUNITY_Community 5763|Community 5763]]
 - [[_COMMUNITY_Community 5764|Community 5764]]
-- [[_COMMUNITY_Community 5765|Community 5765]]
 - [[_COMMUNITY_Community 5766|Community 5766]]
 - [[_COMMUNITY_Community 5767|Community 5767]]
 - [[_COMMUNITY_Community 5768|Community 5768]]
-- [[_COMMUNITY_Community 5769|Community 5769]]
-- [[_COMMUNITY_Community 5770|Community 5770]]
 - [[_COMMUNITY_Community 5771|Community 5771]]
-- [[_COMMUNITY_Community 5772|Community 5772]]
 - [[_COMMUNITY_Community 5773|Community 5773]]
-- [[_COMMUNITY_Community 5774|Community 5774]]
-- [[_COMMUNITY_Community 5775|Community 5775]]
-- [[_COMMUNITY_Community 5776|Community 5776]]
 - [[_COMMUNITY_Community 5777|Community 5777]]
 - [[_COMMUNITY_Community 5778|Community 5778]]
 - [[_COMMUNITY_Community 5779|Community 5779]]
 - [[_COMMUNITY_Community 5780|Community 5780]]
-- [[_COMMUNITY_Community 5781|Community 5781]]
-- [[_COMMUNITY_Community 5782|Community 5782]]
 - [[_COMMUNITY_Community 5783|Community 5783]]
-- [[_COMMUNITY_Community 5784|Community 5784]]
 - [[_COMMUNITY_Community 5785|Community 5785]]
 - [[_COMMUNITY_Community 5786|Community 5786]]
 - [[_COMMUNITY_Community 5787|Community 5787]]
 - [[_COMMUNITY_Community 5788|Community 5788]]
-- [[_COMMUNITY_Community 5789|Community 5789]]
-- [[_COMMUNITY_Community 5790|Community 5790]]
 - [[_COMMUNITY_Community 5791|Community 5791]]
 - [[_COMMUNITY_Community 5792|Community 5792]]
 - [[_COMMUNITY_Community 5793|Community 5793]]
-- [[_COMMUNITY_Community 5794|Community 5794]]
 - [[_COMMUNITY_Community 5795|Community 5795]]
 - [[_COMMUNITY_Community 5796|Community 5796]]
 - [[_COMMUNITY_Community 5797|Community 5797]]
-- [[_COMMUNITY_Community 5810|Community 5810]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `Foundation` - 1388 edges
@@ -2773,8 +2752,6 @@
 10. `_` - 187 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AppDelegate` --calls--> `CXProviderConfiguration`  [INFERRED]
-  ios/Runner/AppDelegate.swift → third_party/flutter_callkit_incoming/ios/flutter_callkit_incoming/Classes/SwiftFlutterCallkitIncomingPlugin.swift
 - `xor()` --references--> `T`  [INFERRED]
   ios/Pods/CryptoSwift/Sources/CryptoSwift/Utils.swift → backend/convex/partyMatches.test.ts
 - `StoreKit.Product.SubscriptionInfo.Status` --references--> `StoreKit`  [EXTRACTED]
@@ -2783,11 +2760,13 @@
   third_party/whisper_ggml/android/src/whisper/whisper.cpp/ggml/src/ggml-cpu/ggml-cpu-impl.h → ios/Pods/libwebp/sharpyuv/sharpyuv_gamma.c
 - `quantize_row_q8_0_ref()` --calls--> `Roundf()`  [INFERRED]
   third_party/whisper_ggml/android/src/whisper/whisper.cpp/ggml/src/ggml-quants.c → ios/Pods/libwebp/sharpyuv/sharpyuv_gamma.c
+- `quantize_row_q8_1_ref()` --calls--> `Roundf()`  [INFERRED]
+  third_party/whisper_ggml/android/src/whisper/whisper.cpp/ggml/src/ggml-quants.c → ios/Pods/libwebp/sharpyuv/sharpyuv_gamma.c
 
 ## Import Cycles
 - 1-file cycle: `third_party/convex_flutter/rust/src/lib.rs -> third_party/convex_flutter/rust/src/lib.rs`
 
-## Communities (5811 total, 434 thin omitted)
+## Communities (5790 total, 433 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.00
@@ -2839,15 +2818,15 @@ Nodes (4778): acctActionAccept, acctActionAddFriend, acctActionBlock, acctAction
 
 ### Community 12 - "Community 12"
 Cohesion: 0.01
-Nodes (255): _checkedFor, ensure, instance, RecoveryGate, reset, resetForTest, _running, auth_service.dart (+247 more)
+Nodes (321): _checkedFor, ensure, instance, RecoveryGate, reset, resetForTest, _running, auth_service.dart (+313 more)
 
 ### Community 13 - "Community 13"
 Cohesion: 0.01
-Nodes (309): ads/banana_store.dart, app.dart, candidate, deviceLoginUri, fromQuery, isDeviceLoginUri, _isRequestId, parseDeviceLoginRequestId (+301 more)
+Nodes (397): ads/banana_store.dart, app.dart, AlertSound, asset, inCall, loop, mime, auth/recovery_gate.dart (+389 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.01
-Nodes (222): activeSelectedColor, backgroundKey, borderRadius, build, _buildSegmentContent, _buildSegmentsFlex, _computeAlignmentForSegment, createState (+214 more)
+Nodes (322): Axis, ../../constants/glass_shadow.dart, axis, build, color, endIndent, GlassDivider, height (+314 more)
 
 ### Community 15 - "Community 15"
 Cohesion: 0.02
@@ -2855,11 +2834,11 @@ Nodes (103): accepts, _active, all, alt, ambient, appleModifiers, AppShortcuts, 
 
 ### Community 16 - "Community 16"
 Cohesion: 0.01
-Nodes (173): _ago, build, _calls, _deniz, desktop, _ece, _Layout, _List (+165 more)
+Nodes (159): candidate, deviceLoginUri, fromQuery, isDeviceLoginUri, _isRequestId, parseDeviceLoginRequestId, parts, trimmed (+151 more)
 
 ### Community 17 - "Community 17"
 Cohesion: 0.03
-Nodes (59): _HostState, _Host, CroppedImage, package:monkeyhub/widgets/detent_ruler.dart, package:monkeyhub/widgets/haptic_tick.dart, package:monkeyhub/widgets/message_life_picker.dart, package:monkeyhub/widgets/swipe_fork.dart, host (+51 more)
+Nodes (64): _HostState, _Host, CroppedImage, package:monkeyhub/data/ui_selection_store.dart, package:monkeyhub/widgets/detent_ruler.dart, package:monkeyhub/widgets/haptic_tick.dart, package:monkeyhub/widgets/message_life_picker.dart, package:monkeyhub/widgets/swipe_fork.dart (+56 more)
 
 ### Community 18 - "Community 18"
 Cohesion: 0.01
@@ -2871,7 +2850,7 @@ Nodes (66): active, brightness, _buffers, build, _calm, capacity, _clock, color 
 
 ### Community 20 - "Community 20"
 Cohesion: 0.00
-Nodes (325): PodsDummy_background_downloader, PodsDummy_camera_avfoundation, PodsDummy_camera_desktop, PodsDummy_CryptoSwift, PodsDummy_file_selector_ios, PodsDummy_file_selector_macos, PodsDummy_flutter_callkit_incoming, PodsDummy_flutter_custom_tabs_ios (+317 more)
+Nodes (662): PodsDummy_background_downloader, PodsDummy_camera_avfoundation, PodsDummy_camera_desktop, CryptoKit, PodsDummy_CryptoSwift, PodsDummy_file_selector_ios, PodsDummy_file_selector_macos, PodsDummy_flutter_callkit_incoming (+654 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.00
@@ -2882,40 +2861,40 @@ Cohesion: 0.02
 Nodes (225): badgeTotalFor(), pendingBadgePart(), unreadBadgePart(), unreadForRoom(), openCallMessage(), assertChildMayReach(), assertChildMayUseRoom(), assertChildPolicy() (+217 more)
 
 ### Community 23 - "Community 23"
-Cohesion: 0.02
-Nodes (132): Bool, CGFloat, Checksum, ColorHex, ColorInfo, Badge, BadgeStyle, edgeToEdge (+124 more)
+Cohesion: 0.01
+Nodes (155): composer_capture.dart, composer_format_toolbar.dart, composer_keys.dart, ../data/mention_session.dart, MentionSession, haptic_ramp.dart, build, child (+147 more)
 
 ### Community 24 - "Community 24"
 Cohesion: 0.01
-Nodes (340): ggml_abort_callback_t, ggml_custom1_op_t, ggml_custom2_op_t, ggml_custom3_op_t, ggml_custom_op_t, ggml_abs(), ggml_abs_inplace(), ggml_acc() (+332 more)
+Nodes (341): ggml_custom1_op_t, ggml_custom2_op_t, ggml_custom3_op_t, ggml_custom_op_t, ggml_abs(), ggml_abs_inplace(), ggml_acc(), ggml_acc_impl() (+333 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.02
-Nodes (280): Active, ConvexBackend, Subscription, CallApi, ChatApi, ChatRepository, _FakeApi, _Api (+272 more)
+Cohesion: 0.03
+Nodes (59): _actions, addListener, alone, api, cancel, capabilitiesFor, _ChatApi, consumeSignals (+51 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.02
-Nodes (124): empty_state.dart, quick_actions.dart, 16, accessory, action, actionLabel, actions, actionSemanticLabel (+116 more)
+Cohesion: 0.01
+Nodes (182): ClampingScrollPhysics, DraggableScrollableNotification, empty_state.dart, _ExpandFirstScrollPhysics, quick_actions.dart, ScrollEndNotification, ScrollMetricsNotification, 16 (+174 more)
 
 ### Community 27 - "Community 27"
 Cohesion: 0.02
-Nodes (91): _actualScale, _animateTo, _area, _attach, build, canZoom, child, _clamping (+83 more)
+Nodes (93): _actualScale, _animateTo, _area, _attach, build, canZoom, child, _clamping (+85 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.01
-Nodes (227): BuildContext, ChatApi get, ProfileContext, addListener, archivedRooms, capabilitiesFor, _list, main (+219 more)
+Cohesion: 0.02
+Nodes (129): ChatApi get, addListener, _Api, archivedRooms, capabilitiesFor, _list, main, messagesFor (+121 more)
 
 ### Community 29 - "Community 29"
-Cohesion: 0.01
-Nodes (137): _m, main, _now, _c, _fixture, main, _moment, _now (+129 more)
+Cohesion: 0.02
+Nodes (97): _m, main, _now, _c, _fixture, main, _moment, _now (+89 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.02
-Nodes (85): adaptive_page_body.dart, _appSources, attachAppCalls, ChangeNotifier, _channel, ensureListening, instance, _listening (+77 more)
+Cohesion: 0.01
+Nodes (170): adaptive_page_body.dart, CallEvent get, CallPhase get, _appSources, attachAppCalls, ChangeNotifier, _channel, ensureListening (+162 more)
 
 ### Community 31 - "Community 31"
-Cohesion: 0.03
-Nodes (68): _frames, FrameWatch, install, _installed, instance, _jank, _jankMicros, _onTimings (+60 more)
+Cohesion: 0.01
+Nodes (154): Animation, AnimationLocalListenersMixin, AnimationLocalStatusListenersMixin, ../keyboard/viewer_keys.dart, review_route.dart, _animCtrl, _animTween, aspectRatio (+146 more)
 
 ### Community 32 - "Community 32"
 Cohesion: 0.01
@@ -2923,15 +2902,11 @@ Nodes (226): _, acceptTerms, accountType, addChecklistItem, addGuardian, addReac
 
 ### Community 33 - "Community 33"
 Cohesion: 0.00
-Nodes (443): account_kit.dart, auto_download_gate.dart, challenge_bubble.dart, CopySelectionTextIntent, ../data/spoiler_store.dart, DismissIntent, DoubleTapGestureRecognizer, Duration? countdown,
-
-  
-  
-  bool (+435 more)
+Nodes (439): account_kit.dart, auto_download_gate.dart, BorderRadius, challenge_bubble.dart, CopySelectionTextIntent, ../data/spoiler_store.dart, DocumentPreviewKind get, DoubleTapGestureRecognizer (+431 more)
 
 ### Community 34 - "Community 34"
-Cohesion: 0.01
-Nodes (145): BorderRadius, map_app_picker.dart, ../media/storage/auto_download.dart, ../media/storage/network_kind.dart, photo_mosaic.dart, ../screens/location_map_screen.dart, ../screens/media_pager_screen.dart, AutoDownloadGate (+137 more)
+Cohesion: 0.03
+Nodes (75): HorizontalDragGestureRecognizer, photo_mosaic.dart, ../screens/media_pager_screen.dart, _RubRecognizer, addAllowedPointer, _anchorFor, _anchors, api (+67 more)
 
 ### Community 35 - "Community 35"
 Cohesion: 0.01
@@ -2955,7 +2930,7 @@ Nodes (219): listForRoom, save, unsave, endLiveCallsInRoom(), childPolicyOfUser(
 
 ### Community 40 - "Community 40"
 Cohesion: 0.01
-Nodes (178): RubField, Rate, Uint16List, Uint8List live, sparkle, arrived,, VeilModel get, addAllowedPointer, _addDisc, adopt (+170 more)
+Nodes (173): Uint16List, Uint8List live, sparkle, arrived,, VeilModel get, addAllowedPointer, _addDisc, adopt, alive, _any (+165 more)
 
 ### Community 41 - "Community 41"
 Cohesion: 0.01
@@ -2975,27 +2950,27 @@ Nodes (308): AppearanceMode get, auto,
 
 ### Community 44 - "Community 44"
 Cohesion: 0.01
-Nodes (231): ../../backend/call_log_api.dart, ../call_stats_monitor.dart, add, bucket, CallQualityRecorder, cap, _defaultReporter, _done (+223 more)
+Nodes (214): _acceptedNatively, acceptIncoming, _acceptingCallId, _acceptWatchdog, _ackNativeDismissed, _activateSlots, _activeCallRaw, _activeCallSub (+206 more)
 
 ### Community 45 - "Community 45"
 Cohesion: 0.01
-Nodes (236): ../../backend/call_api.dart, ../backend/signaling_status.dart, call_config.dart, call_quality_report.dart, call_recovery.dart, CallMediaKind get, _ackNativeDismissed, _activateSlots (+228 more)
+Nodes (210): ../backend/signaling_status.dart, call_config.dart, call_quality_report.dart, call_recovery.dart, CallMediaKind get, _ackNativeDismissed, _activateSlots, _activeVideoSlots (+202 more)
 
 ### Community 46 - "Community 46"
 Cohesion: 0.01
-Nodes (467): dart:convert, dart:io, day, fixtures, _m, main, _moments, _now (+459 more)
+Nodes (458): dart:convert, dart:io, day, fixtures, _m, main, _moments, _now (+450 more)
 
 ### Community 47 - "Community 47"
 Cohesion: 0.02
 Nodes (125): package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart, bool, dco_decode_AnyhowException, dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAuthHandle, dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCallbackSubscriber, dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCallbackSubscriberDartFn, dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMobileConvexClient, dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubscriptionHandle (+117 more)
 
 ### Community 48 - "Community 48"
-Cohesion: 0.01
-Nodes (347): ../chat_games/game_art_state.dart, ../chat_games/monkey_avatar.dart, daily_game_screens.dart, DailyBoards, ../data/challenges_store.dart, ../data/games_store.dart, accent, attempt (+339 more)
+Cohesion: 0.00
+Nodes (715): AnimationController, ../chat_games/game_art_state.dart, ../chat_games/monkey_avatar.dart, Variant, aes128, aes192, aes256, AES (+707 more)
 
 ### Community 49 - "Community 49"
 Cohesion: 0.01
-Nodes (211): glass_text_field.dart, build, child, crossAxisAlignment, errorText, GlassFormField, helperText, label (+203 more)
+Nodes (220): glass_text_field.dart, build, child, crossAxisAlignment, errorText, GlassFormField, helperText, label (+212 more)
 
 ### Community 50 - "Community 50"
 Cohesion: 0.06
@@ -3003,11 +2978,11 @@ Nodes (36): CandidatePairChangeEvent, DtmfSender, IceCandidate, MediaType, RTCSt
 
 ### Community 51 - "Community 51"
 Cohesion: 0.01
-Nodes (453): Codable, Equatable, FeatureEvent, HTTPResponseBody, CheckpointEvent, hit, Feature, CustomerCenterConfigData.HelpPath.PathType (+445 more)
+Nodes (624): Codable, Equatable, FeatureEvent, HTTPResponseBody, CheckpointResolutionReason, CheckpointEvent, CheckpointEvent.Data, hit (+616 more)
 
 ### Community 52 - "Community 52"
 Cohesion: 0.07
-Nodes (64): AllocateBuffer(), CheckDecBuffer(), IsValidColorspace(), WebPAllocateDecBuffer(), WebPAvoidSlowMemory(), WebPCopyDecBuffer(), WebPCopyDecBufferPixels(), WebPFlipBuffer() (+56 more)
+Nodes (67): AllocateBuffer(), CheckDecBuffer(), IsValidColorspace(), WebPAllocateDecBuffer(), WebPAvoidSlowMemory(), WebPCopyDecBuffer(), WebPCopyDecBufferPixels(), WebPFlipBuffer() (+59 more)
 
 ### Community 53 - "Community 53"
 Cohesion: 0.02
@@ -3020,15 +2995,15 @@ Nodes (77): AdTracker, AsyncStream, Atomic, Attribution, AttributionFetcher, Att
 
 ### Community 55 - "Community 55"
 Cohesion: 0.01
-Nodes (259): camera_editor_screen.dart, camera_screen.dart, diag_export.dart, ../diagnostics/diag_buffer.dart, _, buildBody, ../diagnostics/problem_report.dart, formatFacts (+251 more)
+Nodes (364): authErrorMessages, has, humanizeAuthError, limit, message, next, s, SuspendedDeleteNext (+356 more)
 
 ### Community 56 - "Community 56"
 Cohesion: 0.05
-Nodes (123): WebPChunk, WebPData, WebPMux, WebPMuxAnimParams, WebPMuxError, WebPMuxFrameInfo, WebPMuxImage, WEBP_INLINE (+115 more)
+Nodes (119): WebPChunk, WebPData, WebPMux, WebPMuxAnimParams, WebPMuxError, WebPMuxFrameInfo, WebPMuxImage, WEBP_INLINE (+111 more)
 
 ### Community 57 - "Community 57"
 Cohesion: 0.03
-Nodes (79): CallAudioOutputKind? get, addTrack, _android, androidRoutesFrom, _applyIosSnapshot, attach, _attached, _bump (+71 more)
+Nodes (78): CallAudioOutputKind? get, addTrack, _android, _applyIosSnapshot, attach, _attached, _bump, callAudioButtonLook (+70 more)
 
 ### Community 58 - "Community 58"
 Cohesion: 0.02
@@ -3036,7 +3011,7 @@ Nodes (95): FakeRtpReceiver get, FakeRtpSender get, active, addCandidate, addedS
 
 ### Community 59 - "Community 59"
 Cohesion: 0.01
-Nodes (274): anchored_scroll.dart, chat_composer.dart, chat_pane.dart, ChatMessage? get, companion_install_sheet.dart, ../composer/capture_machine.dart, composer_reply_card.dart, ComposerCapture get (+266 more)
+Nodes (289): anchored_scroll.dart, chat_composer.dart, chat_pane.dart, ChatMessage? get, companion_install_sheet.dart, ../composer/capture_machine.dart, composer_reply_card.dart, ComposerCapture get (+281 more)
 
 ### Community 60 - "Community 60"
 Cohesion: 0.06
@@ -3044,11 +3019,11 @@ Nodes (103): pb_field_iter_t, pb_field_t, pb_byte_t, pb_extension_t, pb_field_it
 
 ### Community 61 - "Community 61"
 Cohesion: 0.05
-Nodes (114): AccumulateHCode(), AllocateAndInitRescaler(), AllocateInternalBuffers32b(), AllocateInternalBuffers8b(), AlphaApplyFilter(), ApplyInverseTransforms(), BuildPackedTable(), ClearMetadata() (+106 more)
+Nodes (103): AccumulateHCode(), AllocateAndInitRescaler(), AllocateInternalBuffers32b(), AllocateInternalBuffers8b(), AlphaApplyFilter(), ApplyInverseTransforms(), BuildPackedTable(), ClearMetadata() (+95 more)
 
 ### Community 62 - "Community 62"
 Cohesion: 0.02
-Nodes (125): glass_theme.dart, glass_theme_data.dart, glass_theme_settings.dart, GlassWarmUpMode, globalSettings, initialize, LiquidGlassWidgets, respectSystemAccessibility (+117 more)
+Nodes (116): OverlayState?, _Shown, static final _ToastHost, _StripButton, _Toast, _, accent, _act (+108 more)
 
 ### Community 63 - "Community 63"
 Cohesion: 0.10
@@ -3056,7 +3031,7 @@ Nodes (19): Atomic, Bool, DiagnosticsTrackerType, Int, OperationDispatcher, Sand
 
 ### Community 64 - "Community 64"
 Cohesion: 0.01
-Nodes (214): _AspectPreset get, CroppedImage get, ../media/editor_geometry.dart, accent, accentInk, _activeHandle, add, _addFromLibrary (+206 more)
+Nodes (221): _AspectPreset get, CroppedImage get, ../media/editor_geometry.dart, accent, accentInk, _activeHandle, add, _addFromLibrary (+213 more)
 
 ### Community 65 - "Community 65"
 Cohesion: 0.01
@@ -3064,27 +3039,27 @@ Nodes (222): audio_message.dart, capture_bloom.dart, capture_review.dart, ../com
 
 ### Community 66 - "Community 66"
 Cohesion: 0.00
-Nodes (635): action_buttons.dart, app_spinner.dart, brand_icon_canvas.dart, badge, build, _Check, color, icon (+627 more)
+Nodes (643): action_buttons.dart, app_spinner.dart, brand_icon_canvas.dart, call_button.dart, _activate, build, _busy, _button (+635 more)
 
 ### Community 67 - "Community 67"
 Cohesion: 0.01
-Nodes (139): CameraReviewer, CameraValue, FlashMode, ../media/preview_luminance.dart, allowVideo, _applyBoost, _availableCameras, batch (+131 more)
+Nodes (153): CameraReviewer, CameraValue, FlashMode, ../media/preview_luminance.dart, allowVideo, _applyBoost, _availableCameras, batch (+145 more)
 
 ### Community 68 - "Community 68"
 Cohesion: 0.01
-Nodes (288): ../data/room_filter.dart, RoomFacet, RoomFacetCounts, diag_collapse.dart, diag_palette.dart, DiagFilter, diagnostics/diag_collapse.dart, build (+280 more)
+Nodes (146): ../data/room_filter.dart, RoomFacet, RoomFacetCounts, _block, build, _check, ControlsLabScreen, _ControlsLabScreenState (+138 more)
 
 ### Community 69 - "Community 69"
 Cohesion: 0.02
-Nodes (139): FightCamera, follow, groundY, originX, scale, toScreen, boom_art.dart, bruno_art.dart (+131 more)
+Nodes (126): _alt, altPalette, anim, _belly, _belt, _BoomCol, _cap, dims (+118 more)
 
 ### Community 70 - "Community 70"
 Cohesion: 0.03
-Nodes (149): AllocateMemory(), CheckMode(), Copy32b(), Dither8x8(), DitherRow(), DoFilter(), DoTransform(), DoUVTransform() (+141 more)
+Nodes (163): AllocateAlphaPlane(), ALPHDecode(), ALPHDelete(), ALPHInit(), ALPHNew(), VP8DecompressAlphaRows(), WebPDeallocateAlphaMemory(), AllocateMemory() (+155 more)
 
 ### Community 71 - "Community 71"
 Cohesion: 0.02
-Nodes (178): ggml_log_level, decode_utf8(), dft(), fft(), get_signal_energy(), log_mel_spectrogram(), log_mel_spectrogram_worker_thread(), map_processed_to_original_time() (+170 more)
+Nodes (187): ggml_backend_tensor_set(), aheads_masks_free(), aheads_masks_init(), aheads_masks_nbytes(), byteswap(), byteswap_tensor(), byteswap_tensor_data(), cs_to_samples() (+179 more)
 
 ### Community 72 - "Community 72"
 Cohesion: 0.02
@@ -3096,51 +3071,51 @@ Nodes (107): GTMSessionFetcher, -beginFetchForRetry, -completionHandlerWithTarge
 
 ### Community 74 - "Community 74"
 Cohesion: 0.05
-Nodes (113): Candidate, WebPConfigInitInternal(), WebPConfigLosslessPreset(), WebPValidateConfig(), DummyWriter(), Encode(), WebPMemoryWrite(), WebPMemoryWriterClear() (+105 more)
+Nodes (99): Candidate, WebPConfigInitInternal(), WebPConfigLosslessPreset(), WebPValidateConfig(), WebPMemoryWriterClear(), WebPMemoryWriterInit(), EncodedFrame, FrameRectangle (+91 more)
 
 ### Community 75 - "Community 75"
 Cohesion: 0.03
-Nodes (175): quantize_row_q8_K(), block_iq1_m, block_iq1_s, block_iq2_s, block_iq2_xs, block_iq2_xxs, block_iq3_s, block_iq3_xxs (+167 more)
+Nodes (166): block_iq1_m, block_iq1_s, block_iq2_s, block_iq2_xs, block_iq2_xxs, block_iq3_s, block_iq3_xxs, block_nvfp4 (+158 more)
 
 ### Community 76 - "Community 76"
-Cohesion: 0.09
-Nodes (19): Calendar, DateStandardizer, HeartbeatController, HeartbeatStorageProtocol, HeartbeatStorageProtocol, Date, HeartbeatsPayload, Int (+11 more)
+Cohesion: 0.21
+Nodes (8): DateStandardizer, HeartbeatController, HeartbeatStorageProtocol, HeartbeatStorageProtocol, Date, HeartbeatsPayload, Int, String
 
 ### Community 77 - "Community 77"
-Cohesion: 0.02
-Nodes (118): alert_burst.dart, AlertBurst, ../audio/alert_sounds.dart, banner_avatar_files_io.dart, banner_composer.dart, DBusRemoteObject?, FlutterLocalNotificationsWindows, linux_notifier.dart (+110 more)
+Cohesion: 0.03
+Nodes (64): banner_avatar_files_io.dart, banner_composer.dart, DBusRemoteObject?, FlutterLocalNotificationsWindows, package:dbus/dbus.dart, package:flutter_local_notifications_windows/flutter_local_notifications_windows.dart, DesktopBannerSink, _broken (+56 more)
 
 ### Community 78 - "Community 78"
 Cohesion: 0.01
-Nodes (289): ../data/emoji_search_index.dart, ../data/emoji_set_full.dart, desktop_scroll.dart, expression_media.dart, expression_sheet.dart, ExpressionPanel, api, build (+281 more)
+Nodes (418): _Arrow, ../data/emoji_search_index.dart, ../data/emoji_set_full.dart, desktop_scroll.dart, expression_media.dart, expression_sheet.dart, ExpressionPanel, api (+410 more)
 
 ### Community 79 - "Community 79"
-Cohesion: 0.01
-Nodes (139): _armUiTimers, _attempt, _backend, _backgroundedAt, backgroundRebuildThreshold, backoff, _backoffFor, backoffJitter (+131 more)
+Cohesion: 0.02
+Nodes (98): _armUiTimers, _attempt, _backend, _backgroundedAt, backgroundRebuildThreshold, backoff, _backoffFor, backoffJitter (+90 more)
 
 ### Community 80 - "Community 80"
 Cohesion: 0.04
 Nodes (58): ./android_params.dart, @JsonSerializable, ./call_event.dart, ./call_kit_params.dart, AndroidParams, android, appName, avatar (+50 more)
 
 ### Community 81 - "Community 81"
-Cohesion: 0.04
-Nodes (53): _alphaController, attach, _baseBlurRadius, _baseColor, _baseOpacity, _baseRadius, _baseSpreadRadius, build (+45 more)
+Cohesion: 0.03
+Nodes (67): _OutsideRectClipper, CustomClipper, _alphaController, attach, _baseBlurRadius, _baseColor, _baseOpacity, _baseRadius (+59 more)
 
 ### Community 82 - "Community 82"
 Cohesion: 0.00
-Nodes (775): ../ads/banana_pill.dart, ../ads/banana_sheet.dart, archived_chats_screen.dart, authErrorMessages, has, humanizeAuthError, limit, message (+767 more)
+Nodes (512): ../ads/banana_pill.dart, ../ads/banana_sheet.dart, archived_chats_screen.dart, ../backend/feed_api.dart, bubble_style_screen.dart, chat_folders_screen.dart, ../chat_games/bot_hub_screen.dart, chat_style_screen.dart (+504 more)
 
 ### Community 83 - "Community 83"
 Cohesion: 0.08
-Nodes (32): Loggable, Severity, Activity, ArrayList, BinaryMessenger, Boolean, ByteBuffer, Callback (+24 more)
+Nodes (32): AudioDeviceKind, Loggable, Severity, ArrayList, BinaryMessenger, Boolean, ByteBuffer, Callback (+24 more)
 
 ### Community 84 - "Community 84"
-Cohesion: 0.03
-Nodes (89): AVPlayerViewController, CLLocationManager, CLLocationManagerDelegate, set, CoreLocation, CXCall, CXCallObserver, CXCallObserverDelegate (+81 more)
+Cohesion: 0.06
+Nodes (35): CXProviderConfiguration, CXProviderDelegate, DocumentPreview, FlutterStreamHandler, Any, AnyHashable, CGFloat, CXProvider (+27 more)
 
 ### Community 85 - "Community 85"
 Cohesion: 0.02
-Nodes (84): bubble_shape.dart, accent, accentInk, accentSoft, along, _alphaFor, avatarGradient, background (+76 more)
+Nodes (85): bubble_shape.dart, accent, accentInk, accentSoft, along, _alphaFor, avatarGradient, background (+77 more)
 
 ### Community 86 - "Community 86"
 Cohesion: 0.01
@@ -3155,16 +3130,16 @@ Cohesion: 0.01
 Nodes (146): ADULT, NOW_YEAR, TODDLER, setUp(), signUp(), orphan(), signUp(), T (+138 more)
 
 ### Community 89 - "Community 89"
-Cohesion: 0.02
-Nodes (82): accent, accentInk, _accentLip, accentSoft, avatarGradient, _avatars, background, backgroundLayer (+74 more)
+Cohesion: 0.03
+Nodes (79): accent, accentInk, _accentLip, accentSoft, avatarGradient, _avatars, background, backgroundLayer (+71 more)
 
 ### Community 90 - "Community 90"
 Cohesion: 0.01
-Nodes (166): CompoundAnimation, MapStyle, OneSequenceGestureRecognizer, _addTrail, api, author, build, _card (+158 more)
+Nodes (164): CompoundAnimation, MapStyle, _addTrail, api, author, build, _card, _chrome (+156 more)
 
 ### Community 91 - "Community 91"
-Cohesion: 0.04
-Nodes (51): AVFAudio, CallKit, CallManager, CallkitIncomingAppDelegate, CallManager, EventCallbackHandler, FlutterCallkitIncomingPlugin, SwiftFlutterCallkitIncomingPlugin (+43 more)
+Cohesion: 0.07
+Nodes (32): CallManager, EventCallbackHandler, SwiftFlutterCallkitIncomingPlugin, CXAction, CXPlayDTMFCallAction, CXSetGroupCallAction, EventCallbackHandler, FlutterEventChannel (+24 more)
 
 ### Community 92 - "Community 92"
 Cohesion: 0.03
@@ -3172,27 +3147,27 @@ Nodes (76): _abandoned, _abandonSocket, action, args, authState, _authStateContr
 
 ### Community 93 - "Community 93"
 Cohesion: 0.02
-Nodes (89): AdaptiveTextSelectionToolbar, Opacity, package:monkeyhub/composer/capture_machine.dart, package:monkeyhub/data/mention_session.dart, package:monkeyhub/widgets/chat_composer.dart, package:monkeyhub/widgets/composer_capture.dart, package:monkeyhub/widgets/composer_format_toolbar.dart, package:monkeyhub/widgets/mention_picker.dart (+81 more)
+Nodes (103): FadeTransition, IgnorePointer, Opacity, package:monkeyhub/composer/capture_machine.dart, package:monkeyhub/screens/navigation/section_switcher.dart, package:monkeyhub/theme/glass_page_transitions.dart, package:monkeyhub/widgets/audio_message.dart, package:monkeyhub/widgets/chat_bottom_inset.dart (+95 more)
 
 ### Community 94 - "Community 94"
-Cohesion: 0.01
-Nodes (185): AgeBand?, _age, AgeBand, AgeGateLock, ageInYears, _AgeSheet, _AgeSheetState, api (+177 more)
+Cohesion: 0.02
+Nodes (132): boxFor, build, child, color, _counting, _countOff, createState, _DashedRing (+124 more)
 
 ### Community 95 - "Community 95"
 Cohesion: 0.02
 Nodes (87): at, host, main, mount, side, start, tapSquares, boardSize (+79 more)
 
 ### Community 96 - "Community 96"
-Cohesion: 0.01
-Nodes (176): _SolvedController, game_keypad.dart, game_scaffold.dart, ../games/futoshiki_board_art.dart, _boot, build, _cells, _counted (+168 more)
+Cohesion: 0.02
+Nodes (106): _androidUnit, available, _consent, _ensureInit, _init, _initOnce, instance, _iosUnit (+98 more)
 
 ### Community 97 - "Community 97"
 Cohesion: 0.04
 Nodes (75): config, createPersonalSticker, DEFAULT_PACK_SLUGS, deletePersonalSticker, emojiForCode(), emojisOf(), ensureOfficialPack, forgetRecent (+67 more)
 
 ### Community 98 - "Community 98"
-Cohesion: 0.03
-Nodes (76): active, badges, _barKey, _beginGrab, build, _calm, _clampedPosition, _commit (+68 more)
+Cohesion: 0.02
+Nodes (86): active, badges, _barKey, _beginGrab, build, _calm, _clampedPosition, _commit (+78 more)
 
 ### Community 99 - "Community 99"
 Cohesion: 0.02
@@ -3200,7 +3175,7 @@ Nodes (81): _, aroundMarker, auth, betweenRuns, botHubThreeUp, botHubWide, Break
 
 ### Community 100 - "Community 100"
 Cohesion: 0.02
-Nodes (85): ImposterWord?, accused, auto, bare, bid, bids, _bools, _cache (+77 more)
+Nodes (80): ImposterWord?, accused, auto, bare, bid, bids, _bools, _cache (+72 more)
 
 ### Community 101 - "Community 101"
 Cohesion: 0.02
@@ -3208,11 +3183,11 @@ Nodes (88): double funnelHeight,, double _nu, _nv,, Float32List lvl,, Float32Lis
 
 ### Community 102 - "Community 102"
 Cohesion: 0.03
-Nodes (77): advance, _allDirs, apply, backGuard, board, captures, _centre, chase (+69 more)
+Nodes (81): CheckersState, advance, _allDirs, apply, backGuard, board, captures, _centre (+73 more)
 
 ### Community 103 - "Community 103"
-Cohesion: 0.01
-Nodes (311): attach, _call, callId, CallNotificationState, callNotificationStateFor, CallNotificationSync, camera, _channel (+303 more)
+Cohesion: 0.02
+Nodes (94): ../calls/phone_call_activity.dart, allowHapticsWhileRecording, setFlashBrightness, package:flutter_callkit_incoming/flutter_callkit_incoming.dart, AndroidCallReliability, batteryExempt, _device, fullScreenIntentAllowed (+86 more)
 
 ### Community 104 - "Community 104"
 Cohesion: 0.03
@@ -3235,11 +3210,11 @@ Nodes (76): AccountType, contactIncoming,
 
 ### Community 105 - "Community 105"
 Cohesion: 0.00
-Nodes (546): CallFloat, CallSession, CallStatus, PeerMediaState, SignalingSubscriber, CallSession? get, activeCallElsewhere, api (+538 more)
+Nodes (528): CallFloat, CallSession, CallStatus, PeerMediaState, CallService, CallSession? get, _FakeCall, activeCallElsewhere (+520 more)
 
 ### Community 106 - "Community 106"
-Cohesion: 0.03
-Nodes (62): double get, GlobalKey? get, paragraph_geometry.dart, SizeChangedLayoutNotification, TextScaler?, atRest, _ratio, _response (+54 more)
+Cohesion: 0.04
+Nodes (51): GlobalKey? get, paragraph_geometry.dart, SizeChangedLayoutNotification, TextScaler?, border, build, _CodeChipPainter, createState (+43 more)
 
 ### Community 107 - "Community 107"
 Cohesion: 0.01
@@ -3251,18 +3226,18 @@ Nodes (90): MediaRTCStats, RTCIceCandidate, RTCMediaType, RTCPriority, RTCRtpEnc
 
 ### Community 109 - "Community 109"
 Cohesion: 0.02
-Nodes (121): ScheduledIndicator, DateTime? initial,
+Nodes (110): ScheduledIndicator, DateTime? initial,
 
   
   
   
   
   int, dust_dissolve.dart, linkified_text.dart, required String initial,
-  bool, schedule_glyphs.dart, schedule_message_sheet.dart, schedule_time_picker.dart (+113 more)
+  bool, schedule_glyphs.dart, schedule_message_sheet.dart, schedule_time_picker.dart (+102 more)
 
 ### Community 110 - "Community 110"
 Cohesion: 0.01
-Nodes (183): call_tray_glyphs.dart, _RouteSettled, static double get, accent, action, actionLabel, actions, active (+175 more)
+Nodes (181): call_tray_glyphs.dart, static double get, accent, action, actionLabel, actions, active, alignment (+173 more)
 
 ### Community 111 - "Community 111"
 Cohesion: 0.03
@@ -3286,7 +3261,7 @@ Nodes (164): cmp_argsort, data, ggml_compute_forward_acc(), ggml_compute_forward
 
 ### Community 116 - "Community 116"
 Cohesion: 0.02
-Nodes (92): AudioLevelSource, ../calls/audio_level_monitor.dart, chat_dock.dart, GroupCallService get, api, build, _busy, _c (+84 more)
+Nodes (86): accent, api, _asUser, _bind, bleed, bottomInset, _boundLocalScreenTick, _boundLocalTick (+78 more)
 
 ### Community 117 - "Community 117"
 Cohesion: 0.03
@@ -3294,27 +3269,27 @@ Nodes (64): avatarStorageId, awaitingGuardian, canAssignAdmins, canCancel, canEd
 
 ### Community 118 - "Community 118"
 Cohesion: 0.03
-Nodes (67): accent, accentInk, accentSoft, avatarGradient, avatarPalette, background, backgroundLayer, _BasicMonogramPainter (+59 more)
+Nodes (66): accent, accentInk, accentSoft, avatarGradient, avatarPalette, background, backgroundLayer, _BasicMonogramPainter (+58 more)
 
 ### Community 119 - "Community 119"
 Cohesion: 0.03
-Nodes (70): accent, accentInk, accentSoft, _AuroraBlob, _AuroraStatic, avatarGradient, background, backgroundLayer (+62 more)
+Nodes (69): accent, accentInk, accentSoft, _AuroraBlob, _AuroraStatic, avatarGradient, background, backgroundLayer (+61 more)
 
 ### Community 120 - "Community 120"
 Cohesion: 0.03
-Nodes (70): accent, accentInk, accentSoft, avatarGradient, avatarPalette, background, backgroundLayer, body (+62 more)
+Nodes (69): accent, accentInk, accentSoft, avatarGradient, avatarPalette, background, backgroundLayer, body (+61 more)
 
 ### Community 121 - "Community 121"
-Cohesion: 0.00
-Nodes (755): BananaGlyph, _BananaGlyphState, build, createState, didChangeDependencies, didUpdateWidget, dispose, _pop (+747 more)
+Cohesion: 0.01
+Nodes (379): ../calls/audio_level_monitor.dart, chat_dock.dart, a, _arrive, asked, asker, b, _bar (+371 more)
 
 ### Community 122 - "Community 122"
 Cohesion: 0.02
 Nodes (133): CommonLocalizedString, accountDetails, actionsSectionTitle, active, activeSubscriptions, amazonSubscriptionManage, answerNo, answerYes (+125 more)
 
 ### Community 123 - "Community 123"
-Cohesion: 0.02
-Nodes (130): ../auth/session_guard.dart, ../auth/session_store.dart, action, _awaitConnected, _bindSubscription, _boundUrl, _c, cancel (+122 more)
+Cohesion: 0.04
+Nodes (51): _argb, avatarUrl, buildShareTargets, _channel, clear, _debounce, debugReset, directMessageFallbackTitle (+43 more)
 
 ### Community 124 - "Community 124"
 Cohesion: 0.08
@@ -3338,11 +3313,11 @@ Nodes (109): 0, a, _actionable, _airMobility, _applyMoveFrame, _applyPending, _a
 
 ### Community 129 - "Community 129"
 Cohesion: 0.03
-Nodes (67): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, blueInk, body (+59 more)
+Nodes (66): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, blueInk, body (+58 more)
 
 ### Community 130 - "Community 130"
 Cohesion: 0.01
-Nodes (222): LinuxFileSecureStorage, _NullKeychain, before, boundary, bytes, containsKey, _decodeImages, delete (+214 more)
+Nodes (250): Completer, _chain, _chmod, containsKey, delete, deleteAll, file, _fileName (+242 more)
 
 ### Community 131 - "Community 131"
 Cohesion: 0.08
@@ -3354,39 +3329,39 @@ Nodes (133): CommonLocalizedString, accountDetails, actionsSectionTitle, active,
 
 ### Community 133 - "Community 133"
 Cohesion: 0.03
-Nodes (61): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body, bodyEmph (+53 more)
+Nodes (60): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body, bodyEmph (+52 more)
 
 ### Community 134 - "Community 134"
-Cohesion: 0.05
-Nodes (43): BackendError, Bool, CheckedContinuation, CurrentUserProvider, Data, Date, DateProvider, GenerationGuardedCacheSnapshot (+35 more)
+Cohesion: 0.09
+Nodes (28): BackendError, Bool, CheckedContinuation, CurrentUserProvider, Date, DateProvider, Int, RefreshRequestContext (+20 more)
 
 ### Community 135 - "Community 135"
 Cohesion: 0.05
-Nodes (99): Chunk, ApplyDecoderOptions(), BlendChannelNonPremult(), BlendPixelNonPremult(), BlendPixelPremult(), BlendPixelRowNonPremult(), BlendPixelRowPremult(), ChannelwiseMultiply() (+91 more)
+Nodes (96): Chunk, ApplyDecoderOptions(), BlendChannelNonPremult(), BlendPixelNonPremult(), BlendPixelPremult(), BlendPixelRowNonPremult(), BlendPixelRowPremult(), ChannelwiseMultiply() (+88 more)
 
 ### Community 136 - "Community 136"
-Cohesion: 0.01
-Nodes (136): age_gate.dart, _adoptSession, _adoptUsername, _afterSignOut, _api, applyAccountType, changeUsername, changeUsernameWithProvider (+128 more)
+Cohesion: 0.03
+Nodes (69): device_identity.dart, permission_latch.dart, PermissionLatch, activeRoomId, _alertPushSupported, _alertsOptedOut, _api, _appLocale (+61 more)
 
 ### Community 137 - "Community 137"
 Cohesion: 0.00
-Nodes (597): approvals_screen.dart, auto_download_screen.dart, BubbleStyle, CallDataSaver, ../calls/call_models.dart, build, createState, _Grid (+589 more)
+Nodes (507): auto_download_screen.dart, BubbleStyle, CallDataSaver, chat_storage_sheet.dart, ChatRepository get, ChatRoom? get, ../companions/companion_screens.dart, companions/marlowe_screen.dart (+499 more)
 
 ### Community 138 - "Community 138"
 Cohesion: 0.09
-Nodes (28): FlutterPlatformView, FlutterPlatformViewFactory, Any, Bool, CGRect, CLLocationCoordinate2D, Double, FlutterBinaryMessenger (+20 more)
+Nodes (27): FlutterPlatformView, Any, Bool, CGRect, CLLocationCoordinate2D, Double, FlutterBinaryMessenger, FlutterMessageCodec (+19 more)
 
 ### Community 139 - "Community 139"
 Cohesion: 0.03
-Nodes (63): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body, bodyEmph (+55 more)
+Nodes (62): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body, bodyEmph (+54 more)
 
 ### Community 140 - "Community 140"
 Cohesion: 0.03
-Nodes (131): ggml_cpu_fp16_to_fp32(), ggml_cpu_fp32_to_fp16(), ggml_vec_dot_iq1_m_q8_K_generic(), ggml_vec_dot_iq1_s_q8_K_generic(), ggml_vec_dot_iq2_s_q8_K_generic(), ggml_vec_dot_iq2_xs_q8_K_generic(), ggml_vec_dot_iq2_xxs_q8_K_generic(), ggml_vec_dot_iq3_s_q8_K_generic() (+123 more)
+Nodes (160): quantize_row_q8_K(), ggml_cpu_fp16_to_fp32(), ggml_cpu_fp32_to_fp16(), ggml_set_f32(), ggml_set_i32(), ggml_vec_dot_iq1_m_q8_K_generic(), ggml_vec_dot_iq1_s_q8_K_generic(), ggml_vec_dot_iq2_s_q8_K_generic() (+152 more)
 
 ### Community 141 - "Community 141"
-Cohesion: 0.02
-Nodes (114): ChatRoom? get, room_colors_screen.dart, room_content_screen.dart, _adminRow, api, _appliedSig, _applyPassword, _autoOpenChanges (+106 more)
+Cohesion: 0.03
+Nodes (79): FilterQuality, JSFunction, build, _buildNativeView, _buildVideoView, RTCVideoPlatformViewController, createState, dispose (+71 more)
 
 ### Community 142 - "Community 142"
 Cohesion: 0.08
@@ -3394,7 +3369,7 @@ Nodes (28): FrbWrapper, IntoIntoDart, AuthHandle, bool, CallbackSubscriber, Call
 
 ### Community 143 - "Community 143"
 Cohesion: 0.02
-Nodes (85): animal_kit.dart, alt, altPalette, anim, _arm, BaoArt, BaoPal, _baoPupil (+77 more)
+Nodes (109): animal_kit.dart, alt, altPalette, anim, _arm, BaoPal, _baoPupil, base (+101 more)
 
 ### Community 144 - "Community 144"
 Cohesion: 0.02
@@ -3406,7 +3381,7 @@ Nodes (40): clip_8b(), DC16_C(), DC16NoLeft_C(), DC16NoTop_C(), DC16NoTopLeft_C(
 
 ### Community 146 - "Community 146"
 Cohesion: 0.03
-Nodes (44): FBLPromise, FBLPromises, FIRInstallationsSingleOperationPromiseCache, -getExistingPendingOrCreateNewPromise, -getExistingPendingPromise, -initWithNewOperationHandler, GACAppCheckToken, -initWithResponseDictrequestDateerror (+36 more)
+Nodes (46): FBLPromise, FBLPromises, FIRInstallationsSingleOperationPromiseCache, -getExistingPendingOrCreateNewPromise, -getExistingPendingPromise, -initWithNewOperationHandler, GACAppCheckToken, -initWithResponseDictrequestDateerror (+38 more)
 
 ### Community 147 - "Community 147"
 Cohesion: 0.04
@@ -3418,23 +3393,23 @@ Nodes (263): _Faces, active, _afterVideo, alignBottom, api, _appActive, _apply, 
 
 ### Community 149 - "Community 149"
 Cohesion: 0.01
-Nodes (179): AppLifecycleListener?, builtin_speech.dart, cameraFramesFrom, CameraHealth, CameraStallDetector, CameraWatch, debugProbe, _detector (+171 more)
+Nodes (194): AppLifecycleListener?, builtin_speech.dart, ../companions/brain_download.dart, _Bubble, build, _builtIn, _Engine, following (+186 more)
 
 ### Community 150 - "Community 150"
 Cohesion: 0.16
 Nodes (17): Any, ArrayList, Boolean, Class, Context, File, Int, Intent (+9 more)
 
 ### Community 151 - "Community 151"
-Cohesion: 0.02
-Nodes (87): Error, fail, invalidInitializationVector, invalidParameter, Error, invalidInitializationVector, Error, fail (+79 more)
+Cohesion: 0.03
+Nodes (69): Error, invalidInitializationVector, Error, fail, invalidInitializationVector, invalidParameter, Error, invalidInitializationVector (+61 more)
 
 ### Community 152 - "Community 152"
 Cohesion: 0.04
-Nodes (121): ggml_backend_eval_callback, fmt_size(), ggml_backend_alloc_buffer(), ggml_backend_buffer_clear(), ggml_backend_buffer_copy_tensor(), ggml_backend_buffer_get_alignment(), ggml_backend_buffer_get_alloc_size(), ggml_backend_buffer_get_max_size() (+113 more)
+Nodes (135): ggml_backend_eval_callback, ggml_backend_sched_eval_callback, fmt_size(), ggml_backend_alloc_buffer(), ggml_backend_buffer_clear(), ggml_backend_buffer_copy_tensor(), ggml_backend_buffer_get_alignment(), ggml_backend_buffer_get_alloc_size() (+127 more)
 
 ### Community 153 - "Community 153"
 Cohesion: 0.10
-Nodes (50): ComplexMask_SSE2(), DC16_SSE2(), DC16NoLeft_SSE2(), DC16NoTop_SSE2(), DC16NoTopLeft_SSE2(), DC8uv_SSE2(), DC8uvNoLeft_SSE2(), DC8uvNoTop_SSE2() (+42 more)
+Nodes (49): ComplexMask_SSE2(), DC16_SSE2(), DC16NoLeft_SSE2(), DC16NoTop_SSE2(), DC16NoTopLeft_SSE2(), DC8uv_SSE2(), DC8uvNoLeft_SSE2(), DC8uvNoTop_SSE2() (+41 more)
 
 ### Community 154 - "Community 154"
 Cohesion: 0.08
@@ -3450,7 +3425,7 @@ Nodes (55): GIDSignIn, -addCompletionCallback, -addDecodeIdTokenCallback, -addit
 
 ### Community 157 - "Community 157"
 Cohesion: 0.04
-Nodes (110): backend_config, ggml_backend_buffer_ptr, ggml_backend_comm_allreduce_tensor_t, ggml_backend_meta_get_split_state_t, ggml_backend_meta_split_state, ggml_context_ptr, ggml_init_params, ggml_backend_buffer_get_base() (+102 more)
+Nodes (108): backend_config, ggml_backend_buffer_ptr, ggml_backend_comm_allreduce_tensor_t, ggml_backend_meta_get_split_state_t, ggml_backend_meta_split_state, ggml_context_ptr, ggml_init_params, ggml_backend_tensor_set_2d() (+100 more)
 
 ### Community 158 - "Community 158"
 Cohesion: 0.03
@@ -3461,20 +3436,20 @@ Cohesion: 0.02
 Nodes (87): Jt, a, _airPose, animFor, base, _boxFront, breathe, _build (+79 more)
 
 ### Community 160 - "Community 160"
-Cohesion: 0.02
-Nodes (95): BoxDecoration?, DecoratedBox, _PageState, _PageState, _PageState, _PageState, a, _actions (+87 more)
+Cohesion: 0.01
+Nodes (244): BuildContext, ProfileContext, _PageState, _PageState, _alert, _alertDestructive, build, _confirm (+236 more)
 
 ### Community 161 - "Community 161"
 Cohesion: 0.03
-Nodes (62): dust_kit.dart, alive, area, _arrive, boilBrightness, _boiled, boilLifeMin, boilLifeSpread (+54 more)
+Nodes (67): dust_kit.dart, alive, area, _arrive, boilBrightness, _boiled, boilLifeMin, boilLifeSpread (+59 more)
 
 ### Community 162 - "Community 162"
 Cohesion: 0.07
-Nodes (38): ConvexHTTP, ImageIO, Bool, CGFloat, Content, Data, Int, ShareChat (+30 more)
+Nodes (33): ConvexHTTP, FileManager, ImageIO, URL, Bool, Date, Int64, String (+25 more)
 
 ### Community 163 - "Community 163"
 Cohesion: 0.01
-Nodes (246): Decodable, Bool, DefaultDecodable, DefaultValue, DefaultValueProvider, EmptyArray, EmptyDictionary, EmptyString (+238 more)
+Nodes (324): Decodable, CheckpointRule, Decoder, CheckpointRule, CheckpointRuleSet, CodingKeys, audienceId, id (+316 more)
 
 ### Community 164 - "Community 164"
 Cohesion: 0.09
@@ -3485,8 +3460,8 @@ Cohesion: 0.04
 Nodes (103): ggml_backend_metal_reg_t, ggml_metal_device_get(), get_op_batch_size(), ggml_backend_buffer_is_metal(), ggml_backend_device_deleter, ggml_backend_is_metal(), ggml_backend_metal_buffer_private_clear(), ggml_backend_metal_buffer_private_cpy_tensor() (+95 more)
 
 ### Community 166 - "Community 166"
-Cohesion: 0.15
-Nodes (14): CallkitNotificationService, startServiceWithAction(), stopService(), Service, Boolean, Bundle, CallkitNotificationManager, Context (+6 more)
+Cohesion: 0.16
+Nodes (13): CallkitNotificationService, startServiceWithAction(), stopService(), Boolean, Bundle, CallkitNotificationManager, Context, IBinder (+5 more)
 
 ### Community 167 - "Community 167"
 Cohesion: 0.03
@@ -3494,7 +3469,7 @@ Nodes (72): AudioPlayer?, CaptureReviewController get, ../composer/capture_compo
 
 ### Community 168 - "Community 168"
 Cohesion: 0.02
-Nodes (105): Error, StoreKitErrorUtils, String, Bool, Error, NSError, String, Bool (+97 more)
+Nodes (81): Bool, CustomerInfoResponse, PurchasedSK2Product, StoreKit.Transaction.OfferType, PeriodType, SandboxEnvironmentDetector, String, ExternalPurchaseNoticeResult (+73 more)
 
 ### Community 169 - "Community 169"
 Cohesion: 0.03
@@ -3506,7 +3481,7 @@ Nodes (73): Add4x4_NEON(), ApplyFilter2_NEON(), ApplyFilter2NoFlip_NEON(), Apply
 
 ### Community 171 - "Community 171"
 Cohesion: 0.01
-Nodes (208): AnimationStatus?, CupertinoLocalizations, ../../effects/glass_materialize.dart, ../glass_navigation_shell.dart, ../glass_vertical_bar.dart, GlassVerticalBarData? get, ../../overlays/glass_modal_sheet.dart, GlassMorphAnchor (+200 more)
+Nodes (207): AnimationStatus?, CupertinoLocalizations, ../../effects/glass_materialize.dart, ../glass_navigation_shell.dart, GlassVerticalBarData? get, ../../overlays/glass_modal_sheet.dart, GlassMorphAnchor, _backItem (+199 more)
 
 ### Community 172 - "Community 172"
 Cohesion: 0.02
@@ -3517,20 +3492,20 @@ Cohesion: 0.04
 Nodes (48): CallKitParams, actionCallAccept, actionCallCallback, actionCallConnected, actionCallCustom, actionCallDecline, actionCallEnded, actionCallIncoming (+40 more)
 
 ### Community 174 - "Community 174"
-Cohesion: 0.01
-Nodes (384): detent_ruler.dart, hold_scrub.dart, ../keyboard/overlay_modal_scope.dart, menu_row.dart, MessageClock, ../models/message_capabilities.dart, OverlayState?, _PillRow (+376 more)
+Cohesion: 0.00
+Nodes (644): _BananaPanel, _BananaPanelState, _UnlockPanel, _UnlockPanelState, _LiveDot, _LiveDotState, CallsTalkTime, _CallsTalkTimeState (+636 more)
 
 ### Community 175 - "Community 175"
 Cohesion: 0.03
 Nodes (74): static const Size, active, _blob, boxSize, build, _calm, cancelProgress, CaptureBloom (+66 more)
 
 ### Community 176 - "Community 176"
-Cohesion: 0.04
-Nodes (47): ISO10126Padding, ISO78164Padding, NoPadding, Padding, eme_pkcs1v15, emsa_pkcs1v15, iso10126, iso78164 (+39 more)
+Cohesion: 0.05
+Nodes (38): ISO10126Padding, ISO78164Padding, NoPadding, Padding, eme_pkcs1v15, emsa_pkcs1v15, iso10126, iso78164 (+30 more)
 
 ### Community 177 - "Community 177"
 Cohesion: 0.02
-Nodes (96): ../art_common.dart, charge, dust, _f, _fillInk, flash, FxPainter, _plus (+88 more)
+Nodes (108): FightCamera, follow, groundY, originX, scale, toScreen, ../art_common.dart, charge (+100 more)
 
 ### Community 178 - "Community 178"
 Cohesion: 0.03
@@ -3546,39 +3521,39 @@ Nodes (47): AEAD, AES-CCM, AES-GCM, Authenticated Encryption with Associated Dat
 
 ### Community 181 - "Community 181"
 Cohesion: 0.01
-Nodes (224): _Access, AssetEntity, device_turn.dart, DraggableScrollableController, _Geometry?, ../media/photo_library_watch.dart, package:photo_manager_image_provider/photo_manager_image_provider.dart, ScrollController? (+216 more)
+Nodes (270): _Access, AssetEntity, capture_glyphs.dart, device_turn.dart, DraggableScrollableController, _Geometry?, glyph_tip.dart, ../media/media_send_options.dart (+262 more)
 
 ### Community 182 - "Community 182"
-Cohesion: 0.01
-Nodes (405): ../ads/banana_glyph.dart, BirthMonth, ../auth/age_gate.dart, ../auth/auth_errors.dart, ../auth/auth_service.dart, ../auth/continue_store.dart, ../auth/recovery_phrase.dart, ../auth/social_sign_in.dart (+397 more)
+Cohesion: 0.00
+Nodes (521): ../ads/banana_glyph.dart, approvals_screen.dart, BirthMonth, ../auth/age_gate.dart, ../auth/auth_errors.dart, ../auth/auth_service.dart, ../auth/continue_store.dart, ../auth/recovery_phrase.dart (+513 more)
 
 ### Community 183 - "Community 183"
-Cohesion: 0.06
-Nodes (40): AudioChannel, AudioSource?, CameraEnumerator, CameraEventsHandler, _Entry, IsCameraEnabled, KeyValuePair, Activity (+32 more)
+Cohesion: 0.08
+Nodes (33): AudioChannel, AudioSource?, CameraEnumerator, CameraEventsHandler, Handler, IsCameraEnabled, Activity, ArrayList (+25 more)
 
 ### Community 184 - "Community 184"
-Cohesion: 0.08
-Nodes (25): FIRAllocatedUnfairLock, Data, Encodable, HeartbeatStorage, FileStorage, Storage, StorageError, readError (+17 more)
+Cohesion: 0.16
+Nodes (11): FileStorage, StorageError, readError, writeError, UserDefaultsStorage, Constants, StorageFactory, Data (+3 more)
 
 ### Community 185 - "Community 185"
-Cohesion: 0.02
-Nodes (104): _Skeleton, Transcript, ../transcripts/transcript.dart, ../transcripts/transcript_subject.dart, translation_slab.dart, _BareLayout, border, borderRadius (+96 more)
+Cohesion: 0.01
+Nodes (183): ../media/view_once_fetch.dart, ../media/view_once_media.dart, PlayerState, _Skeleton, Transcript, ../transcripts/language_hint.dart, ../transcripts/transcript.dart, ../transcripts/transcript_subject.dart (+175 more)
 
 ### Community 186 - "Community 186"
-Cohesion: 0.03
-Nodes (65): ChildSummary get, ChildGrants, RoomBrief, _addContactByUsername, _addContactFromFriends, _AddContactResult, _AddContactSheet, _AddContactSheetState (+57 more)
+Cohesion: 0.01
+Nodes (160): ChildSummary get, diag_collapse.dart, diag_palette.dart, DiagFilter, diagnostics/diag_collapse.dart, build, _copy, createState (+152 more)
 
 ### Community 187 - "Community 187"
 Cohesion: 0.04
 Nodes (46): NSDictionary, NSMutableDictionary, FIROptions, -analyticsOptionsDictionary, -analyticsOptionsDictionaryWithInfoDictionary, -androidClientID, -APIKey, -bundleID (+38 more)
 
 ### Community 188 - "Community 188"
-Cohesion: 0.04
-Nodes (56): ../ads/banana_shop.dart, BananaRules?, ../family/banana_family_api.dart, ../family/banana_item_names.dart, ../family/banana_send_sheet.dart, QueueItem, _answer, api (+48 more)
+Cohesion: 0.02
+Nodes (81): brain_manager.dart, _annotationOpener, _ask, _bumpProgress, content, demoteFirst, done, enqueueRoom (+73 more)
 
 ### Community 189 - "Community 189"
-Cohesion: 0.02
-Nodes (81): json_file.dart, JsonFile get, static final DataUsageStore, static final MediaLedger, _byName, DataUsageStore, debugFile, debugReset (+73 more)
+Cohesion: 0.05
+Nodes (40): static final MediaLedger, adoptOrphans, _changed, classOf, clear, debugFile, debugReset, _entries (+32 more)
 
 ### Community 190 - "Community 190"
 Cohesion: 0.04
@@ -3592,8 +3567,8 @@ Cohesion: 0.02
 Nodes (80): double hotDx,, dust/dust_kit.dart, _DustField?, Float32List hx, hy,, Float32List relX, relY, cvx,, Float32List x0, y0, fx,, int sourceWidth,, Uint8List released, (+72 more)
 
 ### Community 192 - "Community 192"
-Cohesion: 0.02
-Nodes (82): ChatFolderStore get, ../data/chat_folders.dart, pull_down_menu.dart, _addSuggested, api, build, ChatFolderEditScreen, _ChatFolderEditScreenState (+74 more)
+Cohesion: 0.03
+Nodes (81): ChatFolderStore get, ../data/chat_folders.dart, _addSuggested, api, build, ChatFolderEditScreen, _ChatFolderEditScreenState, _ChatFolderPicker (+73 more)
 
 ### Community 193 - "Community 193"
 Cohesion: 0.07
@@ -3601,15 +3576,15 @@ Nodes (36): Any, AuthSession, Data, Int, KeychainAttribute, KeychainHelper, Erro
 
 ### Community 194 - "Community 194"
 Cohesion: 0.00
-Nodes (941): adaptive_sheet.dart, app_toast.dart, approval_gate.dart, archived_folder_row.dart, ../backend/chat_api.dart, blur_scrim.dart, api, build (+933 more)
+Nodes (1054): adaptive_sheet.dart, app_toast.dart, approval_gate.dart, archived_folder_row.dart, ../backend/chat_api.dart, blur_scrim.dart, addListener, api (+1046 more)
 
 ### Community 195 - "Community 195"
 Cohesion: 0.02
-Nodes (132): native_cut.dart, _, a, alert, alpha, _attach, available, blur (+124 more)
+Nodes (126): native_cut.dart, _, a, alert, alpha, _attach, available, blur (+118 more)
 
 ### Community 196 - "Community 196"
-Cohesion: 0.06
-Nodes (35): Collection, strideCount(), Error, invalidInput, nIsTooLarge, nMustBeAPowerOf2GreaterThan1, rIsTooLarge, Scrypt (+27 more)
+Cohesion: 0.08
+Nodes (27): Collection, strideCount(), Error, invalidInput, nIsTooLarge, nMustBeAPowerOf2GreaterThan1, rIsTooLarge, Scrypt (+19 more)
 
 ### Community 197 - "Community 197"
 Cohesion: 0.11
@@ -3620,18 +3595,18 @@ Cohesion: 0.08
 Nodes (47): announce_when_processed(), archive_android_symbols(), aur_publish(), await_testflight_processing(), convex_deploy(), convex_deploy_homeserver(), convex_push(), convex_retry_hint() (+39 more)
 
 ### Community 199 - "Community 199"
-Cohesion: 0.05
-Nodes (41): FIRInstallationsAPIService, FIRInstallationsIIDStore, FIRInstallationsStore, FIRInstallationsIDController, -createAndSaveFID, -createDeleteInstallationPromise, -createGetInstallationItemPromise, -createInstallationWithFIDIIDDefaultToken (+33 more)
+Cohesion: 0.07
+Nodes (30): FIRInstallationsAPIService, FIRInstallationsIIDStore, FIRInstallationsStore, FIRInstallationsIDController, -createAndSaveFID, -createDeleteInstallationPromise, -createGetInstallationItemPromise, -createInstallationWithFIDIIDDefaultToken (+22 more)
 
 ### Community 200 - "Community 200"
 Cohesion: 0.01
-Nodes (181): chrome_motion.dart, Color? ring,
+Nodes (151): chrome_motion.dart, Color? ring,
   double, composer_context_card.dart, expressions/expression_media.dart, ../models/message_preview.dart, reply_indicator.dart, required AppTheme theme,
-  double, speaker_scope.dart (+173 more)
+  double, speaker_scope.dart (+143 more)
 
 ### Community 201 - "Community 201"
 Cohesion: 0.03
-Nodes (101): ggml_backend_cpu_repack_buffer_type_alloc_buffer(), ggml_opt_context_t, ggml_opt_dataset_t, ggml_opt_epoch_callback, ggml_opt_get_optimizer_params, ggml_opt_result_t, ggml_backend_cpu_buffer_type(), dup_graph() (+93 more)
+Nodes (101): ggml_opt_context_t, ggml_opt_dataset_t, ggml_opt_epoch_callback, ggml_opt_get_optimizer_params, ggml_opt_result_t, ggml_backend_buffer_free(), ggml_backend_cpu_buffer_type(), dup_graph() (+93 more)
 
 ### Community 202 - "Community 202"
 Cohesion: 0.01
@@ -3653,27 +3628,27 @@ Nodes (70): M, required int seed,
 
 ### Community 206 - "Community 206"
 Cohesion: 0.02
-Nodes (87): at, _BoardPanGestureRecognizer, body, build, cell, center, claimsDrag, color (+79 more)
+Nodes (85): at, body, build, cell, center, claimsDrag, color, combine (+77 more)
 
 ### Community 207 - "Community 207"
-Cohesion: 0.01
-Nodes (407): ../ads/banana_wallet.dart, art/art_common.dart, art/camera.dart, art/stage_art.dart, art/stages/stages.dart, banana_family_api.dart, banana_item_names.dart, bool selected, (+399 more)
+Cohesion: 0.00
+Nodes (466): art/art_common.dart, art/camera.dart, art/cast/registry.dart, art/kai_poses.dart, art/kai_rig.dart, art/roster_poses.dart, art/stage_art.dart, art/stages/stages.dart (+458 more)
 
 ### Community 208 - "Community 208"
 Cohesion: 0.01
-Nodes (164): CodingKey, Decoder, CodingKeys, appSessionID, encodedEvent, userID, StoredAdEvent, String (+156 more)
+Nodes (217): CodingKey, CodingKeys, userAgentPayloads, version, CodingKeys, additionalContext, base, path (+209 more)
 
 ### Community 209 - "Community 209"
 Cohesion: 0.12
 Nodes (43): c_void, MessagePort, PlatformGeneralizedUint8ListPtr, (), frbgen_convex_flutter_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAuthHandle(), frbgen_convex_flutter_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCallbackSubscriber(), frbgen_convex_flutter_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCallbackSubscriberDartFn(), frbgen_convex_flutter_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMobileConvexClient() (+35 more)
 
 ### Community 210 - "Community 210"
-Cohesion: 0.12
-Nodes (20): ChaCha20, Cryptors, Error, invalidKeyOrInitializationVector, notSupported, XChaCha20, XChaCha20Worker, Array (+12 more)
+Cohesion: 0.15
+Nodes (16): ChaCha20, Error, invalidKeyOrInitializationVector, notSupported, XChaCha20, XChaCha20Worker, Array, ArraySlice (+8 more)
 
 ### Community 211 - "Community 211"
 Cohesion: 0.00
-Nodes (525): BoxFit, acked, claimed, echoed, liveId, out, pendingId, reconcilesWith (+517 more)
+Nodes (435): api, ../data/room_content_controller.dart, dispose, _error, _fetched, forget, _hasMore, isEmpty (+427 more)
 
 ### Community 212 - "Community 212"
 Cohesion: 0.02
@@ -3684,12 +3659,12 @@ Cohesion: 0.04
 Nodes (47): CupertinoPageRoute, _openReceipts, GlassPageRoute, _handleTap, acceptGesture, _accum, addAllowedPointer, _armed (+39 more)
 
 ### Community 214 - "Community 214"
-Cohesion: 0.02
-Nodes (93): CallEvent get, CallPhase get, ../screens/calls/calls_format.dart, static final Expando, static final Set, _base, _body, build (+85 more)
+Cohesion: 0.03
+Nodes (72): build, main, _VoiceCall, build, locales, main, _NotesAndDrops, _photo (+64 more)
 
 ### Community 215 - "Community 215"
-Cohesion: 0.02
-Nodes (102): _api, attach, _bare, canUseOutsideMedia, _catalog, _catalogLoaded, debugSeed, deletePersonalSticker (+94 more)
+Cohesion: 0.03
+Nodes (59): adMaxWidth, _adParams, _adPlatform, adsEnabled, _animated, appKey, autocomplete, _base (+51 more)
 
 ### Community 216 - "Community 216"
 Cohesion: 0.05
@@ -3700,8 +3675,8 @@ Cohesion: 0.05
 Nodes (43): anonymous, at, choiceId, choices, choiceSelected, closedAt, closedBy, copyWith (+35 more)
 
 ### Community 218 - "Community 218"
-Cohesion: 0.02
-Nodes (86): borderRadius, build, _buildSliverList, createState, decoration, _defaultProxyDecorator, divider, dividerEndIndent (+78 more)
+Cohesion: 0.03
+Nodes (79): audio_level_monitor.dart, call_audio_sheet.dart, call_options_sheet.dart, api, _boundLocalScreenTick, _boundLocalTick, _boundRemoteScreenTick, _boundRemoteTick (+71 more)
 
 ### Community 219 - "Community 219"
 Cohesion: 0.02
@@ -3723,76 +3698,76 @@ Nodes (58): allowedAdUnits(), b64ToBytes(), DEFAULT_AD_UNITS, derToRaw(), parseS
 
 ### Community 221 - "Community 221"
 Cohesion: 0.04
-Nodes (55): required double wantedMenuHeight,
-  double, static HoldScrubTarget?, alignment, attach, band, build, _c, child (+47 more)
+Nodes (56): required double wantedMenuHeight,
+  double, static HoldScrubTarget?, alignment, attach, band, build, _c, child (+48 more)
 
 ### Community 222 - "Community 222"
 Cohesion: 0.05
 Nodes (39): GDTCORDirectorySizeTracker, GDTCORDirectorySizeTracker, -calculateDirectoryContentSize, -directoryContentSize, -fileSizeAtURL, -fileWasAddedAtPathwithSize, -fileWasRemovedAtPathwithSize, -initWithDirectoryPath (+31 more)
 
 ### Community 223 - "Community 223"
-Cohesion: 0.01
-Nodes (390): ../ads/unlock_sheet.dart, bot_match_screen.dart, chat_demos.dart, ActiveGamesBanner, age, _asksMe, at, build (+382 more)
+Cohesion: 0.00
+Nodes (434): ../ads/banana_wallet.dart, ../ads/unlock_sheet.dart, banana_family_api.dart, banana_item_names.dart, bot_match_screen.dart, chat_demos.dart, ActiveGamesBanner, age (+426 more)
 
 ### Community 224 - "Community 224"
 Cohesion: 0.04
 Nodes (53): GameGrid get, at, center, count, DemoBoard, DemoFrame, draw, fadeIn (+45 more)
 
 ### Community 225 - "Community 225"
-Cohesion: 0.01
-Nodes (171): FightQuality, fightQualityFull, fightQualityMinimal, _, _ask, check, endpointFor, _fallbackTimeout (+163 more)
+Cohesion: 0.04
+Nodes (48): _, _ask, check, endpointFor, _fallbackTimeout, fromJson, hashCode, homeserverHost (+40 more)
 
 ### Community 226 - "Community 226"
-Cohesion: 0.02
-Nodes (131): ../flow_board_art.dart, ../futoshiki_board_art.dart, aa, accent, _again, _at, b, bb (+123 more)
+Cohesion: 0.01
+Nodes (224): ../flow_board_art.dart, ../futoshiki_board_art.dart, CheckersJumpDemo, CheckersKingDemo, CheckersMoveDemo, CheckersMultiDemo, CheckersTipDemo, ChessCaptureDemo (+216 more)
 
 ### Community 227 - "Community 227"
-Cohesion: 0.01
-Nodes (176): drop_channel.dart, drop_channel_events.dart, drop_classifier.dart, drop_controller.dart, DropChannelHandlers, _accepting, addPasteListener, _bundleFrom (+168 more)
+Cohesion: 0.02
+Nodes (92): drop_channel.dart, drop_classifier.dart, drop_controller.dart, DropPlan, accepted, active, at, clearLanding (+84 more)
 
 ### Community 228 - "Community 228"
 Cohesion: 0.03
 Nodes (75): _airpods, _alpha, AnimatedCallGlyph, _AnimatedCallGlyphState, audio, _beat, build, CallAudioGlyphRoute (+67 more)
 
 ### Community 229 - "Community 229"
-Cohesion: 0.02
-Nodes (93): CheckersJumpDemo, CheckersKingDemo, CheckersMoveDemo, CheckersMultiDemo, CheckersTipDemo, ChessCaptureDemo, ChessMateDemo, ChessMoveDemo (+85 more)
+Cohesion: 0.04
+Nodes (65): Bool, ColorInformation, Colors, Configuration, ExitOffers, Feature, Images, Int (+57 more)
 
 ### Community 230 - "Community 230"
 Cohesion: 0.06
 Nodes (39): BillingPlanType, Bool, CheckpointParams, CheckpointResolution, Data, Date, DeferredTask, DiagnosticsEvent (+31 more)
 
 ### Community 231 - "Community 231"
-Cohesion: 0.02
-Nodes (90): class RenderLiquidGlassLayer extends, ColorFilter?, _backdropKey, _bakedShadow, _bakedShadowBounds, _bakedShadowDpr, _bakedShadowGeometry, _bakedShadowList (+82 more)
+Cohesion: 0.01
+Nodes (403): @nonVirtual, BackdropKey? get, class RenderLiquidGlass extends, class RenderLiquidGlassBlendGroup extends, class RenderLiquidGlassLayer extends, ColorFilter?, _ProgressiveBlurLayer, _RenderProgressiveBlur (+395 more)
 
 ### Community 232 - "Community 232"
 Cohesion: 0.03
 Nodes (77): CallFields, decodeCall(), DirectEnd, encodeCall(), KEY_ORDER, markCallMessageActive(), patchCallMessage(), QUALITY_RANK (+69 more)
 
 ### Community 233 - "Community 233"
-Cohesion: 0.03
-Nodes (80): CupertinoThemeData?, _activeRoute, backgroundColor, barrierColor, barrierDismissible, barrierLabel, build, _buildCloseButton (+72 more)
+Cohesion: 0.02
+Nodes (83): CupertinoThemeData?, ModalRoute, appRoutes, didChangeDependencies, didPop, didPopNext, didPush, didPushNext (+75 more)
 
 ### Community 234 - "Community 234"
 Cohesion: 0.03
-Nodes (59): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body, bodyEmph (+51 more)
+Nodes (58): Curve get, accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body (+50 more)
 
 ### Community 235 - "Community 235"
 Cohesion: 0.11
 Nodes (32): CollectHistogram_MSA(), DC4(), DCMode16x16(), DCMode8x8(), Disto16x16_MSA(), Disto4x4_MSA(), HD4(), HE4() (+24 more)
 
 ### Community 236 - "Community 236"
-Cohesion: 0.06
-Nodes (10): HFilter16i(), HFilterVertEdge16i(), SimpleHFilter16(), SimpleHFilter16i(), SimpleVFilter16(), SimpleVFilter16i(), TransformOne(), TransformTwo() (+2 more)
+Cohesion: 0.04
+Nodes (27): VP8InitClipTables(), VP8DspInitMIPS32(), VP8DspInitMIPSdspR2(), HFilter16i(), HFilterVertEdge16i(), SimpleHFilter16(), SimpleHFilter16i(), SimpleVFilter16() (+19 more)
 
 ### Community 237 - "Community 237"
 Cohesion: 0.05
 Nodes (38): 1. Install Packages, 2. Configure Project, 3. Usage, Android, Android, Call API when Accept/Decline/End/Timeout, Call from Native (iOS/Android), Calling Notification (+30 more)
 
 ### Community 238 - "Community 238"
-Cohesion: 0.04
-Nodes (69): atomic_bool, atomic_flag, atomic_int, cpu_set_t, atomic_fetch_add(), atomic_fetch_add_explicit(), atomic_flag_clear(), atomic_flag_test_and_set() (+61 more)
+Cohesion: 0.03
+Nodes (93): atomic_bool, atomic_flag, atomic_int, cpu_set_t, bf16_to_f32(), f32_to_bf16(), atomic_fetch_add(), atomic_fetch_add_explicit() (+85 more)
 
 ### Community 239 - "Community 239"
 Cohesion: 0.01
@@ -3803,12 +3778,12 @@ Cohesion: 0.10
 Nodes (25): Bool, Double, FeatureEventStore, FeatureEventStoreStrings, error_checking_file_size, error_emptying_file, error_fetching_events, error_initializing (+17 more)
 
 ### Community 241 - "Community 241"
-Cohesion: 0.04
-Nodes (47): attach, _attached, _bind, _bound, buildTransitions, debugReset, didChangeAppLifecycleState, endHandoff (+39 more)
+Cohesion: 0.03
+Nodes (67): ../call_pip.dart, CallPip?, CallPip get, attach, _attached, _bind, _bound, buildTransitions (+59 more)
 
 ### Community 242 - "Community 242"
-Cohesion: 0.08
-Nodes (57): VP8LSubPixels(), PredictorSub0_C(), PredictorSub1_C(), AddGreenToBlueAndRed(), ColorCodeToMultipliers(), ComputeResidualsForTile(), CopyImageWithPrediction(), CopyTileWithColorTransform() (+49 more)
+Cohesion: 0.15
+Nodes (37): AddGreenToBlueAndRed(), ColorCodeToMultipliers(), ComputeResidualsForTile(), CopyImageWithPrediction(), CopyTileWithColorTransform(), GetAccumulatedHisto(), GetBestColorTransformForTile(), GetBestGreenRedToBlue() (+29 more)
 
 ### Community 243 - "Community 243"
 Cohesion: 0.05
@@ -3827,8 +3802,8 @@ Cohesion: 0.05
 Nodes (37): FBLPromise, -onQueuewrap2ObjectsOrErrorCompletion, -onQueuewrapBoolCompletion, -onQueuewrapBoolOrErrorCompletion, -onQueuewrapCompletion, -onQueuewrapDoubleCompletion, -onQueuewrapDoubleOrErrorCompletion, -onQueuewrapErrorCompletion (+29 more)
 
 ### Community 247 - "Community 247"
-Cohesion: 0.10
-Nodes (32): OnCreate(), Create(), Destroy(), EnableFullDpiSupportIfAvailable(), GetClientArea(), GetHandle(), GetThisFromHandle(), GetWindowClass() (+24 more)
+Cohesion: 0.11
+Nodes (28): Create(), Destroy(), EnableFullDpiSupportIfAvailable(), GetHandle(), GetThisFromHandle(), GetWindowClass(), MessageHandler(), OnCreate() (+20 more)
 
 ### Community 248 - "Community 248"
 Cohesion: 0.04
@@ -3839,12 +3814,12 @@ Cohesion: 0.15
 Nodes (24): addPadding(), CCM, CCMModeWorker, format(), BlockModeWorker, CipherModeWorker, CounterModeWorker, FinalizingDecryptModeWorker (+16 more)
 
 ### Community 250 - "Community 250"
-Cohesion: 0.04
-Nodes (47): AutoAdvanceTransitionType, fade, slide, Bool, PaywallComponent, StickyFooterComponent, Hasher, AnimationType (+39 more)
+Cohesion: 0.16
+Nodes (13): Decoder, DisplacementStrategy, DisplacementStrategy, greedy, lazy, PaywallComponent, Transition, TransitionType (+5 more)
 
 ### Community 251 - "Community 251"
-Cohesion: 0.08
-Nodes (18): Connection, ConnectionRequest, ConnectionService, activeCount(), CallkitConnection, find(), register(), unregister() (+10 more)
+Cohesion: 0.11
+Nodes (11): Connection, activeCount(), CallkitConnection, find(), register(), unregister(), Boolean, Context (+3 more)
 
 ### Community 252 - "Community 252"
 Cohesion: 0.02
@@ -3876,7 +3851,7 @@ Nodes (36): Accessing Firebase Source Snapshots, Adding a New Firebase Pod, Addi
 
 ### Community 259 - "Community 259"
 Cohesion: 0.01
-Nodes (167): Any, AdReward, String, Any, AdRewardConfiguration, ConfiguredAdRewards, String, Any (+159 more)
+Nodes (195): Any, AdReward, String, Any, AdRewardConfiguration, ConfiguredAdRewards, String, Any (+187 more)
 
 ### Community 260 - "Community 260"
 Cohesion: 0.05
@@ -3887,16 +3862,16 @@ Cohesion: 0.05
 Nodes (36): OIDAuthState, -accessToken, -accessTokenExpirationDate, -authStateByPresentingAuthorizationRequestexternalUserAgentcallback, -description, -didChangeState, -encodeWithCoder, -idToken (+28 more)
 
 ### Community 262 - "Community 262"
-Cohesion: 0.01
-Nodes (151): ArgumentError, CachedNetworkImage, CacheManager, Completer, build, createState, initState, main (+143 more)
+Cohesion: 0.02
+Nodes (92): ArgumentError, FormatException, HeroMode, HttpException, FileUnavailable, MediaTooLarge, NeverScrollableScrollPhysics, package:monkeyhub/media/audio_file_cache.dart (+84 more)
 
 ### Community 263 - "Community 263"
-Cohesion: 0.05
-Nodes (43): Any, Atomic, AttributionNetwork, CachedSubscriberDimensions, CachedSubscriberDimensions, CacheKey, attributionDataDefaults, customerInfo (+35 more)
+Cohesion: 0.09
+Nodes (22): Any, Atomic, AttributionNetwork, attributionDataDefaults, subscriberAttributes, DeviceCache, UserDefaults, Date (+14 more)
 
 ### Community 264 - "Community 264"
-Cohesion: 0.12
-Nodes (23): Android, arrayOfBytes(), HKDF, FixedWidthInteger, UInt32, _UInt32Type, Darwin, Glibc (+15 more)
+Cohesion: 0.09
+Nodes (28): Android, Bit, one, zero, Cryptors, UInt32, _UInt32Type, UInt8 (+20 more)
 
 ### Community 265 - "Community 265"
 Cohesion: 0.06
@@ -3917,15 +3892,15 @@ Nodes (97): RigDims, an, at, base, big, boundsOf, boxFront, byMarks (+89 more)
 
 ### Community 269 - "Community 269"
 Cohesion: 0.01
-Nodes (304): add_favourite_sheet.dart, call_actions.dart, call_details_sheet.dart, call_log_models.dart, call_log_store.dart, call_row_tile.dart, CallLogStore get, _AddFavouriteSheet (+296 more)
+Nodes (325): add_favourite_sheet.dart, call_actions.dart, call_details_sheet.dart, call_log_models.dart, call_log_store.dart, call_row_tile.dart, CallLogStore get, _AddFavouriteSheet (+317 more)
 
 ### Community 270 - "Community 270"
 Cohesion: 0.06
-Nodes (43): AVKit, CATransform3D, CGPoint, DispatchWorkItem, DrawBoardView, DrawWireOp, AVPictureInPictureController, AVPictureInPictureVideoCallViewController (+35 more)
+Nodes (44): AVKit, CALayer, CATransform3D, CGPoint, DispatchWorkItem, DrawBoardView, DrawWireOp, AVPictureInPictureController (+36 more)
 
 ### Community 271 - "Community 271"
-Cohesion: 0.02
-Nodes (83): Align, _admin, anchor, api, _Backdrop, build, getMembers, invitableFriends (+75 more)
+Cohesion: 0.03
+Nodes (69): caps.dart, automatic, available, blurs, build, child, current, debugAutomatic (+61 more)
 
 ### Community 272 - "Community 272"
 Cohesion: 0.03
@@ -3940,16 +3915,16 @@ Cohesion: 0.08
 Nodes (17): ApplyAlphaMultiply4444_C(), ApplyAlphaMultiply_16b_C(), dither_hi(), dither_lo(), GetScale(), MakeARGB32(), Mult(), multiply() (+9 more)
 
 ### Community 275 - "Community 275"
-Cohesion: 0.02
-Nodes (88): adaptive_liquid_glass_layer.dart, DelegatedTransitionBuilder? get, glass_adaptive_scope.dart, ModalRoute, motion.dart, appRoutes, didChangeDependencies, didPop (+80 more)
+Cohesion: 0.03
+Nodes (75): adaptive_liquid_glass_layer.dart, DelegatedTransitionBuilder? get, glass_adaptive_scope.dart, motion.dart, PageTransitionsBuilder, PageTransitionsTheme, _activeChildClips, _applyStatusBarStyle (+67 more)
 
 ### Community 276 - "Community 276"
 Cohesion: 0.04
 Nodes (19): bitset, string, cpuid(), cpuid_x86, brand, f_1_ecx, f_1_edx, f_7_1_eax (+11 more)
 
 ### Community 277 - "Community 277"
-Cohesion: 0.02
-Nodes (99): ../containers/glass_container.dart, backgroundColor, BadgePosition, build, _buildCountBadge, _buildDotBadge, child, count (+91 more)
+Cohesion: 0.01
+Nodes (140): ../containers/glass_container.dart, ../glass_vertical_bar.dart, backgroundColor, BadgePosition, build, _buildCountBadge, _buildDotBadge, child (+132 more)
 
 ### Community 278 - "Community 278"
 Cohesion: 0.19
@@ -3965,19 +3940,19 @@ Nodes (18): CircleImageView, CallkitIncomingActivity, EndedCallkitIncomingBroadc
 
 ### Community 281 - "Community 281"
 Cohesion: 0.03
-Nodes (88): FUNCTION_ATTRIBUTE, whisper_full_get_segment_text(), whisper_full_n_segments(), whisper_mh_ctx_uses_gpu(), json, mutex, string, vector (+80 more)
+Nodes (85): FUNCTION_ATTRIBUTE, whisper_full_get_segment_text(), json, mutex, string, vector, jsonToChar(), mh_gpu_available() (+77 more)
 
 ### Community 282 - "Community 282"
-Cohesion: 0.02
-Nodes (83): CallGlyphPainter, anonymous, _AttachmentSamples, _bubble, build, _choice, count, _day (+75 more)
+Cohesion: 0.03
+Nodes (68): call_permissions.dart, _acceptGroupCall, _attachedGroupService, _callIdForUuid, _callIdFromParams, CallKitMuteLedger, _captureNativeUuid, _captureNativeUuidFromParams (+60 more)
 
 ### Community 283 - "Community 283"
-Cohesion: 0.02
-Nodes (78): activeRooms, desktop, main, otherUserFor, _room, _rooms, shell, userId (+70 more)
+Cohesion: 0.03
+Nodes (62): ConnectionProbe, _downSince, downtimeBetween, instance, isDown, _keep, markDown, markUp (+54 more)
 
 ### Community 284 - "Community 284"
-Cohesion: 0.04
-Nodes (97): CustomPut(), CustomSetup(), CustomTeardown(), EmitAlphaRGB(), EmitAlphaRGBA4444(), EmitAlphaYUV(), EmitFancyRGB(), EmitRescaledAlphaRGB() (+89 more)
+Cohesion: 0.03
+Nodes (109): CustomPut(), CustomSetup(), CustomTeardown(), EmitAlphaRGB(), EmitAlphaRGBA4444(), EmitAlphaYUV(), EmitFancyRGB(), EmitRescaledAlphaRGB() (+101 more)
 
 ### Community 285 - "Community 285"
 Cohesion: 0.06
@@ -3989,11 +3964,11 @@ Nodes (36): Density, static Density get, _, build, chatRowAvatar, chatRowGap, ch
 
 ### Community 287 - "Community 287"
 Cohesion: 0.06
-Nodes (33): FIRInstallations, FIRMessagingCheckinStore, NSOperationQueue, FIRMessagingTokenManager, -cachedTokenInfoWithAuthorizedEntityscope, -checkTokenRefreshPolicyWithIID, -configureTokenOperations, -createDeleteOperationWithAuthorizedEntityscopecheckinPreferencesinstanceIDaction (+25 more)
+Nodes (32): FIRInstallations, NSOperationQueue, FIRMessagingTokenManager, -cachedTokenInfoWithAuthorizedEntityscope, -checkTokenRefreshPolicyWithIID, -configureTokenOperations, -createDeleteOperationWithAuthorizedEntityscopecheckinPreferencesinstanceIDaction, -createFetchOperationWithAuthorizedEntityscopeoptionsinstanceID (+24 more)
 
 ### Community 288 - "Community 288"
-Cohesion: 0.16
-Nodes (33): SharpYuvTransferFunctionType, WEBP_INLINE, FixedPointInterpolation(), FromLinear470Bg(), FromLinear470M(), FromLinear709(), FromLinearBt1361(), FromLinearHlg() (+25 more)
+Cohesion: 0.07
+Nodes (65): fixed_t, fixed_y_t, SharpYuvConversionMatrix, SharpYuvOptions, SharpYuvTransferFunctionType, WEBP_INLINE, SharpYuvTransferFunctionType, WEBP_INLINE (+57 more)
 
 ### Community 289 - "Community 289"
 Cohesion: 0.06
@@ -4001,7 +3976,7 @@ Nodes (33): authors, Flutter Team, dependencies, Flutter, FlutterMacOS, GoogleSi
 
 ### Community 290 - "Community 290"
 Cohesion: 0.04
-Nodes (54): ../core/fight_state.dart, ../core/fight_step.dart, FightState, ack, _advantage, _checkChecksums, checksumInterval, _compare (+46 more)
+Nodes (55): ../core/fight_state.dart, FightState, ../core/fight_step.dart, FightState, ack, _advantage, _checkChecksums, checksumInterval (+47 more)
 
 ### Community 291 - "Community 291"
 Cohesion: 0.06
@@ -4016,8 +3991,8 @@ Cohesion: 0.06
 Nodes (33): code_chip_underlay.dart, InlineSpan?, spoiler_veil.dart, text_runs.dart, TextOverflow?, build, codeBackground, codeBorder (+25 more)
 
 ### Community 294 - "Community 294"
-Cohesion: 0.02
-Nodes (134): _anchor, barrierColor, _bindSheetProgress, blobRadius, blobRect, _bounce, _buildDroplet, contentConcealEnd (+126 more)
+Cohesion: 0.01
+Nodes (166): AnimationStatus get, liquid_morph_physics.dart, MorphSpeed, MorphSpeed get, _anchor, barrierColor, _bindSheetProgress, blobRadius (+158 more)
 
 ### Community 295 - "Community 295"
 Cohesion: 0.12
@@ -4032,16 +4007,16 @@ Cohesion: 0.20
 Nodes (19): double(), extend(), Mode, combined, detached, ntz(), OCB, OCBModeWorker (+11 more)
 
 ### Community 298 - "Community 298"
-Cohesion: 0.04
-Nodes (52): glass_interaction_settings.dart, glass_theme_helpers.dart, static const GlassGlowColors, static const GlassThemeVariant, static const Object, borderRadius, borderRadiusFor, brightness (+44 more)
+Cohesion: 0.03
+Nodes (75): glass_interaction_settings.dart, glass_theme.dart, glass_theme_data.dart, glass_theme_helpers.dart, glass_theme_settings.dart, static const GlassGlowColors, static const GlassThemeVariant, static const Object (+67 more)
 
 ### Community 299 - "Community 299"
 Cohesion: 0.02
 Nodes (83): AnimationController fingerY,, AnimationController flight, chrome, orbFade,, _Poke, swipe_fork/fork_buzz.dart, swipe_fork/fork_gesture.dart, swipe_fork/fork_machine.dart, swipe_fork/fork_options.dart, swipe_fork/fork_overlay.dart (+75 more)
 
 ### Community 300 - "Community 300"
-Cohesion: 0.11
-Nodes (24): FrameCryptionState, FrameCryptor, FrameCryptorKeyDerivationAlgorithm, FrameCryptorKeyProvider, FrameCryptorImpl, Map, MethodCall, Object (+16 more)
+Cohesion: 0.10
+Nodes (26): DataPacketCryptor, FrameCryptionState, FrameCryptor, FrameCryptorKeyDerivationAlgorithm, FrameCryptorKeyProvider, DataPacketCryptorImpl, FrameCryptorImpl, Map (+18 more)
 
 ### Community 301 - "Community 301"
 Cohesion: 0.06
@@ -4069,19 +4044,19 @@ Nodes (31): Adding New Features, Branching Strategy, Code of Conduct, Commit Mes
 
 ### Community 307 - "Community 307"
 Cohesion: 0.05
-Nodes (97): ggml_get_f32_1d(), ggml_get_f32_nd(), ggml_get_i32_1d(), ggml_get_i32_nd(), ggml_set_f32_1d(), ggml_set_f32_nd(), ggml_set_i32_1d(), ggml_set_i32_nd() (+89 more)
+Nodes (82): add_allocated_tensor(), aligned_offset(), alloc_tensor_range(), free_buffers(), get_node_buffer_id(), ggml_backend_alloc_ctx_tensors(), ggml_backend_alloc_ctx_tensors_from_buft(), ggml_backend_alloc_ctx_tensors_from_buft_impl() (+74 more)
 
 ### Community 308 - "Community 308"
 Cohesion: 0.01
-Nodes (143): dust/rub_field.dart, RubHole, HorizontalDragGestureRecognizer, addAllowedPointer, alwaysNeedsCompositing, attach, beginHeal, borderRadius (+135 more)
+Nodes (137): dust/rub_field.dart, RubHole, addAllowedPointer, alwaysNeedsCompositing, attach, beginHeal, borderRadius, brush (+129 more)
 
 ### Community 309 - "Community 309"
 Cohesion: 0.10
 Nodes (13): Array, A, ArraySlice, Bool, Cipher, Element, Index, Int (+5 more)
 
 ### Community 310 - "Community 310"
-Cohesion: 0.04
-Nodes (65): ggml_quantize_mat_q8_0_4x4(), block_iq4_nlx16, block_iq4_nlx4, block_iq4_nlx8, block_mxfp4x4, block_mxfp4x8, block_q2_Kx16, block_q2_Kx8 (+57 more)
+Cohesion: 0.03
+Nodes (72): ggml_quantize_mat_q8_0_4x4(), block_iq4_nlx16, block_iq4_nlx4, block_iq4_nlx8, block_mxfp4x4, block_mxfp4x8, block_q2_Kx16, block_q2_Kx8 (+64 more)
 
 ### Community 311 - "Community 311"
 Cohesion: 0.06
@@ -4096,8 +4071,8 @@ Cohesion: 0.06
 Nodes (31): authors, Your Company, default_subspecs, dependencies, Flutter, OrderedSet, description, homepage (+23 more)
 
 ### Community 314 - "Community 314"
-Cohesion: 0.06
-Nodes (39): HTTPRequestBody, DiagnosticsEvent, DiagnosticsEventsRequest, AnyEncodable, FeatureEventsRequest, StoredFeatureEvent, CacheableNetworkOperationFactory, CallbackCache (+31 more)
+Cohesion: 0.11
+Nodes (29): CacheableNetworkOperation, CacheableNetworkOperationFactory, CallbackCache, IdentityAuthToken, AnonymousBody, Body, CodingKeys, email (+21 more)
 
 ### Community 315 - "Community 315"
 Cohesion: 0.02
@@ -4107,8 +4082,8 @@ Nodes (93): int? pick,, live,, lobby,
   finished,, MatchMode?, abandoned, async, at, away (+85 more)
 
 ### Community 316 - "Community 316"
-Cohesion: 0.03
-Nodes (60): _Spot, _area, _begin, bottom, build, callPipGrowAt, callPipGrowCovers, CallPipStage (+52 more)
+Cohesion: 0.02
+Nodes (93): Curve, activeColor, _animation, animationCurve, animationDuration, build, _controller, count (+85 more)
 
 ### Community 317 - "Community 317"
 Cohesion: 0.06
@@ -4123,12 +4098,12 @@ Cohesion: 0.02
 Nodes (87): int from,, int l,, int l, r, b,, active, activeHit, after, b, _Beat (+79 more)
 
 ### Community 320 - "Community 320"
-Cohesion: 0.02
-Nodes (127): AdaptivePhase get, GlassQuality get, GlassQualityAdapter get, GlassQualityChangeReason get, flutter_webrtc_plugin(), Queue, _adapter, allowStepUp (+119 more)
+Cohesion: 0.03
+Nodes (68): AdaptivePhase get, GlassQuality get, GlassQualityChangeReason get, static GlassQuality?, allowStepUp, _applyQuality, _canChange, _capQuality (+60 more)
 
 ### Community 321 - "Community 321"
-Cohesion: 0.08
-Nodes (24): AudioDeviceKind(), fromAudioDevice(), fromTypeName(), AudioSwitchManager, AudioUtils, AudioDeviceKind, AudioDevice, Class (+16 more)
+Cohesion: 0.10
+Nodes (16): AudioSwitchManager, AudioUtils, AudioDevice, Boolean, Class, Context, List, Map (+8 more)
 
 ### Community 322 - "Community 322"
 Cohesion: 0.04
@@ -4140,15 +4115,15 @@ Nodes (48): FlutterWebRTCPlugin, -audioDeviceModuleDidUpdateDevices, -audioTrack
 
 ### Community 324 - "Community 324"
 Cohesion: 0.01
-Nodes (324): ../calls/group_call_banner.dart, ../calls/group_call_button.dart, build, center, child, _face, match, max (+316 more)
+Nodes (338): ../calls/group_call_banner.dart, ../calls/group_call_button.dart, build, center, child, _face, match, max (+330 more)
 
 ### Community 325 - "Community 325"
-Cohesion: 0.03
-Nodes (67): vad_time_mapping, original_time, processed_time, whisper_aheads_masks, buffer, ctx, m, whisper_kv_cache (+59 more)
+Cohesion: 0.02
+Nodes (86): vad_time_mapping, original_time, processed_time, whisper_aheads_masks, buffer, ctx, m, whisper_kv_cache (+78 more)
 
 ### Community 326 - "Community 326"
-Cohesion: 0.01
-Nodes (184): abstract VoidCallback?, Amplitude, awaitPlatformStart, cancelStartWait, capture, _channel, endPlatformBroadcast, _handlerInstalled (+176 more)
+Cohesion: 0.02
+Nodes (123): abstract VoidCallback?, Amplitude, CameraController?, CameraController? get, CameraLensDirection, CameraLensDirection get, capture_permissions.dart, CaptureDevice (+115 more)
 
 ### Community 327 - "Community 327"
 Cohesion: 0.04
@@ -4179,15 +4154,15 @@ Cohesion: 0.07
 Nodes (29): GIDSignInButtonState, GIDSignInButton, -buttonText, -buttonTextFont, -drawButtonBackground, -drawButtonText, -drawRect, -encodeWithCoder (+21 more)
 
 ### Community 334 - "Community 334"
-Cohesion: 0.04
-Nodes (55): daily_game.dart, DailyGame? get, futoshiki,
+Cohesion: 0.05
+Nodes (40): daily_game.dart, DailyGame? get, futoshiki,
   nonogram,
   minesweeper,
-  starbattle,, DailyGame, GameTier, tierOf, durationMs, finishedAt (+47 more)
+  starbattle,, GameTier, tierOf, achievedAt, avatars, best (+32 more)
 
 ### Community 335 - "Community 335"
-Cohesion: 0.02
-Nodes (90): _api, applyBoard, applyPuzzleAttempt, attach, _attachGen, _board, _dayKey, detach (+82 more)
+Cohesion: 0.04
+Nodes (53): _api, applyBoard, applyPuzzleAttempt, attach, _attachGen, _board, _dayKey, detach (+45 more)
 
 ### Community 336 - "Community 336"
 Cohesion: 0.07
@@ -4204,12 +4179,12 @@ Nodes (50): ember,
   inferno,, angle, build, _c, color, _confetti, confettiCount, core (+42 more)
 
 ### Community 339 - "Community 339"
-Cohesion: 0.11
-Nodes (18): AEAD, AEADChaCha20Poly1305, Authenticator, Error, authenticateError, Poly1305, Array, Authenticator (+10 more)
+Cohesion: 0.09
+Nodes (22): AEAD, AEADChaCha20Poly1305, AEADXChaCha20Poly1305, Authenticator, Error, authenticateError, Poly1305, Array (+14 more)
 
 ### Community 340 - "Community 340"
-Cohesion: 0.02
-Nodes (110): ../media/view_once_fetch.dart, ../media/view_once_media.dart, _Phase, PlayerState, ../transcripts/language_hint.dart, view_once_seal.dart, voice_transcript.dart, api (+102 more)
+Cohesion: 0.09
+Nodes (65): DominantCostRange, DivRound(), CostModelBuild(), BitsEntropyRefine(), ComputeHistogramCost(), DominantCostRangeInit(), FinalHuffmanCost(), GetBinIdForEntropy() (+57 more)
 
 ### Community 341 - "Community 341"
 Cohesion: 0.02
@@ -4236,28 +4211,28 @@ Cohesion: 0.07
 Nodes (28): authors, Your Company, dependencies, description, homepage, license, file, name (+20 more)
 
 ### Community 347 - "Community 347"
-Cohesion: 0.22
-Nodes (10): Bool, Index, Int, S, +(), OrderedSet, SequencedContents, String (+2 more)
+Cohesion: 0.06
+Nodes (37): Array, Units, Array, CS.BigInt, CS.BigUInt, Words, Indices, Int (+29 more)
 
 ### Community 348 - "Community 348"
 Cohesion: 0.07
 Nodes (28): FlutterMacOS, osx, authors, Your Company, dependencies, description, homepage, license (+20 more)
 
 ### Community 349 - "Community 349"
-Cohesion: 0.22
-Nodes (10): Bool, Index, Int, S, +(), OrderedSet, SequencedContents, String (+2 more)
+Cohesion: 0.06
+Nodes (28): AVPlayerViewController, CoreLocation, flutter_callkit_incoming, Int, NSCoder, NSKeyValueObservation, UIView, UIViewController (+20 more)
 
 ### Community 350 - "Community 350"
 Cohesion: 0.02
-Nodes (80): KPose, aim, autoStaff, b, from, held, I, idleFor (+72 more)
+Nodes (81): KPose, aim, autoStaff, b, from, held, I, idleFor (+73 more)
 
 ### Community 351 - "Community 351"
-Cohesion: 0.02
-Nodes (101): audioMuted, callId, CallMediaKind, CallMediaKindWire, camStreamId, connectedAt, copyWith, errorMessage (+93 more)
+Cohesion: 0.03
+Nodes (68): CallOptionsController, CallService, GroupCallService, _announced, applied, apply, applyLater, CallQualityAdapter (+60 more)
 
 ### Community 352 - "Community 352"
-Cohesion: 0.07
-Nodes (30): Constants, HeartbeatLoggingTestUtils, DateFormatter, _ObjC_HeartbeatsPayload, String, Any, Bool, Data (+22 more)
+Cohesion: 0.01
+Nodes (167): Calendar, Error, Constants, HeartbeatLoggingTestUtils, DateFormatter, _ObjC_HeartbeatsPayload, String, Decoder (+159 more)
 
 ### Community 353 - "Community 353"
 Cohesion: 0.09
@@ -4276,12 +4251,12 @@ Cohesion: 0.08
 Nodes (26): FIRMessagingPendingTopicsList, FIRMessagingPendingTopicsListDelegate, FIRMessagingPubSub, FIRMessagingTokenManager, NSError, NSOperationQueue, FIRMessagingPubSub, -addPrefixToTopic (+18 more)
 
 ### Community 357 - "Community 357"
-Cohesion: 0.19
-Nodes (25): fixed_t, fixed_y_t, SharpYuvConversionMatrix, SharpYuvOptions, SharpYuvTransferFunctionType, WEBP_INLINE, clip(), clip_8b() (+17 more)
+Cohesion: 0.03
+Nodes (58): drop_channel_events.dart, DropChannelHandlers, _accepting, addPasteListener, _bundleFrom, canReadClipboard, _channel, DropChannel (+50 more)
 
 ### Community 358 - "Community 358"
-Cohesion: 0.05
-Nodes (38): GDTCCTUploadOperation, -batchByAddingMetricsEventToBatchforTarget, -cancel, -constructRequestProtoWithEvents, -constructRequestWithURLforTargetdata, -eventSelectorTargetwithConditions, -finishOperation, -genericRejectedPromiseErrorWithReason (+30 more)
+Cohesion: 0.07
+Nodes (28): GDTCCTUploadOperation, -batchByAddingMetricsEventToBatchforTarget, -cancel, -constructRequestProtoWithEvents, -constructRequestWithURLforTargetdata, -eventSelectorTargetwithConditions, -finishOperation, -genericRejectedPromiseErrorWithReason (+20 more)
 
 ### Community 359 - "Community 359"
 Cohesion: 0.07
@@ -4320,12 +4295,12 @@ Cohesion: 0.08
 Nodes (23): authors, Your Company, dependencies, Flutter, description, homepage, license, file (+15 more)
 
 ### Community 369 - "Community 369"
-Cohesion: 0.10
-Nodes (20): ../call_pip.dart, CallPip?, CallPip get, FakeVideoRenderer, RTCVideoRenderer, _bind, _bound, build (+12 more)
+Cohesion: 0.03
+Nodes (58): active, announcesRole, bundledUrl, _custom, deploymentUrl, followsDirectives, forget, hasBundled (+50 more)
 
 ### Community 370 - "Community 370"
-Cohesion: 0.02
-Nodes (133): CustomDebugStringConvertible, AppleReceipt, AppleReceipt.Environment, Environment, production, sandbox, unknown, xcode (+125 more)
+Cohesion: 0.01
+Nodes (144): CustomDebugStringConvertible, AppleReceipt, AppleReceipt.Environment, Environment, production, sandbox, unknown, xcode (+136 more)
 
 ### Community 371 - "Community 371"
 Cohesion: 0.06
@@ -4336,8 +4311,8 @@ Cohesion: 0.11
 Nodes (17): FilterLoop24(), FilterLoop26(), HFilter16(), HFilter16i(), HFilter8(), HFilter8i(), SimpleHFilter16(), SimpleHFilter16i() (+9 more)
 
 ### Community 373 - "Community 373"
-Cohesion: 0.04
-Nodes (71): decode_q_Kx8_6bit_scales(), ggml_gemm_iq4_nl_4x4_q8_0(), ggml_gemm_mxfp4_4x4_q8_0(), ggml_gemm_q4_0_4x4_q8_0(), ggml_gemm_q4_0_4x8_q8_0(), ggml_gemm_q4_0_8x8_q8_0(), ggml_gemm_q4_K_8x4_q8_K(), ggml_gemm_q4_K_8x8_q8_K() (+63 more)
+Cohesion: 0.05
+Nodes (59): decode_q_Kx8_6bit_scales(), ggml_gemm_iq4_nl_4x4_q8_0(), ggml_gemm_mxfp4_4x4_q8_0(), ggml_gemm_q4_0_4x4_q8_0(), ggml_gemm_q4_0_4x8_q8_0(), ggml_gemm_q4_K_8x4_q8_K(), ggml_gemm_q4_K_8x8_q8_K(), ggml_gemm_q5_K_8x4_q8_K() (+51 more)
 
 ### Community 374 - "Community 374"
 Cohesion: 0.32
@@ -4372,8 +4347,8 @@ Cohesion: 0.08
 Nodes (23): authors, dependencies, description, homepage, license, file, name, platforms (+15 more)
 
 ### Community 382 - "Community 382"
-Cohesion: 0.10
-Nodes (26): CheckpointResolutionReason, CheckpointEvent.Data, CheckpointHitResult, configurationUnavailable, noMatch, presentUI, returnData, unknownCheckpoint (+18 more)
+Cohesion: 0.04
+Nodes (54): alert_burst.dart, AlertBurst, ../audio/alert_sounds.dart, linux_notifier.dart, add, avatarStorageId, BannerCard, BannerComposer (+46 more)
 
 ### Community 383 - "Community 383"
 Cohesion: 0.12
@@ -4381,11 +4356,13 @@ Nodes (26): Background, Bool, Border, ColorScheme, ComponentOverrides, PartialTa
 
 ### Community 384 - "Community 384"
 Cohesion: 0.07
-Nodes (56): dl_handle, dl_handle_ptr, dl_error(), dl_get_sym(), dl_load_library(), ggml_backend_dev_init(), ggml_backend_dev_name(), ggml_backend_dev_type() (+48 more)
+Nodes (57): dl_handle, dl_handle_ptr, dl_error(), dl_get_sym(), dl_load_library(), ggml_backend_dev_backend_reg(), ggml_backend_dev_init(), ggml_backend_dev_name() (+49 more)
 
 ### Community 385 - "Community 385"
 Cohesion: 0.01
-Nodes (254): EditableTextState, glass_reveal.dart, ../glass_surface.dart, hover_hint.dart, ../keyboard/app_shortcuts.dart, KeyCombo, ShortcutDef, keycaps.dart (+246 more)
+Nodes (194): Animatable, glass_hud.dart, _GlassContextMenuRoute, PopupRoute, progress_ring.dart, Rect? anchor,
+  bool, required String label,
+  Duration, ../theme/motion.dart (+186 more)
 
 ### Community 386 - "Community 386"
 Cohesion: 0.11
@@ -4404,12 +4381,12 @@ Cohesion: 0.02
 Nodes (80): KPalette, alt, base, bbOf, bez, c, cel, _circ (+72 more)
 
 ### Community 390 - "Community 390"
-Cohesion: 0.09
-Nodes (23): FIRMessagingAuthService, FIRMessagingCheckinPreferences, FIRMessagingCheckinService, FIRMessagingCheckinStore, NSTimer, FIRMessagingAuthService, -cachedCheckinMatchesCheckin, -calculateNextCheckinRetryIntervalInSeconds (+15 more)
+Cohesion: 0.10
+Nodes (20): FIRMessagingCheckinStore, NSTimer, FIRMessagingAuthService, -cachedCheckinMatchesCheckin, -calculateNextCheckinRetryIntervalInSeconds, -checkinPreferences, -clearScheduledCheckinTimer, -dealloc (+12 more)
 
 ### Community 391 - "Community 391"
-Cohesion: 0.03
-Nodes (77): Bool, ArrayOperator, `in`, notIn, CodingKeys, conditions, name, `operator` (+69 more)
+Cohesion: 0.04
+Nodes (49): bytes, c, cam, endRecording, foe, forceMove, idx, img (+41 more)
 
 ### Community 392 - "Community 392"
 Cohesion: 0.08
@@ -4436,8 +4413,8 @@ Cohesion: 0.07
 Nodes (24): SimulcastVideoEncoderFactory, Array, Boolean, ExecutorService, Int, Long, String, VideoCodecInfo (+16 more)
 
 ### Community 398 - "Community 398"
-Cohesion: 0.02
-Nodes (84): class RenderLiquidGlass extends, class RenderLiquidGlassBlendGroup extends, attach, blend, build, child, _computeShapeInfo, createRenderObject (+76 more)
+Cohesion: 0.05
+Nodes (50): _appendChunks, argb, bytes, decodeDrawBatch, DrawClear, DrawOp, encodeDrawBatch, flat (+42 more)
 
 ### Community 399 - "Community 399"
 Cohesion: 0.02
@@ -4456,12 +4433,12 @@ Cohesion: 0.19
 Nodes (24): abs_mips32(), do_filter2(), do_filter4(), do_filter6(), FilterLoop24(), FilterLoop26(), hev(), HFilter16() (+16 more)
 
 ### Community 403 - "Community 403"
-Cohesion: 0.02
-Nodes (80): ../../interactive/glass_button.dart, borderColor, borderRadius, build, _buildChildrenWithDividers, _buildItemWidgets, children, createState (+72 more)
+Cohesion: 0.01
+Nodes (148): AnchorStretchSettings?, glass_button.dart, ../../interactive/glass_button.dart, borderColor, borderRadius, build, _buildChildrenWithDividers, _buildItemWidgets (+140 more)
 
 ### Community 404 - "Community 404"
-Cohesion: 0.05
-Nodes (133): DominantCostRange, DivRound(), CostModelBuild(), AddSingleLiteral(), BackwardReferences2DLocality(), BackwardReferencesLz77(), BackwardReferencesLz77Box(), BackwardReferencesRle() (+125 more)
+Cohesion: 0.08
+Nodes (78): BackwardReferencesHashChainFollowChosenPath(), TraceBackwards(), VP8LBackwardReferencesTraceBackwards(), AddSingleLiteral(), BackwardReferences2DLocality(), BackwardReferencesLz77(), BackwardReferencesLz77Box(), BackwardReferencesRle() (+70 more)
 
 ### Community 405 - "Community 405"
 Cohesion: 0.08
@@ -4505,19 +4482,19 @@ Nodes (24): Authorization Method, Authorizing, Changing your Authorization Flows
 
 ### Community 415 - "Community 415"
 Cohesion: 0.04
-Nodes (55): CallLogSummary? get, addFavourite, all, _allLoading, allTime, badgeCount, _cache, _cacheHead (+47 more)
+Nodes (56): CallLogSummary? get, addFavourite, all, _allLoading, allTime, badgeCount, _cache, _cacheHead (+48 more)
 
 ### Community 416 - "Community 416"
 Cohesion: 0.07
-Nodes (21): android, Array, Boolean, Configuration, Context, Double, FlutterEngine, Int (+13 more)
+Nodes (22): android, Array, Boolean, Configuration, Context, Double, FlutterEngine, Int (+14 more)
 
 ### Community 417 - "Community 417"
-Cohesion: 0.04
-Nodes (35): LocalAudioTrack, AudioTrackSink, EglBase, EglRenderer, GlDrawer, AudioTrackInterceptor, MediaRecorderImpl, RendererEvents (+27 more)
+Cohesion: 0.07
+Nodes (20): EglBase, EglRenderer, GlDrawer, RendererEvents, EventSink, MediaStream, Object, Override (+12 more)
 
 ### Community 418 - "Community 418"
-Cohesion: 0.02
-Nodes (91): FightState get, ../net/fight_link.dart, FightLink, FightPipe, _Pipe, ../net/rollback_session.dart, String matchId,, alt (+83 more)
+Cohesion: 0.13
+Nodes (14): set, AVAudioSession, Bool, CXAnswerCallAction, CXEndCallAction, CXSetHeldCallAction, CXSetMutedCallAction, String (+6 more)
 
 ### Community 419 - "Community 419"
 Cohesion: 0.15
@@ -4528,16 +4505,16 @@ Cohesion: 0.07
 Nodes (50): around(), colCells(), confinement(), Explained, futoshikiHint(), HintKind, latinStep(), LatinUnit (+42 more)
 
 ### Community 421 - "Community 421"
-Cohesion: 0.11
-Nodes (15): WebPInitUpsamplersMSA(), WebPInitUpsamplersNEON(), WebPInitUpsamplersSSE2(), WebPInitYUV444ConvertersSSE2(), WebPInitUpsamplersSSE41(), WebPInitYUV444ConvertersSSE41(), WebPGetLinePairConverter(), WebPInitUpsamplers() (+7 more)
+Cohesion: 0.08
+Nodes (24): WebPInitUpsamplersMIPSdspR2(), WebPInitYUV444ConvertersMIPSdspR2(), YuvToArgb(), YuvToBgr(), YuvToBgra(), YuvToRgb(), YuvToRgb565(), YuvToRgba() (+16 more)
 
 ### Community 422 - "Community 422"
 Cohesion: 0.23
 Nodes (23): ConvertARGBToUV_SSE41(), ConvertARGBToY_SSE41(), ConvertBGR24ToY_SSE41(), ConvertRGB24ToY_SSE41(), ConvertRGBA32ToUV_SSE41(), ConvertRGBToUV_SSE41(), ConvertRGBToY_SSE41(), ConvertYUV444ToRGB_SSE41() (+15 more)
 
 ### Community 423 - "Community 423"
-Cohesion: 0.03
-Nodes (68): drop_cards.dart, accent, assessment, build, depth, DropCard, dropCardFan, dropFanHeight (+60 more)
+Cohesion: 0.02
+Nodes (104): drop_cards.dart, accent, assessment, build, depth, DropCard, dropCardFan, dropFanHeight (+96 more)
 
 ### Community 424 - "Community 424"
 Cohesion: 0.01
@@ -4593,7 +4570,7 @@ Nodes (23): FBLPromise, -addPendingObject, -chainOnQueuechainedFulfillchainedRej
 
 ### Community 437 - "Community 437"
 Cohesion: 0.01
-Nodes (320): _After, AuthService, _ece, _FakeAuth, _FakeRepo, friends, getProfile, incomingRequests (+312 more)
+Nodes (243): _After, ChildPolicy get, _Api, build, _Case, _cases, context, createState (+235 more)
 
 ### Community 438 - "Community 438"
 Cohesion: 0.11
@@ -4604,12 +4581,12 @@ Cohesion: 0.03
 Nodes (76): character_def.dart, _bellyBounce, buildBoom, _dohyoCharge, _tsuppari, _uwatenage, _yokozunaThunder, buildBruno (+68 more)
 
 ### Community 440 - "Community 440"
-Cohesion: 0.10
-Nodes (18): ActivityAware, AudioProcessingController, DefaultLifecycleObserver, FlutterPluginBinding, LifecycleOwner, Activity, ActivityPluginBinding, BinaryMessenger (+10 more)
+Cohesion: 0.09
+Nodes (19): ActivityAware, AudioProcessingController, DefaultLifecycleObserver, FlutterPluginBinding, LifecycleOwner, Activity, ActivityPluginBinding, BinaryMessenger (+11 more)
 
 ### Community 441 - "Community 441"
-Cohesion: 0.01
-Nodes (237): art, bytes, c, camera, f, img, main, outDir (+229 more)
+Cohesion: 0.03
+Nodes (56): art, bytes, c, camera, f, img, main, outDir (+48 more)
 
 ### Community 442 - "Community 442"
 Cohesion: 0.19
@@ -4620,20 +4597,20 @@ Cohesion: 0.10
 Nodes (9): String, A, Array, Bool, Cipher, SHA3, UInt16, UInt32 (+1 more)
 
 ### Community 444 - "Community 444"
-Cohesion: 0.07
-Nodes (27): FileManager, URL, Any, String, TimeInterval, URL, Bool, Int (+19 more)
+Cohesion: 0.14
+Nodes (15): Any, Bool, Double, FlutterBinaryMessenger, FlutterMethodCall, FlutterMethodChannel, FlutterResult, NSDraggingInfo (+7 more)
 
 ### Community 445 - "Community 445"
 Cohesion: 0.05
-Nodes (38): ../data/vanish_controller.dart, VanishController, ../privacy/vanish_rules.dart, VanishState, VanishScope, build, _clock, color (+30 more)
+Nodes (39): ../data/vanish_controller.dart, VanishController, ../privacy/capture_protection.dart, ../privacy/vanish_rules.dart, VanishState, VanishScope, build, _clock (+31 more)
 
 ### Community 446 - "Community 446"
 Cohesion: 0.25
 Nodes (18): CallkitIncomingBroadcastReceiver, getIntent(), getIntentAccept(), getIntentCallback(), getIntentConnected(), getIntentDecline(), getIntentEnded(), getIntentHeldByCell() (+10 more)
 
 ### Community 447 - "Community 447"
-Cohesion: 0.02
-Nodes (116): call_chrome.dart, accepts, begin, countVideoTransceivers, dirty, ensureRecvVideoSlots, false, finish (+108 more)
+Cohesion: 0.03
+Nodes (58): DiagRouteTracker, NavigatorObserver, _RouteStack get, _SettingsPaneObserver, static const WebLocation, static final WebUrlSync, _Pushes, ValueGetter (+50 more)
 
 ### Community 448 - "Community 448"
 Cohesion: 0.09
@@ -4668,20 +4645,20 @@ Cohesion: 0.09
 Nodes (22): GACAppCheckBackoffOperationFailure, -init, -initWithFinishDateerrorbackoffTyperetryCount, -initWithFinishDateerrorbackoffTyperetryCountNS_DESIGNATED_INITIALIZER, -nextRetryFailureWithFailurefinishDateerrorbackoffType, _GACAppCheckBackoffWrapper, -applyBackoffToOperationerrorHandler, -currentDateProvider (+14 more)
 
 ### Community 456 - "Community 456"
-Cohesion: 0.03
-Nodes (71): PresenceStore, package:monkeyhub/data/presence_store.dart, package:monkeyhub/models/mention.dart, package:monkeyhub/services/link_preview_service.dart, package:monkeyhub/widgets/chat_bottom_inset.dart, package:monkeyhub/widgets/text_runs.dart, package:monkeyhub/widgets/timeline_list_view.dart, _Sub get (+63 more)
+Cohesion: 0.04
+Nodes (48): PresenceStore, package:fake_async/fake_async.dart, package:monkeyhub/data/presence_store.dart, package:monkeyhub/data/username_availability_controller.dart, package:monkeyhub/models/mention.dart, package:monkeyhub/screens/profile_screen.dart, package:monkeyhub/services/link_preview_service.dart, package:monkeyhub/widgets/message_arrivals.dart (+40 more)
 
 ### Community 457 - "Community 457"
-Cohesion: 0.01
-Nodes (135): ../../constants/glass_defaults.dart, ../../constants/glass_shadow.dart, ambientRim, ambientStrength, backerColor, blur, blurWeight, bodyMode (+127 more)
+Cohesion: 0.03
+Nodes (78): ambientRim, ambientStrength, backerColor, blur, blurWeight, bodyMode, bodyShade, chromaticAberration (+70 more)
 
 ### Community 458 - "Community 458"
-Cohesion: 0.04
-Nodes (47): fight_gamepad.dart, Offset? origin,, Offset? _stickOrigin,, _bits, _Btn, _btnPointers, _btnRects, build (+39 more)
+Cohesion: 0.03
+Nodes (67): ../core/input.dart, fight_gamepad.dart, Offset? origin,, Offset? _stickOrigin,, package:gamepads/gamepads.dart, package:monkeyhub/fight/view/fight_gamepad.dart, _bits, _Btn (+59 more)
 
 ### Community 459 - "Community 459"
 Cohesion: 0.02
-Nodes (96): _InheritedReorderProxy, ChallengeScope, ../engine/glass_glow.dart, ../engine/liquid_glass_blend_group.dart, _InheritedLiquidGlassBlendGroup, ../engine/liquid_glass.dart, ../engine/liquid_glass_layer.dart, ../engine/liquid_glass_settings.dart (+88 more)
+Nodes (109): BackdropKey, _InheritedReorderProxy, ChallengeScope, _InheritedLiquidGlassBlendGroup, glass_backdrop_group_boundary.dart, InheritedWidget, _NativeLayerScope, GlassModalSheetStateProvider (+101 more)
 
 ### Community 460 - "Community 460"
 Cohesion: 0.03
@@ -4729,7 +4706,7 @@ Nodes (21): 2020-06-30 -- v0.61.0, 2020-06 -- v0.60.0, 2020-07-15 -- v0.61.1, 20
 
 ### Community 471 - "Community 471"
 Cohesion: 0.06
-Nodes (57): ggml_backend_cpu_context, abort_callback_data, n_threads, threadpool, use_ref, work_data, work_size, ggml_backend_cpu_device_buffer_from_host_ptr() (+49 more)
+Nodes (58): ggml_backend_cpu_context, abort_callback, abort_callback_data, n_threads, threadpool, use_ref, work_data, work_size (+50 more)
 
 ### Community 472 - "Community 472"
 Cohesion: 0.02
@@ -4740,16 +4717,16 @@ Cohesion: 0.08
 Nodes (23): Bitmap, Bundle, ByteArray, ExoPlayer, ImageView, Int, List, String (+15 more)
 
 ### Community 474 - "Community 474"
-Cohesion: 0.23
-Nodes (15): buildCounterValue(), CTR, CTRCounter, CTRModeWorker, Error, invalidInitializationVector, Array, ArraySlice (+7 more)
+Cohesion: 0.26
+Nodes (13): buildCounterValue(), CTR, CTRCounter, CTRModeWorker, Array, ArraySlice, BlockModeOption, CipherModeWorker (+5 more)
 
 ### Community 475 - "Community 475"
-Cohesion: 0.02
-Nodes (128): ClampingScrollPhysics, DraggableScrollableNotification, _RailHeader, _ExpandFirstScrollPhysics, _ToolbarDelegate, _PinnedLabel, _PinnedPreview, _TopClampScrollPhysics (+120 more)
+Cohesion: 0.04
+Nodes (50): ../auth/session_guard.dart, ../auth/session_store.dart, action, _awaitConnected, _bindSubscription, _boundUrl, _c, cancel (+42 more)
 
 ### Community 476 - "Community 476"
-Cohesion: 0.03
-Nodes (71): class _RenderLightweightGlass extends, FragmentShader?, FragmentShader? get, ImageFilter?, FragmentShaderUniformsExtension, _index, setColor, setFloat (+63 more)
+Cohesion: 0.06
+Nodes (22): LocalAudioTrack, AudioTrackSink, AudioTrackInterceptor, FrameCapturer, MediaRecorderImpl, AudioSamples, AudioTrack, Override (+14 more)
 
 ### Community 477 - "Community 477"
 Cohesion: 0.10
@@ -4784,8 +4761,8 @@ Cohesion: 0.08
 Nodes (23): authors, Flutter Team, dependencies, Flutter, description, homepage, ios, frameworks (+15 more)
 
 ### Community 485 - "Community 485"
-Cohesion: 0.03
-Nodes (72): Alignment, _OutsideRectClipper, CustomClipper, alignment, animation, build, child, contentSigma (+64 more)
+Cohesion: 0.04
+Nodes (47): age_gate.dart, _adoptSession, _adoptUsername, _afterSignOut, _api, applyAccountType, changeUsername, changeUsernameWithProvider (+39 more)
 
 ### Community 486 - "Community 486"
 Cohesion: 0.05
@@ -4793,23 +4770,23 @@ Nodes (40): bot.dart, BotLevel, characters/roster.dart, _aaRate, _antiAir, _anti
 
 ### Community 487 - "Community 487"
 Cohesion: 0.00
-Nodes (772): app_brand_mark.dart, attachment_bubble_frame.dart, _Backdrop, ConnectionPhase, ../backend/connection_health.dart, BoxConstraints?, Brightness?, ../chat_games/match_face.dart (+764 more)
+Nodes (822): app_brand_mark.dart, attachment_bubble_frame.dart, _Backdrop, ConnectionPhase, ../backend/connection_health.dart, BoxConstraints?, Brightness?, ../chat_games/match_face.dart (+814 more)
 
 ### Community 488 - "Community 488"
 Cohesion: 0.03
 Nodes (67): Color line,, Color top,, Picture? far, mid, near,, bottom, c, cam, cel, count (+59 more)
 
 ### Community 489 - "Community 489"
-Cohesion: 0.03
-Nodes (71): @nonVirtual, BackdropKey? get, Matrix4 get, alwaysNeedsCompositing, attach, _backdropKey, backdropPassClipRectLocal, _base (+63 more)
+Cohesion: 0.05
+Nodes (44): CachedNetworkImage, CacheManager, build, createState, initState, main, _pack, _Page (+36 more)
 
 ### Community 490 - "Community 490"
-Cohesion: 0.10
-Nodes (21): Heartbeat, TimePeriod, daily, HeartbeatsBundle, HeartbeatsPayloadConvertible, Error, outOfBoundsPush, Date (+13 more)
+Cohesion: 0.04
+Nodes (47): armed, build, _calm, createState, debugMotes, debugTicking, dest, didUpdateWidget (+39 more)
 
 ### Community 491 - "Community 491"
 Cohesion: 0.04
-Nodes (56): Curve get, accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body (+48 more)
+Nodes (56): accent, accentInk, accentSoft, avatarGradient, background, backgroundLayer, body, bodyEmph (+48 more)
 
 ### Community 492 - "Community 492"
 Cohesion: 0.11
@@ -4876,12 +4853,12 @@ Nodes (109): Color? tintColor,
   GlassSurfaceStyle, _activeCompactIsTime, arrowColor, build (+101 more)
 
 ### Community 507 - "Community 507"
-Cohesion: 0.15
-Nodes (16): BackendConfiguration, Bool, CallbackCache, CreateTicketResponseHandler, CustomerCenterConfigCallback, CustomerCenterConfigResponseHandler, CodingKeys, appUserID (+8 more)
+Cohesion: 0.05
+Nodes (44): PresenceLease, Listenable?, allInteraction, dispose, initState, isFocused, isHovered, isPressed (+36 more)
 
 ### Community 508 - "Community 508"
 Cohesion: 0.01
-Nodes (247): dart:typed_data, _appendChunks, argb, bytes, decodeDrawBatch, DrawClear, DrawOp, encodeDrawBatch (+239 more)
+Nodes (213): AnimatedOpacity, dart:typed_data, InteractiveViewer, _, BlobUrl, create, revoke, _ (+205 more)
 
 ### Community 509 - "Community 509"
 Cohesion: 0.05
@@ -4892,28 +4869,28 @@ Cohesion: 0.03
 Nodes (66): a, along, boxCentre, c, cam, cel, circ, clipped (+58 more)
 
 ### Community 511 - "Community 511"
-Cohesion: 0.18
-Nodes (12): Base, BaseCollection, Collection, BatchedCollection, BatchedCollectionIndex, BatchedCollectionType, Collection, Bool (+4 more)
+Cohesion: 0.10
+Nodes (20): Base, BaseCollection, Collection, BatchedCollection, BatchedCollectionIndex, BatchedCollectionType, Collection, SecureBytes (+12 more)
 
 ### Community 512 - "Community 512"
-Cohesion: 0.00
-Nodes (627): AnimatedContainer, AnimatedOpacity, AspectRatio, ada, bob, host, main, row (+619 more)
+Cohesion: 0.01
+Nodes (320): AspectRatio, anonymous, _AttachmentSamples, _bubble, build, _choice, count, _day (+312 more)
 
 ### Community 513 - "Community 513"
-Cohesion: 0.29
-Nodes (11): CollectHistogram_SSE41(), Disto16x16_SSE41(), Disto4x4_SSE41(), DoQuantizeBlock_SSE41(), Quantize2Blocks_SSE41(), QuantizeBlock_SSE41(), QuantizeBlockWHT_SSE41(), TTransform_SSE41() (+3 more)
+Cohesion: 0.16
+Nodes (20): PrintReg(), VP8HorizontalAdd8b(), VP8L32bToPlanar_SSE2(), VP8PlanarTo24b_SSE2(), VP8Transpose_2_4x4_16b(), Transform_SSE2(), CollectHistogram_SSE41(), Disto16x16_SSE41() (+12 more)
 
 ### Community 514 - "Community 514"
 Cohesion: 0.02
-Nodes (100): Axis, axis, build, color, endIndent, GlassDivider, height, indent (+92 more)
+Nodes (100): ../../constants/glass_defaults.dart, glass_effect.dart, activeColor, autofocus, build, _buildThumbGlass, _cleanupDrag, createState (+92 more)
 
 ### Community 515 - "Community 515"
-Cohesion: 0.05
-Nodes (57): ggml_bitset_t, ggml_cpu_try_fuse_ops(), ggml_get_n_tasks(), ggml_graph_plan(), ggml_vec_dot_mxfp4_q8_0_generic(), ggml_build_backward_expand(), ggml_can_fuse_subgraph_ext(), ggml_flash_attn_ext_get_prec() (+49 more)
+Cohesion: 0.06
+Nodes (50): ggml_bitset_t, ggml_cpu_try_fuse_ops(), ggml_get_n_tasks(), ggml_graph_plan(), ggml_vec_dot_mxfp4_q8_0_generic(), ggml_build_backward_expand(), ggml_can_fuse_subgraph_ext(), ggml_flash_attn_ext_get_prec() (+42 more)
 
 ### Community 516 - "Community 516"
-Cohesion: 0.03
-Nodes (62): adaptive_glass.dart, _ClipPathLayer, _activeShader, alwaysNeedsCompositing, ambientRim, backdropLuma, _backgroundImage, backgroundKey (+54 more)
+Cohesion: 0.01
+Nodes (148): adaptive_glass.dart, drawGlow, _glow, _glowImage, _gp, img, class _RenderLightweightGlass extends, _ClipPathLayer (+140 more)
 
 ### Community 517 - "Community 517"
 Cohesion: 0.25
@@ -4926,19 +4903,19 @@ Nodes (40): required bool hideAutoUrls,
 
 ### Community 519 - "Community 519"
 Cohesion: 0.03
-Nodes (57): alive, _build, _built, c, _cache, capacity, clear, colors (+49 more)
+Nodes (56): alive, _build, _built, c, _cache, capacity, clear, colors (+48 more)
 
 ### Community 520 - "Community 520"
-Cohesion: 0.04
-Nodes (50): _, _anchor, at, _board, _boot, build, _clear, clue (+42 more)
+Cohesion: 0.05
+Nodes (42): CameraExposureMode, CameraFocusMode, CameraUtils, setExposureMode, setExposurePoint, setFocusMode, setFocusPoint, setZoom (+34 more)
 
 ### Community 521 - "Community 521"
 Cohesion: 0.11
 Nodes (18): dispatch_queue_t, GACAppCheckTokenRefreshResult, GACTimerProvider, NSUInteger, GACAppCheckTokenRefresher, -backoffTimeForRetryCount, -cancelTimer, -dealloc (+10 more)
 
 ### Community 522 - "Community 522"
-Cohesion: 0.01
-Nodes (142): BananaPill, _BananaPillState, build, _changed, createState, dispose, initState, _pops (+134 more)
+Cohesion: 0.04
+Nodes (45): _addLine, anonymous, build, correctIndex, createState, _cta, dispose, endsAt (+37 more)
 
 ### Community 523 - "Community 523"
 Cohesion: 0.11
@@ -4949,8 +4926,8 @@ Cohesion: 0.11
 Nodes (18): dispatch_queue_t, GACAppCheckTokenRefreshResult, GACTimerProvider, NSUInteger, GACAppCheckTokenRefresher, -backoffTimeForRetryCount, -cancelTimer, -dealloc (+10 more)
 
 ### Community 525 - "Community 525"
-Cohesion: 0.10
-Nodes (56): byte_container_with_subtype, const_iterator, const_reference, difference_type, false_type, iter_impl, iteration_proxy, iterator (+48 more)
+Cohesion: 0.11
+Nodes (53): byte_container_with_subtype, const_iterator, const_reference, difference_type, initializer_list_t, iter_impl, iteration_proxy, iterator (+45 more)
 
 ### Community 526 - "Community 526"
 Cohesion: 0.04
@@ -4970,19 +4947,19 @@ Nodes (17): chat_user.dart, family.dart, friend_request_message.dart, RequestSta
 
 ### Community 530 - "Community 530"
 Cohesion: 0.05
-Nodes (48): AnyDecodable, Bool, Decoder, ExitOffers, Int, PaywallComponent, PaywallComponentsData, PaywallData (+40 more)
+Nodes (43): _api, attach, _bare, canUseOutsideMedia, _catalog, _catalogLoaded, debugSeed, deletePersonalSticker (+35 more)
 
 ### Community 531 - "Community 531"
 Cohesion: 0.06
 Nodes (32): archive, comment, concedePuzzle, _cv, deleteComment, FeedApi, FeedBoard, fromJson (+24 more)
 
 ### Community 532 - "Community 532"
-Cohesion: 0.12
-Nodes (22): FlutterDesktopPixelBuffer, CheckMediaStream(), CheckVideoTrack(), CopyPixelBuffer(), CreateVideoRendererTexture(), FlutterVideoRendererManager(), initialize(), OnFrame() (+14 more)
+Cohesion: 0.08
+Nodes (35): FlutterDesktopPixelBuffer, RTCLoggingSeverity, OnPeerConnectionState(), peerConnectionStateString(), CheckMediaStream(), CheckVideoTrack(), CopyPixelBuffer(), CreateVideoRendererTexture() (+27 more)
 
 ### Community 533 - "Community 533"
-Cohesion: 0.02
-Nodes (114): AnchorStretchSettings?, Curve, glass_button.dart, anchorStretch, anchorStretchSettings, autofocus, build, _chipShape (+106 more)
+Cohesion: 0.08
+Nodes (20): EncoderConfig, MediaCodecInfo, MediaFormat, AudioFileRenderer, AudioSamplesInterceptor, VideoFileRenderer, SamplesReadyCallback, AudioSamples (+12 more)
 
 ### Community 534 - "Community 534"
 Cohesion: 0.12
@@ -4997,8 +4974,8 @@ Cohesion: 0.11
 Nodes (18): NSString, FIRMessagingTokenOperation, -addCompletionHandler, -cancel, -dealloc, -finishWithResulttokenerror, -HTTPAuthHeaderFromCheckin, -initWithActionforAuthorizedEntityscopeoptionscheckinPreferencesinstanceIDheartbeatLogger (+10 more)
 
 ### Community 537 - "Community 537"
-Cohesion: 0.02
-Nodes (83): DesktopCapturer, DesktopCapturerNative, DesktopCapturerSourceNative, errorListener, fromMap, getSources, getThumbnail, handleEvent (+75 more)
+Cohesion: 0.04
+Nodes (52): DesktopCapturer, DesktopCapturerNative, DesktopCapturerSourceNative, errorListener, fromMap, getSources, getThumbnail, handleEvent (+44 more)
 
 ### Community 538 - "Community 538"
 Cohesion: 0.05
@@ -5006,7 +4983,7 @@ Nodes (41): FIRApp, -actualBundleID, -addAppToAppDictionary, -allApps, -appDidBe
 
 ### Community 539 - "Community 539"
 Cohesion: 0.05
-Nodes (56): Allocator, boolean_t, compares_unordered, const_reverse_iterator, else, initializer_list, It, JSON_HEDLEY_RETURNS_NON_NULL (+48 more)
+Nodes (45): Allocator, compares_unordered, const_reverse_iterator, else, initializer_list, It, JSON_HEDLEY_RETURNS_NON_NULL, adl_serializer (+37 more)
 
 ### Community 540 - "Community 540"
 Cohesion: 0.18
@@ -5021,8 +4998,8 @@ Cohesion: 0.10
 Nodes (37): FlutterPeerConnectionObserver, ParseConstraintType, CreateIceServers(), FlutterWebRTCBase(), GenerateUUID(), GetKeyProviderForId(), GetRtpReceiverById(), GetRtpSenderById() (+29 more)
 
 ### Community 544 - "Community 544"
-Cohesion: 0.11
-Nodes (21): BlockMode, ECB, ECBModeWorker, Error, invalidInitializationVector, PCBC, PCBCModeWorker, Array (+13 more)
+Cohesion: 0.24
+Nodes (11): Error, invalidInitializationVector, PCBC, PCBCModeWorker, Array, ArraySlice, BlockModeOption, CipherModeWorker (+3 more)
 
 ### Community 545 - "Community 545"
 Cohesion: 0.12
@@ -5041,8 +5018,8 @@ Cohesion: 0.12
 Nodes (14): Boolean, Canvas, Configuration, Context, FloatArray, Int, List, Path (+6 more)
 
 ### Community 549 - "Community 549"
-Cohesion: 0.17
-Nodes (9): Clip8(), YuvToArgb(), YuvToBgr(), YuvToBgra(), YuvToRgb(), YuvToRgb565(), YuvToRgba(), YuvToRgba4444() (+1 more)
+Cohesion: 0.15
+Nodes (11): Clip8(), WebPInitUpsamplersMSA(), YuvToArgb(), YuvToBgr(), YuvToBgra(), YuvToRgb(), YuvToRgb565(), YuvToRgba() (+3 more)
 
 ### Community 550 - "Community 550"
 Cohesion: 0.03
@@ -5062,23 +5039,23 @@ Nodes (8): GULKeychainStorage, NSString, GACAppCheckStorage, -getToken, -initWit
 
 ### Community 554 - "Community 554"
 Cohesion: 0.01
-Nodes (162): CaseIterable, DefaultValueProvider, CustomerCenterPresentationMode, fullScreen, sheet, Decoder, Encoder, Self (+154 more)
+Nodes (158): CaseIterable, DefaultValueProvider, CustomerCenterPresentationMode, fullScreen, sheet, Decoder, Encoder, Self (+150 more)
 
 ### Community 555 - "Community 555"
-Cohesion: 0.12
-Nodes (17): GTMSessionCookieStorage, -cookieAcceptPolicy, -cookieMatchingCookie, -cookies, -cookiesForURL, -deleteCookie, -getCookiesForTaskcompletionHandler, -hasCookieExpired (+9 more)
+Cohesion: 0.07
+Nodes (29): GTMSessionCookieStorage, -cookieAcceptPolicy, -cookieMatchingCookie, -cookies, -cookiesForURL, -deleteCookie, -getCookiesForTaskcompletionHandler, -hasCookieExpired (+21 more)
 
 ### Community 556 - "Community 556"
 Cohesion: 0.04
-Nodes (54): _anim, _art, board, build, capturers, cell, center, CheckersAnimation (+46 more)
+Nodes (50): _anim, _art, board, build, capturers, cell, center, CheckersAnimation (+42 more)
 
 ### Community 557 - "Community 557"
 Cohesion: 0.05
-Nodes (39): _board, _boot, build, _cells, createState, _cycle, dispose, _dragEnd (+31 more)
+Nodes (41): brain, cancel, _cancelRequested, _checkContentRange, _classify, clearResume, _client, detail (+33 more)
 
 ### Community 558 - "Community 558"
-Cohesion: 0.07
-Nodes (29): GTMSessionCookieStorage, -cookieAcceptPolicy, -cookieMatchingCookie, -cookies, -cookiesForURL, -deleteCookie, -getCookiesForTaskcompletionHandler, -hasCookieExpired (+21 more)
+Cohesion: 0.12
+Nodes (17): GTMSessionCookieStorage, -cookieAcceptPolicy, -cookieMatchingCookie, -cookies, -cookiesForURL, -deleteCookie, -getCookiesForTaskcompletionHandler, -hasCookieExpired (+9 more)
 
 ### Community 559 - "Community 559"
 Cohesion: 0.12
@@ -5089,20 +5066,20 @@ Cohesion: 0.06
 Nodes (40): ContiguousArray, DigestType, MD5, SHA1, SHA2, Variant, sha224, sha256 (+32 more)
 
 ### Community 561 - "Community 561"
-Cohesion: 0.02
-Nodes (105): ../backend/presence_api.dart, cache_store.dart, DailyBoards get, api, boardRetries, _boards, clear, _dayKey (+97 more)
+Cohesion: 0.04
+Nodes (46): ../backend/presence_api.dart, addDelay, _addTimer, _apply, _cancelCurrent, clear, _counts, _epoch (+38 more)
 
 ### Community 562 - "Community 562"
 Cohesion: 0.05
 Nodes (37): gguf_add_tensor(), gguf_find_tensor(), gguf_get_n_tensors(), gguf_get_tensor_name(), gguf_get_tensor_offset(), gguf_get_tensor_size(), gguf_get_tensor_type(), gguf_set_tensor_data() (+29 more)
 
 ### Community 563 - "Community 563"
-Cohesion: 0.16
-Nodes (24): AllocateAlphaPlane(), ALPHDecode(), ALPHDelete(), ALPHInit(), ALPHNew(), VP8DecompressAlphaRows(), WebPDeallocateAlphaMemory(), VP8InitIo() (+16 more)
+Cohesion: 0.36
+Nodes (11): WEBP_INLINE, SmoothParams, ApplyFilter(), CleanupParams(), clip_8b(), CountLevels(), HFilter(), InitCorrectionLUT() (+3 more)
 
 ### Community 564 - "Community 564"
-Cohesion: 0.05
-Nodes (41): alt, altPalette, anim, _arm, base, _bodyMarks, _chest, _claw (+33 more)
+Cohesion: 0.11
+Nodes (15): Data, GenerationGuardedCacheSnapshot, BackendError, NoOpRemoteConfigManager, RemoteConfigLifecycleObserver, RemoteConfigManagerType, RemoteConfigReadPolicy, cachedOnly (+7 more)
 
 ### Community 565 - "Community 565"
 Cohesion: 0.12
@@ -5110,7 +5087,7 @@ Nodes (16): dependencies, chess.js, convex, jose, devDependencies, convex-test, 
 
 ### Community 566 - "Community 566"
 Cohesion: 0.05
-Nodes (39): action, build, _buildToastContent, _calculateVerticalPosition, _controller, createState, _dismiss, dismissible (+31 more)
+Nodes (39): media_stream_track_impl.dart, MediaStreamTrack? get, _albumName, _isStarted, _random, _recorderId, start, startWeb (+31 more)
 
 ### Community 567 - "Community 567"
 Cohesion: 0.28
@@ -5118,7 +5095,7 @@ Nodes (7): CS.BigInt, CS.BigUInt, FixedWidthInteger, CS, Int, Self, Word
 
 ### Community 568 - "Community 568"
 Cohesion: 0.04
-Nodes (50): _, aspect, build, cell, cells, clock, _cols, columnAt (+42 more)
+Nodes (49): _, aspect, build, cell, cells, clock, _cols, columnAt (+41 more)
 
 ### Community 569 - "Community 569"
 Cohesion: 0.27
@@ -5129,8 +5106,8 @@ Cohesion: 0.02
 Nodes (90): GestureDragDownCallback, GestureDragEndCallback, GestureDragStartCallback, GestureDragUpdateCallback, _available, build, _ceiling, createState (+82 more)
 
 ### Community 571 - "Community 571"
-Cohesion: 0.01
-Nodes (130): acceptsOutgoingToken, _ageNotice, _ageRestricted, ageRestrictedNow, attachedToken, _deleteAccount, dismissSuspension, farewell (+122 more)
+Cohesion: 0.04
+Nodes (53): addAll, appendLocal, apply, _arm, author, base, beginLocal, _buf (+45 more)
 
 ### Community 572 - "Community 572"
 Cohesion: 0.15
@@ -5142,7 +5119,7 @@ Nodes (15): FIRInstallationsErrorUtil, -APIErrorWithHTTPResponsedata, -backoffIn
 
 ### Community 574 - "Community 574"
 Cohesion: 0.05
-Nodes (48): AnyDecodable, Bool, Decoder, ExitOffers, Int, PaywallComponent, PaywallComponentsData, PaywallData (+40 more)
+Nodes (38): data_packet_cryptor_impl.dart, DataPacketCryptorFactory get, ../desktop_capturer.dart, desktop_capturer_impl.dart, DesktopCapturer get, frame_cryptor_impl.dart, FrameCryptorFactory get, media_recorder_impl.dart (+30 more)
 
 ### Community 575 - "Community 575"
 Cohesion: 0.12
@@ -5182,7 +5159,7 @@ Nodes (29): androidActivity, androidRender, androidRoute, backend, cache, call, 
 
 ### Community 584 - "Community 584"
 Cohesion: 0.04
-Nodes (140): CrunchConfig, VP8LSubSampleSize(), EncodeAlphaInternal(), EncodeLossless(), VP8LResidualImage(), EmitPartitionsSize(), GeneratePartition0(), IsVP8XNeeded() (+132 more)
+Nodes (155): CrunchConfig, VP8LSubSampleSize(), ApplyFiltersAndEncode(), CompressAlphaJob(), EncodeAlpha(), EncodeAlphaInternal(), EncodeLossless(), GetFilterMap() (+147 more)
 
 ### Community 585 - "Community 585"
 Cohesion: 0.22
@@ -5241,8 +5218,8 @@ Cohesion: 0.13
 Nodes (14): 1. Info.plist strings (already in the repo — verify they survived the merge), 1. Permissions requested, and the reason for each, 2. App Review justification for the `location` background mode, 2. Background-location declaration (Play Console → App content → Sensitive app permissions), 3. Privacy nutrition label, 3. The demo video, 4. Honest limits on Android, 4. Honest limits on iOS (+6 more)
 
 ### Community 599 - "Community 599"
-Cohesion: 0.18
-Nodes (11): flutter(), AddPlugin(), ClearPlugins(), GetInstance(), OnRegistrarDestroyed(), PluginRegistrar(), Plugin, PluginRegistrarManager (+3 more)
+Cohesion: 0.11
+Nodes (16): flutter(), AddPlugin(), ClearPlugins(), GetInstance(), OnRegistrarDestroyed(), PluginRegistrar(), flutter(), flutter() (+8 more)
 
 ### Community 600 - "Community 600"
 Cohesion: 0.13
@@ -5253,24 +5230,24 @@ Cohesion: 0.04
 Nodes (76): alertBurstStep(), SERVER_BURST_PLATFORMS, Session, as(), roomWith(), signUp(), startHuddle(), T (+68 more)
 
 ### Community 602 - "Community 602"
-Cohesion: 0.06
-Nodes (36): FlowBoard get, _active, _before, _board, _boot, build, _clear, _complete (+28 more)
+Cohesion: 0.05
+Nodes (39): MediaStream? get, audioOutput, dispose, _disposed, errorListener, eventListener, _eventSubscription, initialize (+31 more)
 
 ### Community 603 - "Community 603"
 Cohesion: 0.02
 Nodes (107): backfill, countRoom(), applyMessageChange(), ContentCounts, contribution(), COUNTED_FIELDS, countsRow(), KEYS (+99 more)
 
 ### Community 604 - "Community 604"
-Cohesion: 0.12
-Nodes (19): AppCheckCore, AppCheckCoreProvider, convention, AppCheckCoreToken, Bool, Error, NSMutableURLRequest, Promise (+11 more)
+Cohesion: 0.09
+Nodes (26): AppCheckCore, AppCheckCoreProvider, convention, _GACAppCheckAPIServiceProtocol, AppCheckCoreToken, Bool, Error, NSMutableURLRequest (+18 more)
 
 ### Community 605 - "Community 605"
 Cohesion: 0.08
 Nodes (60): drwav_fmt, DRWAV_INLINE, drwav_int16, drwav_int32, drwav_uint16, drwav_uint8, drwav_alaw_to_f32(), drwav__alaw_to_s16() (+52 more)
 
 ### Community 606 - "Community 606"
-Cohesion: 0.29
-Nodes (7): NSURLSession, FIRMessagingCheckinService, -checkinParametersWithExistingCheckin, -checkinWithExistingCheckincompletion, -dealloc, -init, -stopFetching
+Cohesion: 0.09
+Nodes (20): FIRMessagingAuthService, FIRMessagingCheckinPreferences, FIRMessagingCheckinService, NSURLSession, FIRMessagingCheckinStore, FIRMessagingCheckinService, -checkinParametersWithExistingCheckin, -checkinWithExistingCheckincompletion (+12 more)
 
 ### Community 607 - "Community 607"
 Cohesion: 0.11
@@ -5293,8 +5270,8 @@ Cohesion: 0.09
 Nodes (22): artifacts, backtrace, backtraceGraph, commands, files, nodes, compileGroups, dependencies (+14 more)
 
 ### Community 612 - "Community 612"
-Cohesion: 0.10
-Nodes (50): CostInterval, CostManager, CostModel, RightShiftRound(), VP8GetAlphaIndex(), VP8GetAlphaValue(), VP8GetARGBIndex(), VP8GetARGBValue() (+42 more)
+Cohesion: 0.11
+Nodes (45): CostInterval, CostManager, CostModel, RightShiftRound(), VP8GetAlphaIndex(), VP8GetAlphaValue(), VP8GetARGBIndex(), VP8GetARGBValue() (+37 more)
 
 ### Community 613 - "Community 613"
 Cohesion: 0.04
@@ -5340,8 +5317,8 @@ Cohesion: 0.15
 Nodes (13): dispatch_queue_t, GACAppCheck, GIDAppCheck, -appAttestProvider, -appAttestResourceName, -appCheckUsingAppAttestProvider, -appCheckUsingDebugProviderWithAPIKey, -debugAppCheckProviderWithAPIKey (+5 more)
 
 ### Community 625 - "Community 625"
-Cohesion: 0.03
-Nodes (62): block, blockCenterY, build, _caption, captionH, captionRoom, _chevron, child (+54 more)
+Cohesion: 0.02
+Nodes (90): ../swipe_fork.dart, build, child, controller, createState, didChangeAppLifecycleState, dispose, initState (+82 more)
 
 ### Community 626 - "Community 626"
 Cohesion: 0.14
@@ -5356,8 +5333,8 @@ Cohesion: 0.14
 Nodes (13): FIRTimestamp, -compare, -copyWithZone, -dateValue, -description, -hash, -initWithSecondsnanoseconds, -isEqual (+5 more)
 
 ### Community 629 - "Community 629"
-Cohesion: 0.06
-Nodes (36): whisper_decoder, completed, failed, grammar, has_ts, i_batch, logits, logits_id (+28 more)
+Cohesion: 0.04
+Nodes (81): decode_utf8(), log_mel_spectrogram(), log_mel_spectrogram_worker_thread(), map_processed_to_original_time(), whisper_compute_logprobs(), whisper_compute_probs(), whisper_decoder, completed (+73 more)
 
 ### Community 630 - "Community 630"
 Cohesion: 0.06
@@ -5372,8 +5349,8 @@ Cohesion: 0.08
 Nodes (25): GULAppDelegateInterceptorID, GULApplicationDelegate, FIRMessagingRemoteNotificationsProxy, -addDelegateObserverToUserNotificationCenter, -applicationdidFailToRegisterForRemoteNotificationsWithError, -applicationdidReceiveRemoteNotificationfetchCompletionHandler, -applicationdidRegisterForRemoteNotificationsWithDeviceToken, -canSwizzleMethods (+17 more)
 
 ### Community 633 - "Community 633"
-Cohesion: 0.10
-Nodes (38): Backend, Bool, CacheStatus, Date, DateProvider, DeviceCache, DiagnosticsTrackerType, Double (+30 more)
+Cohesion: 0.08
+Nodes (48): Any, Backend, Bool, CacheStatus, Configuration, Date, DateProvider, DeviceCache (+40 more)
 
 ### Community 634 - "Community 634"
 Cohesion: 0.02
@@ -5385,15 +5362,15 @@ Nodes (12): GACAppCheck, -createRetrieveOrRefreshTokenPromiseForcingRefresh, -ge
 
 ### Community 636 - "Community 636"
 Cohesion: 0.10
-Nodes (23): MethodCallProxy, MethodResultProxy, Create(), EventChannelProxyImpl, channel_, event_queue_, on_listen_called_, sink_ (+15 more)
+Nodes (25): MethodCallProxy, MethodResultProxy, Create(), EventChannelProxyImpl, channel_, event_queue_, on_listen_called_, sink_ (+17 more)
 
 ### Community 637 - "Community 637"
 Cohesion: 0.32
 Nodes (7): Context, FlutterEngine, Int, Long, String, Shape, VideoShrink
 
 ### Community 638 - "Community 638"
-Cohesion: 0.18
-Nodes (11): WEBP_TSAN_IGNORE_FUNCTION, WEBP_TSAN_IGNORE_FUNCTION, clip(), SharpYuvFilterRow_C(), SharpYuvInitDsp(), SharpYuvUpdateY_C(), SharpYuvInitGammaTables(), InitSharpYuvNEON() (+3 more)
+Cohesion: 0.11
+Nodes (21): WEBP_TSAN_IGNORE_FUNCTION, __m128i, WEBP_INLINE, WEBP_TSAN_IGNORE_FUNCTION, clip(), SharpYuvFilterRow_C(), SharpYuvInitDsp(), SharpYuvUpdateY_C() (+13 more)
 
 ### Community 639 - "Community 639"
 Cohesion: 0.05
@@ -5416,20 +5393,20 @@ Cohesion: 0.17
 Nodes (11): ASWebAuthenticationPresentationContextProviding, OIDExternalUserAgentIOS, -cleanUp, -dismissExternalUserAgentAnimatedcompletion, -init, -initWithPresentingViewController, -initWithPresentingViewControllerprefersEphemeralSession, -presentationAnchorForWebAuthenticationSession (+3 more)
 
 ### Community 644 - "Community 644"
-Cohesion: 0.16
-Nodes (36): addDefaultAudioConstraints(), CreateLocalMediaStream(), FlutterMediaStream(), getConstrainInt(), getDeviceIdConstraint(), getFacingMode(), getSourceIdConstraint(), GetSources() (+28 more)
+Cohesion: 0.19
+Nodes (32): addDefaultAudioConstraints(), CreateLocalMediaStream(), FlutterMediaStream(), getConstrainInt(), getDeviceIdConstraint(), getFacingMode(), getSourceIdConstraint(), GetSources() (+24 more)
 
 ### Community 645 - "Community 645"
-Cohesion: 0.06
-Nodes (42): Cryptor, BlockDecryptor, BlockEncryptor, Error, unsupported, ChaCha20, ChaChaDecryptor, ChaChaEncryptor (+34 more)
+Cohesion: 0.05
+Nodes (46): Cryptor, BlockDecryptor, Error, unsupported, BlockEncryptor, ChaCha20, ChaChaDecryptor, ChaChaEncryptor (+38 more)
 
 ### Community 646 - "Community 646"
 Cohesion: 0.04
-Nodes (48): CodingKeys, fallback, protocolVersion, type, ComponentType, button, carousel, countdown (+40 more)
+Nodes (49): CodingKeys, fallback, protocolVersion, type, ComponentType, button, carousel, countdown (+41 more)
 
 ### Community 647 - "Community 647"
-Cohesion: 0.08
-Nodes (25): ExpressionKind, ExpressionSource, format, fromRefJson, height, isLottie, isSticker, kind (+17 more)
+Cohesion: 0.07
+Nodes (26): ExpressionKind, ExpressionSource, format, fromRefJson, height, isLottie, isSticker, kind (+18 more)
 
 ### Community 648 - "Community 648"
 Cohesion: 0.20
@@ -5464,8 +5441,8 @@ Cohesion: 0.25
 Nodes (8): BigUInt, BigInt, CS, Sign, minus, plus, Bool, SignedInteger
 
 ### Community 656 - "Community 656"
-Cohesion: 0.05
-Nodes (37): ggml_backend_sched_eval_callback, ggml_backend_sched, backends, bufts, callback_eval, callback_eval_user_data, context_buffer, context_buffer_size (+29 more)
+Cohesion: 0.06
+Nodes (35): ggml_backend_sched, backends, bufts, callback_eval, callback_eval_user_data, context_buffer, context_buffer_size, ctx (+27 more)
 
 ### Community 657 - "Community 657"
 Cohesion: 0.03
@@ -5496,8 +5473,8 @@ Cohesion: 0.04
 Nodes (44): authorAvatarStorageId, authorName, authorUsername, avatarIn, avatarStorageId, _byWire, caption, commentCount (+36 more)
 
 ### Community 664 - "Community 664"
-Cohesion: 0.09
-Nodes (21): all, backBit, buttons, dirs, down, forwardBit, heavy, holdsBack (+13 more)
+Cohesion: 0.04
+Nodes (47): ../companions/translation/language_detector.dart, all, backBit, buttons, dirs, down, forwardBit, heavy (+39 more)
 
 ### Community 665 - "Community 665"
 Cohesion: 0.18
@@ -5508,8 +5485,8 @@ Cohesion: 0.17
 Nodes (11): 1. There are no pointer events, 2. The two platforms know different things at different times, Dragging files into MonkeyHub, Testing it, The batch budget, The shape of it, Things that fail quietly, What happens to what (+3 more)
 
 ### Community 667 - "Community 667"
-Cohesion: 0.24
-Nodes (9): Bool, CompoundProductIdentifier, InstallmentsInfoFactoryType, Set, SK2StoreProduct, Error, productsRequestError, ProductsFetcherSK2 (+1 more)
+Cohesion: 0.21
+Nodes (11): Any, Bool, CompoundProductIdentifier, InstallmentsInfoFactoryType, Set, SK2StoreProduct, Error, productsRequestError (+3 more)
 
 ### Community 668 - "Community 668"
 Cohesion: 0.18
@@ -5548,8 +5525,8 @@ Cohesion: 0.18
 Nodes (10): FBLPromise, -attemptsdelayconditionretry, -attemptsretry, -onQueueattemptsdelayconditionretry, -onQueueattemptsretry, -onQueueretry, -retry, -retryAgain (+2 more)
 
 ### Community 677 - "Community 677"
-Cohesion: 0.11
-Nodes (13): WebRtcAudioTrackUtils, AudioSamplesInterceptor, OutputAudioSamplesInterceptor, SamplesReadyCallback, AudioSamples, Integer, Override, Integer (+5 more)
+Cohesion: 0.19
+Nodes (8): WebRtcAudioTrackUtils, OutputAudioSamplesInterceptor, Integer, JavaAudioDeviceModule, Override, SamplesReadyCallback, JavaAudioDeviceModule, SamplesReadyCallback
 
 ### Community 678 - "Community 678"
 Cohesion: 0.14
@@ -5564,8 +5541,8 @@ Cohesion: 0.18
 Nodes (10): FBLPromise, -attemptsdelayconditionretry, -attemptsretry, -onQueueattemptsdelayconditionretry, -onQueueattemptsretry, -onQueueretry, -retry, -retryAgain (+2 more)
 
 ### Community 681 - "Community 681"
-Cohesion: 0.08
-Nodes (23): FlutterWebRTCPluginImpl, channel_, webrtc_, FlutterWebRTCPluginRegisterWithRegistrar(), flutter_webrtc, RTCLoggingSeverity, event_channel(), FlutterWebRTC() (+15 more)
+Cohesion: 0.16
+Nodes (12): FlutterWebRTCPluginImpl, channel_, webrtc_, BinaryMessenger, FlutterWebRTC, MethodCall, MethodChannel, MethodResult (+4 more)
 
 ### Community 682 - "Community 682"
 Cohesion: 0.18
@@ -5600,16 +5577,16 @@ Cohesion: 0.02
 Nodes (87): accepted, acceptNow, addAllowedPointer, allowsFullSwipe, build, _buildContent, canDelete, canInsert (+79 more)
 
 ### Community 690 - "Community 690"
-Cohesion: 0.04
-Nodes (49): static final SpringDescription, alignmentFromGlobal, _applyDragResolution, barSwayOffset, _computeEdgeOverdrag, computeTabAlignment, dispose, enableBarPlatterMotion (+41 more)
+Cohesion: 0.01
+Nodes (146): Axis get, allowNegative, allowNegativeX, allowNegativeY, allowPositive, allowPositiveX, allowPositiveY, anchorSquashFactor (+138 more)
 
 ### Community 691 - "Community 691"
 Cohesion: 0.13
 Nodes (15): AdRewardConfiguration, AnyDecodable, ConfiguredAdRewards, Data, RemoteConfigManagerType, RewardsByAdUnitID, AdUnitRewards, available (+7 more)
 
 ### Community 692 - "Community 692"
-Cohesion: 0.04
-Nodes (39): CapturerObserver, EncoderConfig, Handler, InputManager, MediaCodecInfo, MediaFormat, AudioFileRenderer, FrameCapturer (+31 more)
+Cohesion: 0.10
+Nodes (15): CapturerObserver, SurfaceTextureHelper, Callback, Context, Intent, Override, VideoFrame, Override (+7 more)
 
 ### Community 693 - "Community 693"
 Cohesion: 0.04
@@ -5620,8 +5597,8 @@ Cohesion: 0.04
 Nodes (50): _anim, animating, animation, at, BoardHaptics, boardL10n, boardNode, BoardProps (+42 more)
 
 ### Community 695 - "Community 695"
-Cohesion: 0.02
-Nodes (112): DecodingError, noType, CS, CS.BigInt, CS.BigUInt, Decoder, Encoder, Any (+104 more)
+Cohesion: 0.01
+Nodes (177): ASN1, IDENTIFIERS, BITSTRING, INTERGER, NULL, OBJECTID, OCTETSTRING, SEQUENCE (+169 more)
 
 ### Community 696 - "Community 696"
 Cohesion: 0.20
@@ -5664,12 +5641,12 @@ Cohesion: 0.20
 Nodes (9): A Note on iOS Keychain Access Groups, AppKit (macOS), Getting Started, Google Sign-In for iOS and macOS, Google Sign-In on macOS, Mac Catalyst, SwiftUI (iOS and macOS), UIKit (iOS) (+1 more)
 
 ### Community 706 - "Community 706"
-Cohesion: 0.33
-Nodes (8): __m128i, WEBP_INLINE, clip_SSE2(), s16_to_s32(), SharpYuvFilterRow16_SSE2(), SharpYuvFilterRow32_SSE2(), SharpYuvFilterRow_SSE2(), SharpYuvUpdateY_SSE2()
+Cohesion: 0.05
+Nodes (38): ../auth/apple_button_titles.dart, ../auth/google_web_button.dart, _AppleButton, _autoDividerLabel, available, build, busy, busyProvider (+30 more)
 
 ### Community 707 - "Community 707"
 Cohesion: 0.07
-Nodes (30): bf16_to_f32(), f16_to_f32(), f32_to_bf16(), f32_to_f16(), __avx_f32cx8_load(), __avx_f32cx8_store(), ggml_lookup_fp16_to_fp32(), __lasx_f32cx8_load() (+22 more)
+Nodes (27): f16_to_f32(), f32_to_f16(), __avx_f32cx8_load(), __avx_f32cx8_store(), ggml_lookup_fp16_to_fp32(), __lasx_f32cx8_load(), __lasx_f32cx8_store(), __lsx_f16x4_load() (+19 more)
 
 ### Community 708 - "Community 708"
 Cohesion: 0.20
@@ -5708,8 +5685,8 @@ Cohesion: 0.06
 Nodes (31): AVCaptureDevice, -positionString, FlutterWebRTCPlugin, -captureDevices, -createLocalMediaStream, -defaultAudioConstraints, -defaultMediaStreamConstraints, -defaultVideoConstraints (+23 more)
 
 ### Community 717 - "Community 717"
-Cohesion: 0.04
-Nodes (56): byteswap(), byteswap_tensor_data(), dtw_and_backtrace(), whisper_get_i32_nd(), whisper_sched, meta, sched, whisper_set_f32() (+48 more)
+Cohesion: 0.05
+Nodes (38): whisper_vad_model, buffers, ctxs, encoder_0_bias, encoder_0_weight, encoder_1_bias, encoder_1_weight, encoder_2_bias (+30 more)
 
 ### Community 718 - "Community 718"
 Cohesion: 0.03
@@ -5789,7 +5766,7 @@ Nodes (8): OIDTokenResponse, -copyWithZone, -description, -encodeWithCoder, -fie
 
 ### Community 736 - "Community 736"
 Cohesion: 0.03
-Nodes (66): TWEEN, app, builtIn, clampValue, collapsed, copyWith, decimals, format (+58 more)
+Nodes (64): TWEEN, app, builtIn, clampValue, collapsed, copyWith, decimals, format (+56 more)
 
 ### Community 737 - "Community 737"
 Cohesion: 0.22
@@ -5805,15 +5782,15 @@ Nodes (9): A, B, C, Container, D, DispatchQueue, Promise, all() (+1 more)
 
 ### Community 740 - "Community 740"
 Cohesion: 0.01
-Nodes (270): CS.BigInt, CS.BigUInt, Hashable, Hasher, URLWithValidation, Checksum, URL, NetworkTimeout (+262 more)
+Nodes (387): CS.BigInt, CS.BigUInt, Hashable, Hasher, URLWithValidation, Checksum, URL, DimensionProvider (+379 more)
 
 ### Community 741 - "Community 741"
 Cohesion: 0.22
 Nodes (9): Any, DispatchQueue, Error, Promise, wrap(), Value, Value1, Value2 (+1 more)
 
 ### Community 742 - "Community 742"
-Cohesion: 0.03
-Nodes (73): _Sink, double pan, volume,, fight_audio_plan.dart, package:flutter_soloud/flutter_soloud.dart, SoundHandle?, static final FightAudio, _callActive, close (+65 more)
+Cohesion: 0.02
+Nodes (80): _char, _fresh, main, planner, play, played, _Sink, double pan, volume, (+72 more)
 
 ### Community 743 - "Community 743"
 Cohesion: 0.22
@@ -5824,24 +5801,24 @@ Cohesion: 0.22
 Nodes (8): OIDTokenResponse, -copyWithZone, -description, -encodeWithCoder, -fieldMap, -initparameters, -initWithCoder, -supportsSecureCoding
 
 ### Community 745 - "Community 745"
-Cohesion: 0.06
-Nodes (35): _Arrow, _Arrow, _ArrowState, build, _canDecrease, _canIncrease, createState, decreaseLabel (+27 more)
+Cohesion: 0.05
+Nodes (38): audioMuted, callId, CallMediaKind, CallMediaKindWire, camStreamId, connectedAt, copyWith, errorMessage (+30 more)
 
 ### Community 746 - "Community 746"
 Cohesion: 0.22
 Nodes (9): A, B, C, Container, D, DispatchQueue, Promise, all() (+1 more)
 
 ### Community 747 - "Community 747"
-Cohesion: 0.06
-Nodes (33): ../data/profile_scope.dart, ExpressionItem, avatarIn, canDelete, createdAt, expression, _expressionOf, fromJson (+25 more)
+Cohesion: 0.05
+Nodes (38): add, _bytes, clear, deleteAll, DiagBuffer, _dir, _dropped, _ensureDir (+30 more)
 
 ### Community 748 - "Community 748"
 Cohesion: 0.22
 Nodes (9): Any, DispatchQueue, Error, Promise, wrap(), Value, Value1, Value2 (+1 more)
 
 ### Community 749 - "Community 749"
-Cohesion: 0.05
-Nodes (39): dart:ffi, models/_models.dart, models/requests/release_model_request.dart, models/requests/transcribe_request.dart, models/requests/transcribe_request_dto.dart, models/requests/version_request.dart, models/responses/whisper_transcribe_response.dart, models/responses/whisper_version_response.dart (+31 more)
+Cohesion: 0.02
+Nodes (83): dart:ffi, models/_models.dart, models/requests/release_model_request.dart, models/requests/transcribe_request.dart, models/requests/transcribe_request_dto.dart, models/requests/version_request.dart, models/responses/whisper_transcribe_response.dart, models/responses/whisper_version_response.dart (+75 more)
 
 ### Community 750 - "Community 750"
 Cohesion: 0.29
@@ -5852,8 +5829,11 @@ Cohesion: 0.10
 Nodes (16): Context, Intent, BroadcastReceiver, LiveLocationBootReceiver, CallkitSoundPlayerManager, ScreenOffCallkitIncomingBroadcastReceiver, Ringtone, AudioManager (+8 more)
 
 ### Community 752 - "Community 752"
-Cohesion: 0.06
-Nodes (32): ASN1, IDENTIFIERS, BITSTRING, INTERGER, NULL, OBJECTID, OCTETSTRING, SEQUENCE (+24 more)
+Cohesion: 0.05
+Nodes (37): exact,
+
+  
+  present,, absent, answer, done, exact, extraLeft, feedback, finishedAt (+29 more)
 
 ### Community 753 - "Community 753"
 Cohesion: 0.04
@@ -6012,24 +5992,24 @@ Cohesion: 0.33
 Nodes (6): GIDAppCheckProviderFake, -getLimitedUseTokenWithCompletion, -getTokenWithCompletion, -initWithAppCheckTokenerror, GACAppCheckToken, NSError
 
 ### Community 792 - "Community 792"
-Cohesion: 0.06
-Nodes (43): DeviceCacheKeyType, Any, Atomic, AttributionNetwork, CachedSubscriberDimensions, CachedSubscriberDimensions, CacheKey, attributionDataDefaults (+35 more)
+Cohesion: 0.08
+Nodes (24): Any, Atomic, AttributionNetwork, CachedSubscriberDimensions, attributionDataDefaults, offerings, subscriberDimensions, subscriberAttributes (+16 more)
 
 ### Community 793 - "Community 793"
 Cohesion: 0.29
 Nodes (6): GULKeychainUtils, -getItemWithQueryerror, -keychainErrorWithFunctionstatus, -multiplatformQueryWithQuery, -removeItemWithQueryerror, -setItemwithQueryerror
 
 ### Community 794 - "Community 794"
-Cohesion: 0.08
-Nodes (37): findBoolean(), findDouble(), findEncodableValue(), findInt(), findList(), findLongInt(), findMap(), findString() (+29 more)
+Cohesion: 0.07
+Nodes (42): findBoolean(), findDouble(), findEncodableValue(), findInt(), findList(), findLongInt(), findMap(), findString() (+34 more)
 
 ### Community 795 - "Community 795"
 Cohesion: 0.13
 Nodes (21): Atomic, Bool, Int, IntroEligibility, IntroEligibilityStatus, Never, CachingTrialOrIntroPriceEligibilityChecker, IntroEligibility (+13 more)
 
 ### Community 796 - "Community 796"
-Cohesion: 0.11
-Nodes (17): VP8InitClipTables(), VP8DspInitMIPS32(), VP8DspInitMIPSdspR2(), VP8DspInitMSA(), VP8DspInitNEON(), VP8DspInitSSE2(), HE16_SSE41(), VP8DspInitSSE41() (+9 more)
+Cohesion: 0.05
+Nodes (36): @pragma, entities/entities.dart, acceptCallHandle, ActionEvent, activeCalls, backgroundChannel, BackgroundMessageHandler, callActionBody (+28 more)
 
 ### Community 797 - "Community 797"
 Cohesion: 0.29
@@ -6052,8 +6032,8 @@ Cohesion: 0.33
 Nodes (6): GIDAppCheckProviderFake, -getLimitedUseTokenWithCompletion, -getTokenWithCompletion, -initWithAppCheckTokenerror, GACAppCheckToken, NSError
 
 ### Community 802 - "Community 802"
-Cohesion: 0.25
-Nodes (15): Context(), FetchUpdates(), HandleCheck(), HandleInstall(), MainPackageVersion(), OnPlatformThread(), RegisterStoreUpdateChannel(), StoreContext (+7 more)
+Cohesion: 0.17
+Nodes (20): OnDestroy(), Context(), FetchUpdates(), HandleCheck(), HandleInstall(), HandleStoreUpdateMessage(), MainPackageVersion(), OnPlatformThread() (+12 more)
 
 ### Community 803 - "Community 803"
 Cohesion: 0.29
@@ -6064,12 +6044,12 @@ Cohesion: 0.04
 Nodes (67): AppliedTargetingRule, AppUserConfiguration, Bool, CacheableNetworkOperationFactory, CallbackCache, CustomerInfoCallback, CustomerInfoResponseHandler, EncodedAppleReceipt (+59 more)
 
 ### Community 805 - "Community 805"
-Cohesion: 0.52
-Nodes (5): clip_NEON(), SharpYuvFilterRow16_NEON(), SharpYuvFilterRow32_NEON(), SharpYuvFilterRow_NEON(), SharpYuvUpdateY_NEON()
+Cohesion: 0.05
+Nodes (35): backendVersion, _client, detail, dispose, healthArgs, healthQuery, ok, plausible (+27 more)
 
 ### Community 806 - "Community 806"
-Cohesion: 0.04
-Nodes (43): sha256Hash, LinkedHashMap, package:crypto/crypto.dart, Sink, static final TranslationCache, clear, count, ensureLoaded (+35 more)
+Cohesion: 0.01
+Nodes (139): ../../backend/call_api.dart, sha256Hash, _Calls, api, _deviceId, _dispatched, _dispatchedCap, _drain (+131 more)
 
 ### Community 807 - "Community 807"
 Cohesion: 0.29
@@ -6148,8 +6128,8 @@ Cohesion: 0.03
 Nodes (72): String, PurchaseStrings, begin_refund_customer_info_error, begin_refund_multiple_active_entitlements, begin_refund_no_active_entitlement, begin_refund_no_entitlement_found, cached_transaction_metadata_sync_already_in_progress, caching_presented_offering_identifier (+64 more)
 
 ### Community 826 - "Community 826"
-Cohesion: 0.01
-Nodes (210): ActivateIntent, AnimatedRotation, appleContinueTitle, kAppleContinueTitles, renderGoogleWebButton, renderGoogleWebButton, deleted, overlayProfile (+202 more)
+Cohesion: 0.06
+Nodes (36): actions, _ActionStrip, _animateTo, _armed, build, _buttonWidth, ChatRowSwipe, _ChatRowSwipeState (+28 more)
 
 ### Community 827 - "Community 827"
 Cohesion: 0.05
@@ -6164,12 +6144,12 @@ Cohesion: 0.15
 Nodes (17): AVAsset, AVFileType, AVMutableCompositionTrack, AVMutableVideoComposition, AVVideoComposition, CMTime, CMTimeRange, Bool (+9 more)
 
 ### Community 830 - "Community 830"
-Cohesion: 0.01
-Nodes (157): brain_download.dart, brain_gateway.dart, ../brain_spec.dart, brain_store.dart, companion.dart, brain, BrainDownload, cancel (+149 more)
+Cohesion: 0.03
+Nodes (77): brain_download.dart, brain_gateway.dart, ../brain_spec.dart, brain_store.dart, BrainDownload, _backend, BrainGateway, demoteToCpu (+69 more)
 
 ### Community 831 - "Community 831"
-Cohesion: 0.15
-Nodes (8): ArrayList, ConstraintsArray, Map, Object, ObjectType, Override, String, ConstraintsMap
+Cohesion: 0.09
+Nodes (16): _Entry, KeyValuePair, MediaConstraints, ArrayList, ConstraintsArray, Map, Object, ObjectType (+8 more)
 
 ### Community 832 - "Community 832"
 Cohesion: 0.33
@@ -6196,20 +6176,20 @@ Cohesion: 0.33
 Nodes (5): FBLPromise, -onQueuereducecombine, -reduce, -reducecombine, -reduceOn
 
 ### Community 838 - "Community 838"
-Cohesion: 0.03
-Nodes (77): PurchasesReceiptParser.Error, String, EnsureNonEmptyCollectionDecodable, Error, KeyedDecodingContainer, Decoder, Encoder, Key (+69 more)
+Cohesion: 0.02
+Nodes (97): Error, asn1ParsingError, dataObjectIdentifierMissing, failedToDecodeBase64String, failedToLoadLocalReceipt, foundEmptyLocalReceipt, inAppPurchaseParsingError, receiptNotPresent (+89 more)
 
 ### Community 839 - "Community 839"
 Cohesion: 0.03
-Nodes (77): Bool, ArrayOperator, `in`, notIn, CodingKeys, conditions, name, `operator` (+69 more)
+Nodes (70): Bool, CodingKeys, conditions, name, `operator`, packages, properties, type (+62 more)
 
 ### Community 840 - "Community 840"
 Cohesion: 0.03
 Nodes (72): String, PurchaseStrings, begin_refund_customer_info_error, begin_refund_multiple_active_entitlements, begin_refund_no_active_entitlement, begin_refund_no_entitlement_found, cached_transaction_metadata_sync_already_in_progress, caching_presented_offering_identifier (+64 more)
 
 ### Community 841 - "Community 841"
-Cohesion: 0.05
-Nodes (43): _Bubble, build, _builtIn, following, id, isMine, main, _ms (+35 more)
+Cohesion: 0.06
+Nodes (35): CacheLimit, static final DataStoragePrefs, _all, allows, cacheLimit, callDataSaver, callsSaveData, chats (+27 more)
 
 ### Community 842 - "Community 842"
 Cohesion: 0.33
@@ -6240,12 +6220,12 @@ Cohesion: 0.40
 Nodes (5): Web Architecture, Web Implementation Details, Web Platform Implementation (NEW in v3.0.0), Web vs Native API Parity, Why Web Needed Different Approach
 
 ### Community 849 - "Community 849"
-Cohesion: 0.07
-Nodes (29): AllTransactionsProviderType, Date, DateProvider, DeviceCache, AllTransactionsProviderType, SK2AllTransactionsProvider, SK2ObserverModeReceiptRetry, StoreKit2ObserverModePurchaseDetector (+21 more)
+Cohesion: 0.17
+Nodes (13): AllTransactionsProviderType, Date, DateProvider, DeviceCache, AllTransactionsProviderType, SK2AllTransactionsProvider, SK2ObserverModeReceiptRetry, StoreKit2ObserverModePurchaseDetector (+5 more)
 
 ### Community 851 - "Community 851"
 Cohesion: 0.06
-Nodes (35): ../data/feed_store.dart, _board, _boot, build, _cells, _chord, createState, dispose (+27 more)
+Nodes (34): _, blendedGeometry, liquidGlassRender, ShaderKeys, _shadersRoot, board, cells, _chevron (+26 more)
 
 ### Community 852 - "Community 852"
 Cohesion: 0.33
@@ -6272,8 +6252,8 @@ Cohesion: 0.40
 Nodes (4): NSDictionary, -fcm_hasNonStringKeysOrValues, -fcm_string, -fcm_trimNonStringValues
 
 ### Community 858 - "Community 858"
-Cohesion: 0.17
-Nodes (14): Any, AnyHashable, Bool, CGFloat, Data, INImage, Set, String (+6 more)
+Cohesion: 0.16
+Nodes (15): Any, AnyHashable, Bool, CGFloat, Data, INImage, Set, String (+7 more)
 
 ### Community 859 - "Community 859"
 Cohesion: 0.40
@@ -6292,8 +6272,8 @@ Cohesion: 0.40
 Nodes (4): NS_ENUM(), GULLoggerLevel, NS_ASSUME_NONNULL_BEGIN, NSInteger
 
 ### Community 863 - "Community 863"
-Cohesion: 0.40
-Nodes (4): SharpYuvConversionMatrix, SharpYuvOptions, SHARPYUV_INLINE, SharpYuvOptionsInit()
+Cohesion: 0.09
+Nodes (21): CachedSubscriberDimensions, CachedSubscriberDimensions, CacheKey, customerInfo, customerInfoLastUpdated, legacySubscriberAttributes, offerings, sk2ObserverModeReceiptRetry (+13 more)
 
 ### Community 864 - "Community 864"
 Cohesion: 0.40
@@ -6348,16 +6328,16 @@ Cohesion: 0.60
 Nodes (4): FBLPromiseErrorIsTimedOut(), FBLPromiseErrorIsValidationFailure(), NS_INLINE, NSError
 
 ### Community 877 - "Community 877"
-Cohesion: 0.02
-Nodes (87): flutter_test_config.dart, package:monkeyhub/data/spoiler_store.dart, package:monkeyhub/models/message_formatting.dart, package:monkeyhub/models/reaction_limits.dart, package:monkeyhub/push/push_manager.dart, package:monkeyhub/widgets/code_chip_underlay.dart, package:monkeyhub/widgets/schedule_glyphs.dart, package:monkeyhub/widgets/scheduled_list_sheet.dart (+79 more)
+Cohesion: 0.33
+Nodes (6): Route gone, Route m2, Route photo, Route rich, Route undated, main
 
 ### Community 878 - "Community 878"
 Cohesion: 0.08
 Nodes (37): AsyncStream, Atomic, Backend, BackendError, Bool, CacheFetchPolicy, CurrentUserProvider, CustomerAPI (+29 more)
 
 ### Community 879 - "Community 879"
-Cohesion: 0.08
-Nodes (33): Any, ErrorCode, OfferingPackageDiagnosticsPayload, SDK, SDKHealthStatus, String, Error, failedConnectingToAPI (+25 more)
+Cohesion: 0.12
+Nodes (24): Any, OfferingPackageDiagnosticsPayload, SDKHealthStatus, String, InvalidBundleIdErrorPayload, OfferingDiagnosticsPayload, OfferingPackageDiagnosticsPayload, ProductDiagnosticsPayload (+16 more)
 
 ### Community 880 - "Community 880"
 Cohesion: 0.40
@@ -6469,15 +6449,15 @@ Nodes (31): Int, MainActor, NSApplication, NSWindow, PresentationContext, Purcha
 
 ### Community 907 - "Community 907"
 Cohesion: 0.08
-Nodes (28): Any, Bool, Decimal, Encoder, NSDecimalNumber, PromotionalOffer, Self, SK1ProductDiscount (+20 more)
+Nodes (30): Any, Bool, Decimal, Encoder, NSDecimalNumber, PromotionalOffer, Self, SK1ProductDiscount (+22 more)
 
 ### Community 908 - "Community 908"
 Cohesion: 0.40
 Nodes (4): DispatchQueue, Promise, race(), Value
 
 ### Community 909 - "Community 909"
-Cohesion: 0.05
-Nodes (39): ExternalPurchaseTokenType, Self, String, Date, Int, Self, StoreEnvironment, CodingKeys (+31 more)
+Cohesion: 0.03
+Nodes (59): ExternalPurchaseTokenType, Self, String, Date, Int, Self, StoreEnvironment, CodingKeys (+51 more)
 
 ### Community 910 - "Community 910"
 Cohesion: 0.50
@@ -6512,16 +6492,16 @@ Cohesion: 0.06
 Nodes (30): apply, c, ChatFolder, color, copyWith, dms, emoji, exclude (+22 more)
 
 ### Community 919 - "Community 919"
-Cohesion: 0.07
-Nodes (27): apple_speech, audio_session, camera_desktop, connectivity_plus, device_info_plus, emoji_picker_flutter, file_selector_macos, flutter_gemma (+19 more)
+Cohesion: 0.04
+Nodes (45): app_links, apple_speech, AppleSpeechResultOut, audio_session, camera_desktop, AppleSpeechPlugin, ProgressThrottle, connectivity_plus (+37 more)
 
 ### Community 920 - "Community 920"
 Cohesion: 0.67
 Nodes (3): CS.BigInt, CS.BigUInt, CS
 
 ### Community 921 - "Community 921"
-Cohesion: 0.01
-Nodes (174): ../companions/device_capability.dart, ../companions/translation/language_detector.dart, device_report.dart, diag_buffer.dart, diag_event.dart, diag_log.dart, _, DiagBoot (+166 more)
+Cohesion: 0.03
+Nodes (73): device_report.dart, diag_buffer.dart, diag_event.dart, diag_log.dart, _, DiagBoot, install, _installed (+65 more)
 
 ### Community 922 - "Community 922"
 Cohesion: 0.50
@@ -6604,8 +6584,8 @@ Cohesion: 0.67
 Nodes (3): GTMLogBasicFormatter, -prettyNameForFunc, -stringForFuncwithFormatvalistlevel
 
 ### Community 963 - "Community 963"
-Cohesion: 0.12
-Nodes (33): back(), empty(), end_array(), end_object(), get_token_string(), handle_value(), is_array(), is_discarded() (+25 more)
+Cohesion: 0.17
+Nodes (23): false_type, back(), cend(), diff(), dump_float(), get_number_float(), get_token_string(), handle_value() (+15 more)
 
 ### Community 977 - "Community 977"
 Cohesion: 0.67
@@ -6636,8 +6616,8 @@ Cohesion: 0.08
 Nodes (23): FlutterWebRTCPlugin, -createDataChannellabelconfigmessengerresult, -dataChannelClosedataChannelId, -dataChanneldidChangeBufferedAmount, -dataChannelDidChangeState, -dataChanneldidReceiveMessageWithBuffer, -dataChannelGetBufferedAmountdataChannelIdresult, -dataChannelSenddataChannelIddatatype (+15 more)
 
 ### Community 997 - "Community 997"
-Cohesion: 0.06
-Nodes (35): alt, altPalette, anim, _arm, _armored, base, _bellyP, boulderPath (+27 more)
+Cohesion: 0.02
+Nodes (83): BaoArt, BoomArt, BrunoArt, DexArt, alt, altPalette, anim, _arm (+75 more)
 
 ### Community 999 - "Community 999"
 Cohesion: 0.24
@@ -6656,24 +6636,24 @@ Cohesion: 0.06
 Nodes (33): _absorbTokenBackspace, applyLink, buildTextSpan, _clampAndCoalesce, _clampAndCoalesceAgainst, clearFormatting, clearMentions, commit (+25 more)
 
 ### Community 3590 - "Community 3590"
-Cohesion: 0.02
-Nodes (114): _active, begin, clear, contains, count, _ids, isEmpty, prune (+106 more)
+Cohesion: 0.05
+Nodes (39): static const SpeakerSlots, _, base, color, _condition, _conditioned, forMembers, h (+31 more)
 
 ### Community 3591 - "Community 3591"
 Cohesion: 0.05
 Nodes (40): chat_folders.dart, ChatFolder? get, active, atCap, attach, byId, ChatFolderApi, ChatFolderSource (+32 more)
 
 ### Community 3592 - "Community 3592"
-Cohesion: 0.05
-Nodes (38): _ProgressiveBlurLayer, _RenderGlassGlowLayerWidget, _RawLiquidGlassBlendGroup, _RawShapes, _ScaleSafeRepaintBoundary, _RawLiquidGlass, RawLiquidStretch, createRenderObject (+30 more)
+Cohesion: 0.06
+Nodes (34): cache_store.dart, DailyBoards get, api, boardRetries, _boards, clear, _dayKey, _error (+26 more)
 
 ### Community 3593 - "Community 3593"
-Cohesion: 0.09
-Nodes (22): HapticTier get, _at, beginGesture, _clock, detentAt, detents, dispose, HapticRamp (+14 more)
+Cohesion: 0.07
+Nodes (29): HapticTier get, package:flutter/animation.dart, package:monkeyhub/widgets/haptic_ramp.dart, charge, haptics, main, progress, ramp (+21 more)
 
 ### Community 3594 - "Community 3594"
-Cohesion: 0.03
-Nodes (65): Bool, ComponentInteractionType, EventType, ExitOfferType, Int, CodingKeys, appUserID, componentName (+57 more)
+Cohesion: 0.05
+Nodes (40): CodingKeys, appUserID, componentName, componentType, componentURL, componentValue, currentPackageIdentifier, currentProductIdentifier (+32 more)
 
 ### Community 3595 - "Community 3595"
 Cohesion: 0.06
@@ -6697,15 +6677,15 @@ Nodes (7): LocalAudioTrack, -addProcessing, -addRenderer, -initWithTrack, -remov
 
 ### Community 3600 - "Community 3600"
 Cohesion: 0.06
-Nodes (35): _anchor, _autoScroll, _base, build, child, createState, didChangeDependencies, didUpdateWidget (+27 more)
+Nodes (34): capture_recorder.dart, bytes, captureComposeSupported, _channel, composeCapture, ComposePlan, contentType, count (+26 more)
 
 ### Community 3601 - "Community 3601"
 Cohesion: 0.25
 Nodes (7): AudioManager, -addLocalAudioRenderer, -addRemoteAudioSink, -init, -removeLocalAudioRenderer, -removeRemoteAudioSink, -sharedInstance
 
 ### Community 3602 - "Community 3602"
-Cohesion: 0.13
-Nodes (22): extra_buffer_type, get_tensor_traits(), ggml_amx_init(), ggml_backend_amx_buffer_clear(), ggml_backend_amx_buffer_free_buffer(), ggml_backend_amx_buffer_get_base(), ggml_backend_amx_buffer_init_tensor(), ggml_backend_amx_buffer_memset_tensor() (+14 more)
+Cohesion: 0.12
+Nodes (23): extra_buffer_type, get_tensor_traits(), ggml_amx_init(), ggml_backend_amx_buffer_clear(), ggml_backend_amx_buffer_free_buffer(), ggml_backend_amx_buffer_get_base(), ggml_backend_amx_buffer_init_tensor(), ggml_backend_amx_buffer_memset_tensor() (+15 more)
 
 ### Community 3603 - "Community 3603"
 Cohesion: 0.25
@@ -6728,8 +6708,8 @@ Cohesion: 0.06
 Nodes (35): active, afterSeen, at, before, burnAt, burnUpTo, counts, fromJson (+27 more)
 
 ### Community 3608 - "Community 3608"
-Cohesion: 0.14
-Nodes (22): ggml_gemv_q4_0_8x8_q8_0(), ggml_gemv_q4_0_8x8_q8_0_generic(), ggml_fp16_t, __m128i, __m256, __m256i, __m512, __m512i (+14 more)
+Cohesion: 0.08
+Nodes (34): ggml_gemm_q4_0_8x8_q8_0(), ggml_gemv_q4_0_8x8_q8_0(), ggml_quantize_mat_q8_0_4x8(), ggml_gemm_q4_0_8x8_q8_0_generic(), ggml_gemv_iq4_nl_8x8_q8_0_generic(), ggml_gemv_mxfp4_8x8_q8_0_generic(), ggml_gemv_q2_K_8x8_q8_K_generic(), ggml_gemv_q4_0_8x8_q8_0_generic() (+26 more)
 
 ### Community 3609 - "Community 3609"
 Cohesion: 0.03
@@ -6741,15 +6721,15 @@ Nodes (11): Completion, Date, PurchasesError, Result, Set, SK1StoreProduct, SK2S
 
 ### Community 3682 - "Community 3682"
 Cohesion: 0.02
-Nodes (114): _apply, available, BananaPack, bananas, BananaStore, buy, configure, _configured (+106 more)
+Nodes (86): _apply, available, BananaPack, bananas, BananaStore, buy, configure, _configured (+78 more)
 
 ### Community 3689 - "Community 3689"
-Cohesion: 0.10
-Nodes (21): Bool, defaultLogHandler(), LoggerStore, LoggerType, LogLevel, debug, error, info (+13 more)
+Cohesion: 0.17
+Nodes (15): Bool, defaultLogHandler(), LoggerStore, LoggerType, LogLevel, debug, error, info (+7 more)
 
 ### Community 3690 - "Community 3690"
 Cohesion: 0.06
-Nodes (36): app_shortcuts.dart, BuildContext get, _apple, build, _callOffPeek, child, createState, _dispatch (+28 more)
+Nodes (32): DotsState, ReversiState, DotsEvaluator, DotsRules, ReversiEvaluator, ReversiPositionalEvaluator, ReversiRules, apply (+24 more)
 
 ### Community 3692 - "Community 3692"
 Cohesion: 0.09
@@ -6760,36 +6740,36 @@ Cohesion: 0.08
 Nodes (23): FlutterWebRTCPlugin, -createDataChannellabelconfigmessengerresult, -dataChannelClosedataChannelId, -dataChanneldidChangeBufferedAmount, -dataChannelDidChangeState, -dataChanneldidReceiveMessageWithBuffer, -dataChannelGetBufferedAmountdataChannelIdresult, -dataChannelSenddataChannelIddatatype (+15 more)
 
 ### Community 3695 - "Community 3695"
-Cohesion: 0.03
-Nodes (78): glass_menu.dart, _addRouteListeners, alignment, allowNegativeX, allowNegativeY, allowPositiveX, allowPositiveY, autoAdjustToScreen (+70 more)
+Cohesion: 0.01
+Nodes (135): Alignment, alignment, animation, build, child, contentSigma, _controller, createState (+127 more)
 
 ### Community 3696 - "Community 3696"
-Cohesion: 0.01
-Nodes (276): AnimatedScale, _Board, _Controls, CustomPaint, main, build, main, _VoiceCall (+268 more)
+Cohesion: 0.00
+Nodes (724): AdaptiveTextSelectionToolbar, AnimatedContainer, AnimatedScale, _Board, BoxDecoration?, CallGlyphPainter, ada, bob (+716 more)
 
 ### Community 3697 - "Community 3697"
 Cohesion: 0.50
 Nodes (3): setTitle, takeInitialRoute, WebDocument
 
 ### Community 3698 - "Community 3698"
-Cohesion: 0.05
-Nodes (43): Banner, _Banner, binding, main, main, binding, main, _phase (+35 more)
+Cohesion: 0.02
+Nodes (87): Align, Banner, _Banner, _admin, anchor, api, _Backdrop, build (+79 more)
 
 ### Community 3699 - "Community 3699"
-Cohesion: 0.06
-Nodes (36): checkers.dart, connect_four.dart, DotsState, reversi.dart, ReversiState, tic_tac_toe.dart, DotsEvaluator, DotsRules (+28 more)
+Cohesion: 0.07
+Nodes (27): checkers.dart, connect_four.dart, reversi.dart, tic_tac_toe.dart, applyEncoded, botMove, botSearch, checkersGame (+19 more)
 
 ### Community 3700 - "Community 3700"
 Cohesion: 0.07
 Nodes (30): Atomic, Bool, CacheFetchPolicy, CacheStatus, ConnectionErrorReason, CustomerInfo, Date, DateProvider (+22 more)
 
 ### Community 3701 - "Community 3701"
-Cohesion: 0.02
-Nodes (102): draw_channel.dart, armed, build, _calm, createState, debugMotes, debugTicking, dest (+94 more)
+Cohesion: 0.04
+Nodes (56): draw_channel.dart, attach, broadcast, _channels, detach, dispose, DrawChannels, init (+48 more)
 
 ### Community 3702 - "Community 3702"
-Cohesion: 0.09
-Nodes (39): AsyncStream, Backend, BackendError, Bool, CachedTransactionMetadataPostResult, CustomerAPI, CustomerInfo, DispatchTimeInterval (+31 more)
+Cohesion: 0.10
+Nodes (36): AsyncStream, Backend, BackendError, Bool, CachedTransactionMetadataPostResult, CustomerAPI, CustomerInfo, DispatchTimeInterval (+28 more)
 
 ### Community 3703 - "Community 3703"
 Cohesion: 0.17
@@ -6804,20 +6784,20 @@ Cohesion: 0.06
 Nodes (34): ../data/presence_store.dart, _, activeAt, atIndex, _Candidate, end, everyoneSurvives, handle (+26 more)
 
 ### Community 3708 - "Community 3708"
-Cohesion: 0.11
-Nodes (17): cpu::extra_buffer_type, cpu::tensor_traits, extra_buffer_type, ggml_backend_cpu_repack_buffer_init_tensor(), ggml_backend_cpu_repack_buffer_set_tensor(), ggml_backend_cpu_repack_buffer_type(), ggml_backend_cpu_repack_buffer_type_get_alignment(), ggml_backend_cpu_repack_buffer_type_get_name() (+9 more)
+Cohesion: 0.18
+Nodes (10): cpu::tensor_traits, extra_buffer_type, ggml_backend_cpu_repack_buffer_type(), ggml_repack_get_optimal_repack_type(), ggml_tensor, tensor_traits, tensor_traits_base, repack (+2 more)
 
 ### Community 3709 - "Community 3709"
-Cohesion: 0.12
-Nodes (29): AutoAdvanceTransitionType, Background, Bool, Border, CGFloat, ColorScheme, ComponentOverrides, AutoAdvanceSlides (+21 more)
+Cohesion: 0.10
+Nodes (32): AutoAdvanceTransitionType, Background, Bool, Border, CGFloat, ColorScheme, ComponentOverrides, AutoAdvanceSlides (+24 more)
 
 ### Community 3710 - "Community 3710"
 Cohesion: 0.09
 Nodes (22): FlutterWebRTCPlugin, -frameCryptordidStateChangeWithParticipantIdwithState, -frameCryptorDisposeresult, -frameCryptorFactoryCreateFrameCryptorresult, -frameCryptorFactoryCreateKeyProviderresult, -frameCryptorGetEnabledresult, -frameCryptorGetKeyIndexresult, -frameCryptorSetEnabledresult (+14 more)
 
 ### Community 3711 - "Community 3711"
-Cohesion: 0.01
-Nodes (204): ../audio_file_cache.dart, CacheLimit, data_prefs.dart, ../document_file_cache.dart, file_url_cache.dart, media_image_cache.dart, media_ledger.dart, all (+196 more)
+Cohesion: 0.03
+Nodes (63): ../audio_file_cache.dart, data_prefs.dart, media_image_cache.dart, static final StorageService, byKind, byRoom, bytes, calculating (+55 more)
 
 ### Community 3712 - "Community 3712"
 Cohesion: 0.03
@@ -6832,24 +6812,24 @@ Cohesion: 0.09
 Nodes (22): FlutterWebRTCPlugin, -frameCryptordidStateChangeWithParticipantIdwithState, -frameCryptorDisposeresult, -frameCryptorFactoryCreateFrameCryptorresult, -frameCryptorFactoryCreateKeyProviderresult, -frameCryptorGetEnabledresult, -frameCryptorGetKeyIndexresult, -frameCryptorSetEnabledresult (+14 more)
 
 ### Community 3715 - "Community 3715"
-Cohesion: 0.01
-Nodes (368): app_links, ../auth/device_login_link.dart, dart:async, dart:core, data_packet_cryptor_impl.dart, DataPacketCryptor, DataPacketCryptorFactory get, ../desktop_capturer.dart (+360 more)
+Cohesion: 0.04
+Nodes (57): media_stream_impl.dart, addCandidate, addStream, addTrack, addTransceiver, close, _configuration, _connectionState (+49 more)
 
 ### Community 3716 - "Community 3716"
-Cohesion: 0.02
-Nodes (99): _Cursors, review_route.dart, _animCtrl, _animTween, aspectRatio, _bottomBar, build, _childH (+91 more)
+Cohesion: 0.03
+Nodes (79): _Cursors, room_items.dart, api, at, _body, build, createState, currentUserId (+71 more)
 
 ### Community 3717 - "Community 3717"
 Cohesion: 0.13
 Nodes (15): RTCPeerConnection, -dataChannels, -eventChannel, -eventSink, -flutterId, -onCancelWithArguments, -onListenWithArgumentseventSink, -remoteStreams (+7 more)
 
 ### Community 3718 - "Community 3718"
-Cohesion: 0.13
-Nodes (15): BinaryMessenger, FlutterDesktopPluginRegistrarRef, FlutterWebRTC, MethodCall, MethodChannel, MethodResult, PluginRegistrar, TaskRunner (+7 more)
+Cohesion: 0.11
+Nodes (18): FlutterWebRTCPluginRegisterWithRegistrar(), flutter_webrtc, FlutterDesktopPluginRegistrarRef, BinaryMessenger, FlutterDesktopPluginRegistrarRef, FlutterWebRTC, MethodCall, MethodChannel (+10 more)
 
 ### Community 3719 - "Community 3719"
-Cohesion: 0.12
-Nodes (29): AutoAdvanceTransitionType, Background, Bool, Border, CGFloat, ColorScheme, ComponentOverrides, AutoAdvanceSlides (+21 more)
+Cohesion: 0.11
+Nodes (31): PaywallPartialComponent, PaywallPartialComponent, AutoAdvanceTransitionType, Background, Bool, Border, CGFloat, ColorScheme (+23 more)
 
 ### Community 3720 - "Community 3720"
 Cohesion: 0.04
@@ -6901,23 +6881,23 @@ Nodes (24): 1.0.0, 1.1.0, 1.1.1, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0 (+16 more)
 
 ### Community 3734 - "Community 3734"
 Cohesion: 0.01
-Nodes (286): BytesBuilder, fullEmojiSet, RoomContentSelection, package:emoji_picker_flutter/emoji_picker_flutter.dart, package:flutter_test/flutter_test.dart, package:flutter_webrtc/src/native/rtc_data_channel_impl.dart, package:flutter_webrtc/src/native/rtc_peerconnection_impl.dart, package:monkeyhub/auth/device_login_link.dart (+278 more)
+Nodes (283): BytesBuilder, package:flutter_test/flutter_test.dart, package:flutter_webrtc/src/native/rtc_data_channel_impl.dart, package:flutter_webrtc/src/native/rtc_peerconnection_impl.dart, package:mobile_scanner/mobile_scanner.dart, package:monkeyhub/auth/device_login_link.dart, package:monkeyhub/auth/recovery_phrase.dart, package:monkeyhub/auth/recovery_wordlist.dart (+275 more)
 
 ### Community 3735 - "Community 3735"
-Cohesion: 0.06
-Nodes (28): ackNativeDismissed, consumeSignals, _cv, decline, GroupCallApi, heartbeat, leave, pendingInviteOnce (+20 more)
+Cohesion: 0.12
+Nodes (15): ackNativeDismissed, consumeSignals, _cv, decline, GroupCallApi, heartbeat, leave, pendingInviteOnce (+7 more)
 
 ### Community 3736 - "Community 3736"
-Cohesion: 0.05
-Nodes (45): Bool, Callback, CompoundProductIdentifier, Error, Int, ProductRequest, ProductsRequestFactory, PurchasesError (+37 more)
+Cohesion: 0.06
+Nodes (41): Bool, Callback, CompoundProductIdentifier, Error, Int, ProductRequest, ProductsRequestFactory, PurchasesError (+33 more)
 
 ### Community 3738 - "Community 3738"
-Cohesion: 0.05
-Nodes (34): FlutterAppDelegate, Bool, Date, Int64, String, TimeInterval, URL, Bool (+26 more)
+Cohesion: 0.07
+Nodes (27): FlutterAppDelegate, Bool, Int, NSImage, NSKeyValueObservation, NSMenu, String, Any (+19 more)
 
 ### Community 3739 - "Community 3739"
-Cohesion: 0.06
-Nodes (53): WebPInitAlphaProcessingMIPSdspR2(), WebPInitAlphaProcessingNEON(), WebPInitAlphaProcessingSSE41(), WebPInitAlphaProcessing(), VP8EncInitAlpha(), AccumulateRGB(), AccumulateRGBA(), CheckNonOpaque() (+45 more)
+Cohesion: 0.10
+Nodes (44): AccumulateRGB(), AccumulateRGBA(), CheckNonOpaque(), ConvertRowsToUV(), ConvertRowToY(), GammaToLinear(), Import(), ImportYUVAFromRGBA() (+36 more)
 
 ### Community 3740 - "Community 3740"
 Cohesion: 0.10
@@ -6925,23 +6905,23 @@ Nodes (24): Any, AuthorizationArguments, AuthSessionDelegate, Bool, CallbackStyl
 
 ### Community 3741 - "Community 3741"
 Cohesion: 0.06
-Nodes (31): alt, altPalette, anim, _arm, base, dims, _EM, _head (+23 more)
+Nodes (32): package:html/parser.dart, _cache, cached, _decodeBody, _decodeEntities, description, end, extract (+24 more)
 
 ### Community 3742 - "Community 3742"
 Cohesion: 0.28
 Nodes (8): RegexOperators, RulesEngine, Int, NSRegularExpression, NSTextCheckingResult, Scope, String, Value
 
 ### Community 3743 - "Community 3743"
-Cohesion: 0.06
-Nodes (42): BinaryMessageHandler, BinaryReply, FlBinaryMessenger, FlBinaryMessengerResponseHandle, FlPixelBufferTexture, FlPixelBufferTextureClass, FlTextureRegistrar, BinaryMessengerImpl() (+34 more)
+Cohesion: 0.07
+Nodes (37): BinaryMessageHandler, BinaryReply, FlBinaryMessenger, FlBinaryMessengerResponseHandle, FlPixelBufferTexture, FlPixelBufferTextureClass, FlTextureRegistrar, BinaryMessengerImpl() (+29 more)
 
 ### Community 3744 - "Community 3744"
 Cohesion: 0.05
 Nodes (39): shortcuts/keycaps.dart, SingleChildLayoutDelegate, static DateTime?, _active, _anyShowing, _bubble, build, child (+31 more)
 
 ### Community 3745 - "Community 3745"
-Cohesion: 0.10
-Nodes (18): convert(), get_number_float(), hex_bytes(), json_pointer, json_sax_acceptor, namespace(), NLOHMANN_JSON_NAMESPACE_BEGIN(), number_float() (+10 more)
+Cohesion: 0.14
+Nodes (11): hex_bytes(), json_sax_acceptor, namespace(), NLOHMANN_JSON_NAMESPACE_BEGIN(), parse_error(), string(), string_t_helper(), NLOHMANN_BASIC_JSON_TPL_DECLARATION (+3 more)
 
 ### Community 3746 - "Community 3746"
 Cohesion: 0.12
@@ -6964,20 +6944,20 @@ Cohesion: 0.10
 Nodes (30): Atomic, Bool, Data, Int, LazyPublishedWorkflow, LazyPublishedWorkflow, PrefetchedWorkflowCache, State (+22 more)
 
 ### Community 3751 - "Community 3751"
-Cohesion: 0.04
-Nodes (51): clamp01, dk, easeOut, FightLook, h, hash01, hatchPath, hex (+43 more)
+Cohesion: 0.09
+Nodes (21): clamp01, dk, easeOut, FightLook, h, hash01, hatchPath, hex (+13 more)
 
 ### Community 3752 - "Community 3752"
 Cohesion: 0.12
 Nodes (16): FlutterWebRTCPlugin, -applyExposureModeonDevice, -applyFocusModeonDevice, -currentDevice, -findDeviceForPosition, -getCGPointForCoordsWithOrientationxy, -mediaStreamTrackHasTorchresult, -mediaStreamTrackSetExposureModeexposureModeresult (+8 more)
 
 ### Community 3753 - "Community 3753"
-Cohesion: 0.10
-Nodes (26): Decoder, Encoder, FontInfo, FontInfoType, FontsConfig, PaywallComponent, AppConfig, CodingKeys (+18 more)
+Cohesion: 0.11
+Nodes (24): Decoder, Encoder, FontInfoType, FontsConfig, PaywallComponent, AppConfig, CodingKeys, app (+16 more)
 
 ### Community 3754 - "Community 3754"
-Cohesion: 0.02
-Nodes (81): AnimationStatus get, liquid_morph_physics.dart, MorphSpeed, MorphSpeed get, package:flutter/physics.dart, SpringDescription?, SpringDescription get, SpringSimulation? (+73 more)
+Cohesion: 0.06
+Nodes (31): ../../backend/games_api.dart, GamesApi, _answered, _answeredAt, _answeredSeq, api, _applyMine, _board (+23 more)
 
 ### Community 3755 - "Community 3755"
 Cohesion: 0.11
@@ -6988,16 +6968,16 @@ Cohesion: 0.25
 Nodes (22): char_int_type, InputType, IteratorType, JSON_HEDLEY_WARN_UNUSED_RESULT, accept(), add(), array(), from_bjdata() (+14 more)
 
 ### Community 3757 - "Community 3757"
-Cohesion: 0.10
-Nodes (19): acceptCall, ackNativeDismissed, CallApi, cancelCall, consumeCallSignal, consumeCallSignals, _cv, endCall (+11 more)
+Cohesion: 0.06
+Nodes (32): acceptCall, ackNativeDismissed, CallApi, cancelCall, consumeCallSignal, consumeCallSignals, _cv, endCall (+24 more)
 
 ### Community 3758 - "Community 3758"
 Cohesion: 0.12
 Nodes (19): Bool, Data, Hasher, DefaultResponseSignatureContextProvider, ETagBehavior, ignore, send, HTTPRequest (+11 more)
 
 ### Community 3759 - "Community 3759"
-Cohesion: 0.01
-Nodes (448): api, cancel, connectionState, cv, ensureSavedMessagesRoom, getFileUrl, _groupWire, isConnected (+440 more)
+Cohesion: 0.00
+Nodes (811): Active, ConvexBackend, Subscription, bool get, CallApi, ChatApi, ChatRepository, _FakeGroupApi (+803 more)
 
 ### Community 3760 - "Community 3760"
 Cohesion: 0.08
@@ -7025,32 +7005,32 @@ Cohesion: 0.06
 Nodes (36): FocusNode get, build, controller, cornerRadius, createState, didUpdateWidget, dispose, focusNode (+28 more)
 
 ### Community 3766 - "Community 3766"
-Cohesion: 0.09
-Nodes (44): ApplyFiltersAndEncode(), CompressAlphaJob(), EncodeAlpha(), GetFilterMap(), GetNumColors(), InitFilterTrial(), VP8EncDeleteAlpha(), VP8EncFinishAlpha() (+36 more)
+Cohesion: 0.19
+Nodes (26): pthread_t, pthread_cond_t, pthread_mutex_t, THREADFN, ChangeState(), End(), Execute(), Init() (+18 more)
 
 ### Community 3767 - "Community 3767"
-Cohesion: 0.07
-Nodes (26): author, count, cover, emoji, emojis, format, fromJson, height (+18 more)
+Cohesion: 0.08
+Nodes (25): author, count, cover, emoji, emojis, format, fromJson, height (+17 more)
 
 ### Community 3768 - "Community 3768"
 Cohesion: 0.14
 Nodes (13): CaptureFrame(), FlutterFrameCapturer(), OnFrame(), SaveFrame(), SVPNG_LINKAGE, SVPNG_OUTPUT, svpng(), MethodResultProxy (+5 more)
 
 ### Community 3769 - "Community 3769"
-Cohesion: 0.01
-Nodes (172): adsLeft, adsToday, _apply, applyUnlocks, balance, BananaUse, canSendGame, canWatch (+164 more)
+Cohesion: 0.04
+Nodes (46): adsLeft, adsToday, _apply, applyUnlocks, balance, BananaUse, BananaWallet, canSendGame (+38 more)
 
 ### Community 3770 - "Community 3770"
 Cohesion: 0.13
 Nodes (15): RTCPeerConnection, -dataChannels, -eventChannel, -eventSink, -flutterId, -onCancelWithArguments, -onListenWithArgumentseventSink, -remoteStreams (+7 more)
 
 ### Community 3771 - "Community 3771"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (14): Call, Data, Any, AVAudioSession, Bool, Data, Date, Double (+6 more)
 
 ### Community 3772 - "Community 3772"
-Cohesion: 0.01
-Nodes (183): brain_manager.dart, _annotationOpener, _ask, _bumpProgress, content, demoteFirst, done, enqueueRoom (+175 more)
+Cohesion: 0.02
+Nodes (83): contact, defaults, elevation, GlassShadow, scaled, ../diagnostics/diag_event.dart, _, cat (+75 more)
 
 ### Community 3773 - "Community 3773"
 Cohesion: 0.21
@@ -7065,12 +7045,12 @@ Cohesion: 0.15
 Nodes (5): AudioTrackSinkInterface, AudioSinkBridge, sink, AudioSinkBridge, sink
 
 ### Community 3776 - "Community 3776"
-Cohesion: 0.07
-Nodes (29): CargoBuildOptions? get, CrateInfo, androidMinSdkVersion, androidNdkVersion, androidSdkPath, build, BuildConfiguration, BuildEnvironment (+21 more)
+Cohesion: 0.06
+Nodes (31): json_file.dart, JsonFile get, static final DataUsageStore, _byName, DataUsageStore, debugFile, debugReset, _file (+23 more)
 
 ### Community 3777 - "Community 3777"
 Cohesion: 0.05
-Nodes (38): ambientBaseLight, ambientBaseLightDark, ambientLiftDuration, ambientLiftReverseDuration, animationDuration, animationDurationFast, animationDurationSlow, barrierColor (+30 more)
+Nodes (39): ambientBaseLight, ambientBaseLightDark, ambientLiftDuration, ambientLiftReverseDuration, animationDuration, animationDurationFast, animationDurationSlow, barrierColor (+31 more)
 
 ### Community 3778 - "Community 3778"
 Cohesion: 0.13
@@ -7081,32 +7061,32 @@ Cohesion: 0.10
 Nodes (14): AdDisplayed, AdEventCaptureMethod, AdFailedToLoad, AdLoaded, AdOpened, AdRevenue, AdRewardEarnedUnverified, AdRewardFailedToVerify (+6 more)
 
 ### Community 3780 - "Community 3780"
-Cohesion: 0.20
-Nodes (9): bao_art.dart, bao, gale, registerAnimals, ryoko, vex, gale_art.dart, ryoko_art.dart (+1 more)
+Cohesion: 0.03
+Nodes (60): animals.dart, bao_art.dart, boom_art.dart, bruno_art.dart, bao, gale, registerAnimals, ryoko (+52 more)
 
 ### Community 3781 - "Community 3781"
-Cohesion: 0.01
-Nodes (222): @visibleForTesting, jittered, call_permissions.dart, androidCallRouteFor, androidCallWindowFor, videoConstraintsFor, debugCameraVerdict, debugReadCamFrames (+214 more)
+Cohesion: 0.02
+Nodes (108): @visibleForTesting, androidRoutesFrom, androidCallRouteFor, androidCallWindowFor, videoConstraintsFor, debugCameraVerdict, debugReadCamFrames, debugSetLocalStreamForTest (+100 more)
 
 ### Community 3782 - "Community 3782"
 Cohesion: 0.06
-Nodes (30): velocityTracker, _abort, applyPhysicsToUserOffset, applyTo, _c, controller, createBallisticSimulation, _dead (+22 more)
+Nodes (33): velocityTracker, _TopClampScrollPhysics, ScrollPhysics, _abort, applyPhysicsToUserOffset, applyTo, _c, controller (+25 more)
 
 ### Community 3783 - "Community 3783"
 Cohesion: 0.41
 Nodes (11): CreateDataPacketCryptor(), DataPacketCryptorDecrypt(), DataPacketCryptorDispose(), DataPacketCryptorEncrypt(), HandleDataPacketCryptorMethodCall(), KeyDerivationAlgorithmFromInt(), EncodableMap, FrameCryptorAlgorithm (+3 more)
 
 ### Community 3784 - "Community 3784"
-Cohesion: 0.02
-Nodes (145): main, w, _Api, MatchesApi, TurnBoard, _TurnBoardState, fight, host (+137 more)
+Cohesion: 0.01
+Nodes (187): main, w, _Api, _apple, _channel, ContinueAccount, ContinueSave, ContinueStore (+179 more)
 
 ### Community 3785 - "Community 3785"
 Cohesion: 0.05
 Nodes (43): BackendError, Bool, CheckedContinuation, CurrentUserProvider, Data, Date, DateProvider, GenerationGuardedCacheSnapshot (+35 more)
 
 ### Community 3786 - "Community 3786"
-Cohesion: 0.03
-Nodes (82): CFB, CFBModeWorker, SegmentSize, cfb128, cfb8, Int, Array, ArraySlice (+74 more)
+Cohesion: 0.07
+Nodes (31): AMSError, ASDServerError, Code, currentlySubscribed, paymentSheetFailed, SKError, SKError.Code, UndocumentedCode (+23 more)
 
 ### Community 3787 - "Community 3787"
 Cohesion: 0.26
@@ -7129,12 +7109,12 @@ Cohesion: 0.10
 Nodes (25): Atomic, Bool, CurrentUserProvider, HTTPClient, CurrentTokenRefreshState, Key, access, id (+17 more)
 
 ### Community 3792 - "Community 3792"
-Cohesion: 0.02
-Nodes (87): animals.dart, dispose, _last, paint, _roof, _scene, _scenes, StageArt (+79 more)
+Cohesion: 0.03
+Nodes (80): dispose, _last, paint, _roof, _scene, _scenes, StageArt, trim (+72 more)
 
 ### Community 3793 - "Community 3793"
-Cohesion: 0.01
-Nodes (142): daily_demos.dart, game_canvas.dart, ../game_names.dart, game_rules.dart, active, _backdrop, board, FlowBoardPainter (+134 more)
+Cohesion: 0.04
+Nodes (52): game_canvas.dart, game_rules.dart, active, _backdrop, board, FlowBoardPainter, _half, _labels (+44 more)
 
 ### Community 3794 - "Community 3794"
 Cohesion: 0.17
@@ -7161,8 +7141,8 @@ Cohesion: 0.18
 Nodes (10): AudioProcessingAdapter, -addAudioRenderer, -addProcessing, -audioProcessingInitializeWithSampleRatechannels, -audioProcessingProcess, -audioProcessingRelease, -init, -removeAudioRenderer (+2 more)
 
 ### Community 3800 - "Community 3800"
-Cohesion: 0.03
-Nodes (79): CupertinoDynamicColor, _activateFromKeyboard, activeColor, _animatePositionTo, autofocus, build, _buildThumb, createState (+71 more)
+Cohesion: 0.02
+Nodes (112): CupertinoDynamicColor, animation, backgroundColor, build, _buildCircular, _buildLinear, circular, _CircularProgressPainter (+104 more)
 
 ### Community 3803 - "Community 3803"
 Cohesion: 0.08
@@ -7193,8 +7173,8 @@ Cohesion: 0.22
 Nodes (8): FlutterRTCVideoPlatformView, -fromFrameRotation, -initWithFrame, -layoutSubviews, -renderFrame, -sampleBufferFromPixelBuffer, -setSize, -toCVPixelBuffer
 
 ### Community 3813 - "Community 3813"
-Cohesion: 0.09
-Nodes (29): AnyDecodable, Bool, Decoder, Int, KeyedDecodingContainer, PaywallComponentsData, PaywallData, CodingKeys (+21 more)
+Cohesion: 0.06
+Nodes (31): base, canCall, canDelete, canEditSettings, canLeave, canModerate, canMute, canOpenPeerProfile (+23 more)
 
 ### Community 3814 - "Community 3814"
 Cohesion: 0.22
@@ -7225,8 +7205,8 @@ Cohesion: 0.07
 Nodes (29): 1. The problem, 2.1 iPhone and Mac were sending tiny video (the main bug), 2.2 The camera was locked at exactly 30 frames per second, 2.3 No TURN relay server (still open, see section 7), 2. Root causes found, 3.1 Camera (commit `ee42abfc`), 3.2 Audio on bad networks (commit `ee42abfc`), 3.3 Dropped calls hold on longer (commit `e341ce52`) (+21 more)
 
 ### Community 3823 - "Community 3823"
-Cohesion: 0.16
-Nodes (17): ArraySlice, ASN1Class, application, contextSpecific, `private`, universal, ASN1Container, ASN1EncodingType (+9 more)
+Cohesion: 0.06
+Nodes (31): active, advance, build, call, calls, clock, close, connected (+23 more)
 
 ### Community 3824 - "Community 3824"
 Cohesion: 0.10
@@ -7241,8 +7221,8 @@ Cohesion: 0.05
 Nodes (42): Any, BackendErrorCode, badRequest, cannotAliasToAuthenticatedUser, cannotTransferPurchase, couldNotCreateAlias, duplicateVirtualCurrencyTransaction, emptyAppUserId (+34 more)
 
 ### Community 3832 - "Community 3832"
-Cohesion: 0.01
-Nodes (193): _, configure, _elements, play, stop, unlock, _unlocked, WebAudio (+185 more)
+Cohesion: 0.02
+Nodes (118): _, configure, _elements, play, stop, unlock, _unlocked, WebAudio (+110 more)
 
 ### Community 3834 - "Community 3834"
 Cohesion: 0.33
@@ -7268,8 +7248,8 @@ Cohesion: 0.50
 Nodes (3): flutter_webrtc 1.4.1, vendored, Patches, Why not upgrade instead
 
 ### Community 3842 - "Community 3842"
-Cohesion: 0.04
-Nodes (45): Any, ErrorCode, apiEndpointBlockedError, beginRefundRequestError, configurationError, customerInfoError, emptySubscriberAttributes, expiredWebPurchaseToken (+37 more)
+Cohesion: 0.03
+Nodes (70): CustomNSError, Any, Error, Int, PromiseError, timedOut, validationFailure, String (+62 more)
 
 ### Community 3843 - "Community 3843"
 Cohesion: 0.14
@@ -7281,7 +7261,7 @@ Nodes (16): drwav__chunk_padding_size_riff(), drwav__chunk_padding_size_w64(), d
 
 ### Community 3850 - "Community 3850"
 Cohesion: 0.06
-Nodes (33): animation, backgroundColor, build, _buildCircular, _buildLinear, circular, _CircularProgressPainter, color (+25 more)
+Nodes (30): acceptsOutgoingToken, _ageNotice, _ageRestricted, ageRestrictedNow, attachedToken, _deleteAccount, dismissSuspension, farewell (+22 more)
 
 ### Community 3851 - "Community 3851"
 Cohesion: 0.40
@@ -7313,15 +7293,15 @@ Nodes (19): Bool, CheckedContinuation, Error, Download, Priority, high, low, Rem
 
 ### Community 3950 - "Community 3950"
 Cohesion: 0.09
-Nodes (34): Identifiable, Any, Bool, Contents, CustomerInfoResponse, Date, Decoder, Encoder (+26 more)
+Nodes (32): Any, Bool, Contents, CustomerInfoResponse, Date, Decoder, Encoder, EntitlementInfos (+24 more)
 
 ### Community 3951 - "Community 3951"
 Cohesion: 0.05
 Nodes (42): autocorrect, autofocus, build, capitalization, capitalizationFor, clearButton, contentType, contentTypeFor (+34 more)
 
 ### Community 3954 - "Community 3954"
-Cohesion: 0.10
-Nodes (18): FadeTransition, package:monkeyhub/screens/navigation/section_switcher.dart, package:monkeyhub/theme/glass_page_transitions.dart, _Section, SlideTransition, _app, main, build (+10 more)
+Cohesion: 0.06
+Nodes (30): abandonAll, add, _args, _bind, bindFirst, _bindOnce, _cancel, _cancelled (+22 more)
 
 ### Community 3955 - "Community 3955"
 Cohesion: 0.05
@@ -7332,16 +7312,16 @@ Cohesion: 0.05
 Nodes (43): glass_focus_ring_painter.dart, _actions, autofocus, build, _buildRing, canRequestFocus, checked, child (+35 more)
 
 ### Community 3957 - "Community 3957"
-Cohesion: 0.17
-Nodes (20): Any, Bool, Builder, DangerousSettings, EntitlementVerificationMode, NetworkTimeout, Purchases, PurchasesAreCompletedBy (+12 more)
+Cohesion: 0.13
+Nodes (25): Any, Bool, Builder, DangerousSettings, EntitlementVerificationMode, Int, NetworkTimeout, Purchases (+17 more)
 
 ### Community 3958 - "Community 3958"
-Cohesion: 0.08
-Nodes (7): InstanceType, PromotionalOffer, CommonFunctionality, WebPurchaseRedemptionResult, String, WebPurchaseRedemption, WinBackOffer
+Cohesion: 0.07
+Nodes (8): Bool, InstanceType, Int, PromotionalOffer, CommonFunctionality, String, WebPurchaseRedemption, WinBackOffer
 
 ### Community 3959 - "Community 3959"
 Cohesion: 0.04
-Nodes (54): _alt, _bag, _charge, _enter, _event, _fighter, _fx, _ghosts (+46 more)
+Nodes (55): _alt, _bag, _charge, _enter, _event, _fighter, _fx, _ghosts (+47 more)
 
 ### Community 3960 - "Community 3960"
 Cohesion: 0.03
@@ -7357,35 +7337,35 @@ Nodes (72): partyGames, AnyRules, EXTRA_SEEDS, GAMES_FOR, loadGames(), main(), M
 
 ### Community 3964 - "Community 3964"
 Cohesion: 0.09
-Nodes (25): Any, Bool, CLLocationCoordinate2D, Double, FlutterBinaryMessenger, FlutterMessageCodec, FlutterMethodCall, FlutterMethodChannel (+17 more)
+Nodes (26): FlutterPlatformViewFactory, Any, Bool, CLLocationCoordinate2D, Double, FlutterBinaryMessenger, FlutterMessageCodec, FlutterMethodCall (+18 more)
 
 ### Community 3968 - "Community 3968"
 Cohesion: 0.20
 Nodes (9): game, GameMoveSnapshot, matchId, move, seat, seq, state, toJson (+1 more)
 
 ### Community 3973 - "Community 3973"
-Cohesion: 0.10
-Nodes (20): build(), Crew, cutout(), gear(), glinted(), hop(), prepare(), Prop (+12 more)
+Cohesion: 0.08
+Nodes (24): StoreKit2ObserverModePurchaseDetectorType, Actor, build(), Crew, cutout(), gear(), glinted(), hop() (+16 more)
 
 ### Community 3975 - "Community 3975"
 Cohesion: 0.06
 Nodes (31): at, checksum, data, desyncs, dir, due, FakeNet, guard (+23 more)
 
 ### Community 3976 - "Community 3976"
-Cohesion: 0.13
-Nodes (42): DatePickerComponents, Any, Bool, CGFloat, Color, Date, Double, Int (+34 more)
+Cohesion: 0.11
+Nodes (46): DatePickerComponents, CGFloat, DebugSummaryView, DebugSwiftUIRootView, DebugViewModel, Any, Bool, CGFloat (+38 more)
 
 ### Community 3977 - "Community 3977"
-Cohesion: 0.01
-Nodes (211): @immutable, ServerDirective, builtIn,, CallAudioRouteOption, CallAudioRoute, RoomTranslationProgress, CaptureSegment, GlassSwipeAction (+203 more)
+Cohesion: 0.02
+Nodes (96): accepted, allowFiles, allowsNothing, allowText, _applyBatchBudget, assess, audioCount, _audioExt (+88 more)
 
 ### Community 3978 - "Community 3978"
 Cohesion: 0.03
-Nodes (71): AVFoundation, CGImage, FlutterRTCFrameCryptor, FlutterWebRTCPlugin, LocalTrack, ReplayKit, GeneratedPluginRegistrant, -registerWithRegistry (+63 more)
+Nodes (82): AVFoundation, CGImage, FlutterRTCFrameCryptor, FlutterWebRTCPlugin, LocalTrack, GeneratedPluginRegistrant, -registerWithRegistry, Runtime (+74 more)
 
 ### Community 3979 - "Community 3979"
-Cohesion: 0.02
-Nodes (118): _androidUnit, available, _consent, _ensureInit, _init, _initOnce, instance, _iosUnit (+110 more)
+Cohesion: 0.06
+Nodes (32): _baseDir, CacheStore, clearFor, _debounce, discardPendingWrites, _ensureDir, instance, loadDailyBoards (+24 more)
 
 ### Community 3980 - "Community 3980"
 Cohesion: 0.15
@@ -7404,12 +7384,12 @@ Cohesion: 0.19
 Nodes (7): Coordinator, Context, Coordinator, NativeComposerUITextView, UILabel, UITextView, UITextViewDelegate
 
 ### Community 3984 - "Community 3984"
-Cohesion: 0.05
-Nodes (44): art/cast/registry.dart, art/kai_poses.dart, art/kai_rig.dart, art/roster_poses.dart, bool alt, facingLeft,, bool ready, alt,, fight_renderer.dart, animate (+36 more)
+Cohesion: 0.07
+Nodes (30): ../document_file_cache.dart, file_url_cache.dart, _, DocumentSaver, fetchBytes, save, network_kind.dart, static final AutoDownload (+22 more)
 
 ### Community 3985 - "Community 3985"
-Cohesion: 0.03
-Nodes (67): Any, Bool, Decimal, InstallmentsInfo, Int, Locale, NSDecimalNumber, NumberFormatter (+59 more)
+Cohesion: 0.04
+Nodes (55): Any, Bool, Decimal, InstallmentsInfo, Int, Locale, NSDecimalNumber, NumberFormatter (+47 more)
 
 ### Community 3986 - "Community 3986"
 Cohesion: 0.21
@@ -7417,7 +7397,7 @@ Nodes (10): Context, IBinder, Int, Intent, Long, String, ensureChannel(), LiveLo
 
 ### Community 3987 - "Community 3987"
 Cohesion: 0.02
-Nodes (112): AddSubtractComponentFull(), AddSubtractComponentHalf(), Average2(), Average3(), Average4(), Average2_m256i(), PredictorAdd10_AVX2(), TransformColorInverse_AVX2() (+104 more)
+Nodes (114): AddSubtractComponentFull(), AddSubtractComponentHalf(), Average2(), Average3(), Average4(), Average2_m256i(), PredictorAdd10_AVX2(), TransformColorInverse_AVX2() (+106 more)
 
 ### Community 3988 - "Community 3988"
 Cohesion: 0.08
@@ -7428,32 +7408,32 @@ Cohesion: 0.04
 Nodes (51): _Caption?, double srcScale,, message_bubble.dart, send_flight.dart, TextPainter?, TextPainter src,, _aim, _arc (+43 more)
 
 ### Community 3990 - "Community 3990"
-Cohesion: 0.04
-Nodes (45): ChallengeTarget, answer, _answered, _answering, _asked, at, avatars, _byMessage (+37 more)
+Cohesion: 0.07
+Nodes (28): ../auth/device_login_link.dart, invite_link.dart, DeepLinkService, dispose, _handle, handleExternal, instance, _links (+20 more)
 
 ### Community 3991 - "Community 3991"
 Cohesion: 0.11
 Nodes (17): GIDEMMErrorHandler, -appVerificationActionString, -appVerificationRequiredAlertWithURLcompletion, -appVerificationTextString, -appVerificationTitleString, -cancelString, -deviceNotCompliantAlertWithCompletion, -deviceNotCompliantString (+9 more)
 
 ### Community 3992 - "Community 3992"
-Cohesion: 0.02
-Nodes (89): chat_room.dart, canCopy, canCopyCoordinates, canCopyName, canDelete, canEdit, canForward, canModerate (+81 more)
+Cohesion: 0.05
+Nodes (36): canCopy, canCopyCoordinates, canCopyName, canDelete, canEdit, canForward, canModerate, canModerateContent (+28 more)
 
 ### Community 3993 - "Community 3993"
 Cohesion: 0.16
 Nodes (12): AMediaCodec, AMediaExtractor, AMediaFormat, Wav16kSink, platform_decode(), read_output_format(), Resources, codec (+4 more)
 
 ### Community 3994 - "Community 3994"
-Cohesion: 0.02
-Nodes (83): launcher_icon_renderer.dart, apple_speech, AppleSpeech, AppleSpeechError, AppleSpeechResult, AppleSpeechWord, bestLocale, cancel (+75 more)
+Cohesion: 0.03
+Nodes (61): launcher_icon_renderer.dart, apple_speech, AppleSpeech, AppleSpeechError, AppleSpeechResult, AppleSpeechWord, bestLocale, cancel (+53 more)
 
 ### Community 3995 - "Community 3995"
 Cohesion: 0.21
 Nodes (10): Activity, Boolean, Context, ExecutorService, FlutterEngine, Map, MethodChannel, String (+2 more)
 
 ### Community 3996 - "Community 3996"
-Cohesion: 0.03
-Nodes (72): answer, area, cause, cell, cells, _cv, daily, dailyRaw (+64 more)
+Cohesion: 0.05
+Nodes (41): answer, area, cause, cell, cells, _cv, daily, dailyRaw (+33 more)
 
 ### Community 3998 - "Community 3998"
 Cohesion: 0.14
@@ -7461,15 +7441,15 @@ Nodes (13): At a glance, Console work (not code), Critical: fixed, Effect on old
 
 ### Community 4000 - "Community 4000"
 Cohesion: 0.01
-Nodes (222): Clip, build, child, clipBehavior, _defaultShape, height, margin, padding (+214 more)
+Nodes (326): Clip, build, child, clipBehavior, _defaultShape, height, margin, padding (+318 more)
 
 ### Community 4001 - "Community 4001"
 Cohesion: 0.10
 Nodes (19): ../haptic_tick.dart, HapticTier, allowed, armedLevel, _capable, floor, ForkBuzz, periodMs (+11 more)
 
 ### Community 4003 - "Community 4003"
-Cohesion: 0.09
-Nodes (29): AnyDecodable, Bool, Decoder, Int, KeyedDecodingContainer, PaywallComponentsData, PaywallData, CodingKeys (+21 more)
+Cohesion: 0.07
+Nodes (29): cameraFramesFrom, CameraHealth, CameraStallDetector, CameraWatch, debugProbe, _detector, encoded, _epoch (+21 more)
 
 ### Community 4004 - "Community 4004"
 Cohesion: 0.21
@@ -7488,8 +7468,8 @@ Cohesion: 0.12
 Nodes (16): FlutterWebRTCPlugin, -buildDesktopSourcesListWithTypesforceReloadresult, -didDesktopSourceAdded, -didDesktopSourceNameChanged, -didDesktopSourceRemoved, -didDesktopSourceThumbnailChanged, -didSourceCaptureError, -didSourceCapturePaused (+8 more)
 
 ### Community 4008 - "Community 4008"
-Cohesion: 0.06
-Nodes (31): AppleSpeechResultOut, AppleSpeechPlugin, ProgressThrottle, DispatchSourceMemoryPressure, DropDestination, RegisterGeneratedPlugins(), FlutterPluginRegistry, NSWindow (+23 more)
+Cohesion: 0.12
+Nodes (14): DispatchSourceMemoryPressure, DropDestination, NSWindow, Any, Bool, FlutterEngine, Int, NSDraggingInfo (+6 more)
 
 ### Community 4009 - "Community 4009"
 Cohesion: 0.15
@@ -7509,19 +7489,19 @@ Nodes (7): aarch64_features, has_dotprod, has_fp16_va, has_i8mm, has_sme, has_sv
 
 ### Community 4013 - "Community 4013"
 Cohesion: 0.01
-Nodes (339): AnimationController get, audio_level_monitor.dart, ../backend/convex_client.dart, ../backend/group_call_api.dart, call_audio_devices.dart, call_audio_sheet.dart, call_button.dart, call_media.dart (+331 more)
+Nodes (384): BananaPill, _BananaPillState, build, _changed, createState, dispose, initState, _pops (+376 more)
 
 ### Community 4014 - "Community 4014"
-Cohesion: 0.18
-Nodes (11): ../swipe_fork.dart, build, child, controller, createState, didChangeAppLifecycleState, dispose, initState (+3 more)
+Cohesion: 0.11
+Nodes (14): CLLocationManager, CLLocationManagerDelegate, CXCall, CXCallObserver, CXCallObserverDelegate, FlutterMethodCall, FlutterMethodChannel, FlutterResult (+6 more)
 
 ### Community 4015 - "Community 4015"
-Cohesion: 0.09
-Nodes (21): NSData, -gtm_dataByCompressingByteslengthcompressionLevelmodeerror, -gtm_dataByDeflatingByteslengthcompressionLevelerror, -gtm_dataByDeflatingByteslengtherror, -gtm_dataByDeflatingDatacompressionLevelerror, -gtm_dataByDeflatingDataerror, -gtm_dataByGzippingByteslengthcompressionLevelerror, -gtm_dataByGzippingByteslengtherror (+13 more)
+Cohesion: 0.11
+Nodes (19): NSData, -gtm_dataByCompressingByteslengthcompressionLevelmodeerror, -gtm_dataByDeflatingByteslengthcompressionLevelerror, -gtm_dataByDeflatingByteslengtherror, -gtm_dataByDeflatingDatacompressionLevelerror, -gtm_dataByDeflatingDataerror, -gtm_dataByGzippingByteslengthcompressionLevelerror, -gtm_dataByGzippingByteslengtherror (+11 more)
 
 ### Community 4016 - "Community 4016"
 Cohesion: 0.18
-Nodes (12): CALayer, FlutterSceneDelegate, Bool, UIScene, NativeChrome, NativeOverlay, CaptureGuard, SceneDelegate (+4 more)
+Nodes (11): FlutterSceneDelegate, Bool, UIScene, NativeChrome, NativeOverlay, CaptureGuard, SceneDelegate, WindowSizedSecureField (+3 more)
 
 ### Community 4017 - "Community 4017"
 Cohesion: 0.12
@@ -7544,8 +7524,8 @@ Cohesion: 0.13
 Nodes (15): addFavourite, CallLogApi, CallLogSource, clear, _cv, page, remove, removeFavourite (+7 more)
 
 ### Community 4022 - "Community 4022"
-Cohesion: 0.10
-Nodes (22): CADisplayLink, Any, CGRect, FlutterBinaryMessenger, FlutterMethodCall, FlutterMethodChannel, FlutterResult, Int (+14 more)
+Cohesion: 0.11
+Nodes (21): CADisplayLink, Any, CGRect, FlutterBinaryMessenger, FlutterMethodCall, FlutterMethodChannel, FlutterResult, Int (+13 more)
 
 ### Community 4023 - "Community 4023"
 Cohesion: 0.16
@@ -7560,8 +7540,8 @@ Cohesion: 0.31
 Nodes (6): Bool, ObjectValue, Evaluator, RulesEngine, Scope, Value
 
 ### Community 4026 - "Community 4026"
-Cohesion: 0.05
-Nodes (38): AlertSound, asset, inCall, loop, mime, _bareCode, base, cleaned (+30 more)
+Cohesion: 0.06
+Nodes (33): _bareCode, base, cleaned, code, InviteLink, inviteUrl, inviteUrlForCurrentServer, _isReservedRoute (+25 more)
 
 ### Community 4027 - "Community 4027"
 Cohesion: 0.07
@@ -7573,7 +7553,7 @@ Nodes (9): Flatten(), FlattenARGB(), IsTransparentARGBArea(), MakeARGB32(), Smoo
 
 ### Community 4029 - "Community 4029"
 Cohesion: 0.01
-Nodes (270): _apple, _channel, ContinueAccount, ContinueSave, ContinueStore, find, hasApple, instance (+262 more)
+Nodes (385): FightQuality, fightQualityFull, fightQualityMinimal, blob_url.dart, addAlone, _byRoom, _check, clear (+377 more)
 
 ### Community 4030 - "Community 4030"
 Cohesion: 0.08
@@ -7584,8 +7564,8 @@ Cohesion: 0.17
 Nodes (11): Decoding options, Highlights, Installation, Keeping the model loaded between transcriptions, Live (streaming) transcription, Models, Quick start, Speaker-turn detection (diarization) (+3 more)
 
 ### Community 4032 - "Community 4032"
-Cohesion: 0.06
-Nodes (30): alt, altPalette, anim, _arm, base, dims, _foot, _fruit (+22 more)
+Cohesion: 0.10
+Nodes (19): DeviceCacheKeyType, CachedSubscriberDimensions, CacheKey, customerInfo, customerInfoLastUpdated, legacySubscriberAttributes, sk2ObserverModeReceiptRetry, syncedSK2ObserverModeTransactionIDs (+11 more)
 
 ### Community 4033 - "Community 4033"
 Cohesion: 0.05
@@ -7600,16 +7580,16 @@ Cohesion: 0.08
 Nodes (37): AsyncStream, Atomic, Backend, BackendError, Bool, CacheFetchPolicy, CurrentUserProvider, CustomerAPI (+29 more)
 
 ### Community 4036 - "Community 4036"
-Cohesion: 0.05
-Nodes (45): AdEventsRequest, Configuration, CustomerAPI, HTTPRequest, PostAdEventsOperation, Void, Configuration, CustomerAPI (+37 more)
+Cohesion: 0.03
+Nodes (83): AdEventsRequest, Configuration, CustomerAPI, HTTPRequest, PostAdEventsOperation, Void, Configuration, CustomerAPI (+75 more)
 
 ### Community 4038 - "Community 4038"
-Cohesion: 0.18
-Nodes (11): FlutterWebRTCPluginImpl, channel_, webrtc_, BinaryMessenger, MethodCall, MethodChannel, MethodResult, PluginRegistrar (+3 more)
+Cohesion: 0.11
+Nodes (17): FlPluginRegistry, fl_register_plugins(), flutter_web_r_t_c_plugin_register_with_registrar(), flutter_webrtc_plugin_get_shared_instance(), FlutterWebRTCPluginImpl, channel_, webrtc_, BinaryMessenger (+9 more)
 
 ### Community 4039 - "Community 4039"
-Cohesion: 0.10
-Nodes (21): Error, DescribableError, Any, PublicError, PurchasesError, ErrorCode, Int, NSError (+13 more)
+Cohesion: 0.07
+Nodes (29): accent, accentSoft, build, c, createState, _depth, _DepthFieldPainter, didUpdateWidget (+21 more)
 
 ### Community 4040 - "Community 4040"
 Cohesion: 0.04
@@ -7620,16 +7600,16 @@ Cohesion: 0.13
 Nodes (15): WebPInitSamplersMIPS32(), WebPInitSamplersMIPSdspR2(), WebPInitConvertARGBToYUVNEON(), WebPInitConvertARGBToYUVSSE2(), WebPInitSamplersSSE2(), WebPInitConvertARGBToYUVSSE41(), WebPInitSamplersSSE41(), WebPInitConvertARGBToYUV() (+7 more)
 
 ### Community 4042 - "Community 4042"
-Cohesion: 0.02
-Nodes (85): data_usage_store.dart, DateTime get, FileServiceResponse, gallery_autosave.dart, HttpFileService, badges, copyWith, fromJson (+77 more)
+Cohesion: 0.08
+Nodes (26): data_usage_store.dart, FileServiceResponse, gallery_autosave.dart, HttpFileService, static CacheManager?, static CacheManager get, bind, clear (+18 more)
 
 ### Community 4043 - "Community 4043"
-Cohesion: 0.01
-Nodes (309): ../auth/apple_button_titles.dart, ../auth/google_web_button.dart, composer_capture.dart, composer_format_toolbar.dart, composer_keys.dart, ../containers/glass_list_tile.dart, ../data/mention_session.dart, MentionSession (+301 more)
+Cohesion: 0.00
+Nodes (481): ActivateIntent, AnimatedRotation, app_shortcuts.dart, appleContinueTitle, kAppleContinueTitles, renderGoogleWebButton, renderGoogleWebButton, BuildContext get (+473 more)
 
 ### Community 4044 - "Community 4044"
-Cohesion: 0.06
-Nodes (35): NetworkStrings, api_request_completed, api_request_disabling_header_parameter_signature_verification, api_request_failed, api_request_failed_all_retries, api_request_failed_status_code, api_request_faking_response, api_request_forcing_server_error (+27 more)
+Cohesion: 0.05
+Nodes (38): String, HTTPClient.ResponseMetadata, HTTPRequest, NetworkStrings, api_request_completed, api_request_disabling_header_parameter_signature_verification, api_request_failed, api_request_failed_all_retries (+30 more)
 
 ### Community 4045 - "Community 4045"
 Cohesion: 0.06
@@ -7652,8 +7632,8 @@ Cohesion: 0.06
 Nodes (32): ../fight/view/art/art_common.dart, best, bundleFor, _bundles, _byId, CatalogItem, CatalogKind, fighterItemId (+24 more)
 
 ### Community 4050 - "Community 4050"
-Cohesion: 0.06
-Nodes (39): CallkitEventCallback, CallkitSoundPlayerManager, EventChannel, acceptCallHandleCallback(), EventCallbackHandler, FlutterCallkitIncomingPlugin, getInstance(), hasInstance() (+31 more)
+Cohesion: 0.07
+Nodes (37): CallkitEventCallback, CallkitSoundPlayerManager, EventChannel, acceptCallHandleCallback(), EventCallbackHandler, FlutterCallkitIncomingPlugin, getInstance(), hasInstance() (+29 more)
 
 ### Community 4051 - "Community 4051"
 Cohesion: 0.13
@@ -7689,7 +7669,7 @@ Nodes (28): Bool, DownloadableFont, FileRepositoryType, Media, Never, Offering, 
 
 ### Community 4059 - "Community 4059"
 Cohesion: 0.07
-Nodes (28): drawGlow, _glow, _glowImage, _gp, img, Image?, Image get, PaintingContext (+20 more)
+Nodes (28): dart:core, frameCryptorFactory, createDefaultKeyProvider, createFrameCryptorForRtpReceiver, createFrameCryptorForRtpSender, _cryptorStateFromString, dispose, errorListener (+20 more)
 
 ### Community 4060 - "Community 4060"
 Cohesion: 0.03
@@ -7700,32 +7680,32 @@ Cohesion: 0.38
 Nodes (4): whisper_global_cache, cos_vals, hann_window, sin_vals
 
 ### Community 4062 - "Community 4062"
-Cohesion: 0.09
-Nodes (23): CustomNSError, Any, Bool, Creator, CustomerInfo, DiagnosticsTrackerType, Error, noEntitlementMappingAvailable (+15 more)
+Cohesion: 0.20
+Nodes (12): Any, Bool, Creator, CustomerInfo, DiagnosticsTrackerType, Error, noEntitlementMappingAvailable, OfflineCustomerInfoCreator (+4 more)
 
 ### Community 4063 - "Community 4063"
-Cohesion: 0.06
-Nodes (47): Authentication, AuthenticationDelegate, IdentityChangeReason, identified, logIn, logOut, InternalAuthenticatorDelegate, Backend (+39 more)
+Cohesion: 0.16
+Nodes (20): Authentication, AuthenticationDelegate, IdentityChangeReason, identified, logIn, logOut, InternalAuthenticatorDelegate, Backend (+12 more)
 
 ### Community 4064 - "Community 4064"
-Cohesion: 0.15
-Nodes (16): BlockMode, Error, dataPaddingRequired, invalidBlockMode, invalidInitializationVector, invalidKeyOrInitializationVector, Blowfish, Array (+8 more)
+Cohesion: 0.22
+Nodes (11): BlockMode, Blowfish, Array, ArraySlice, BlockMode, C, CipherModeWorker, Int (+3 more)
 
 ### Community 4065 - "Community 4065"
-Cohesion: 0.07
-Nodes (37): buft_list_t, ggml_backend_buffer_free(), ggml_backend_free(), ggml_backend_sched_free(), aheads_masks_free(), select_weight_buft(), weight_buft_supported(), whisper_batch_free() (+29 more)
+Cohesion: 0.08
+Nodes (28): buft_list_t, select_weight_buft(), weight_buft_supported(), whisper_hparams, eps, ftype, n_audio_ctx, n_audio_head (+20 more)
 
 ### Community 4066 - "Community 4066"
-Cohesion: 0.10
-Nodes (26): Bool, Date, Decoder, Int, KeyedDecodingContainer, PaymentQueueWrapperType, CodingKeys, error (+18 more)
+Cohesion: 0.07
+Nodes (29): document_saver.dart, file_meta.dart, _, _channel, DocumentPreview, DocumentPreviewKind, _extensionForMime, _isViewableImage (+21 more)
 
 ### Community 4067 - "Community 4067"
 Cohesion: 0.06
 Nodes (31): FlutterMacOS, osx, frameworks, osx, EXCLUDED_ARCHS[sdk=iphonesimulator*], OTHER_CFLAGS, OTHER_CPLUSPLUSFLAGS, OTHER_LDFLAGS (+23 more)
 
 ### Community 4068 - "Community 4068"
-Cohesion: 0.19
-Nodes (17): ConvertARGBToY_C(), ConvertBGR24ToY_C(), ConvertRGB24ToY_C(), ConvertARGBToUV_NEON(), ConvertARGBToY_NEON(), ConvertBGR24ToY_NEON(), ConvertRGB24ToY_NEON(), ConvertRGBA32ToUV_NEON() (+9 more)
+Cohesion: 0.17
+Nodes (19): ConvertARGBToY_C(), ConvertBGR24ToY_C(), ConvertRGB24ToY_C(), ConvertARGBToUV_NEON(), ConvertARGBToY_NEON(), ConvertBGR24ToY_NEON(), ConvertRGB24ToY_NEON(), ConvertRGBA32ToUV_NEON() (+11 more)
 
 ### Community 4069 - "Community 4069"
 Cohesion: 0.05
@@ -7756,8 +7736,8 @@ Cohesion: 0.50
 Nodes (3): Bumping, Patches, whisper_ggml 2.8.1, vendored
 
 ### Community 4084 - "Community 4084"
-Cohesion: 0.27
-Nodes (9): Context, IBinder, Int, Intent, String, ensureChannel(), ScreenShareService, start() (+1 more)
+Cohesion: 0.24
+Nodes (10): Context, IBinder, Int, Intent, String, ensureChannel(), ScreenShareService, start() (+2 more)
 
 ### Community 4085 - "Community 4085"
 Cohesion: 0.07
@@ -7793,27 +7773,27 @@ Nodes (9): ggml_backend_metal_buffer_type_get_alloc_size(), ggml_metal_op_flash_
 
 ### Community 4153 - "Community 4153"
 Cohesion: 0.07
-Nodes (29): Adjust, adGroup, campaign, creative, id, network, AppsFlyer, ad (+21 more)
+Nodes (26): ../engine/glass_glow.dart, ../engine/liquid_glass_blend_group.dart, ../engine/liquid_glass.dart, ../engine/liquid_glass_layer.dart, ../engine/liquid_glass_settings.dart, ../engine/liquid_shape.dart, ../engine/rendering/liquid_glass_render_object.dart, ../engine/stretch.dart (+18 more)
 
 ### Community 4154 - "Community 4154"
-Cohesion: 0.07
-Nodes (28): assetKey, assetKeys, build, builder, cachedProgram, child, createState, didUpdateWidget (+20 more)
+Cohesion: 0.10
+Nodes (21): assetKey, assetKeys, build, builder, cachedProgram, child, createState, didUpdateWidget (+13 more)
 
 ### Community 4155 - "Community 4155"
 Cohesion: 0.16
 Nodes (13): FriendshipStatus, displayLabel, FriendshipStatus, FriendshipStatusWire, isInteractive, MessageStatus, MessageType, MessageTypeInteractive (+5 more)
 
 ### Community 4156 - "Community 4156"
-Cohesion: 0.04
-Nodes (53): count_bump.dart, _badge, _badgeContrast, _BadgeKind, build, chat, count, CountBadge (+45 more)
+Cohesion: 0.16
+Nodes (17): Any, Bool, CGSize, Int, Int64, String, TimeInterval, URL (+9 more)
 
 ### Community 4157 - "Community 4157"
 Cohesion: 0.26
 Nodes (7): Activity, Boolean, FlutterEngine, MethodChannel, WeakReference, CallPipBridge, PictureInPictureParams
 
 ### Community 4158 - "Community 4158"
-Cohesion: 0.01
-Nodes (229): RulesEngineLoggerBridge, RulesEngineLogMessage, String, String, AnalyticsStrings, flush_events_success, String, AuthenticationStrings (+221 more)
+Cohesion: 0.02
+Nodes (107): String, AnalyticsStrings, flush_events_success, String, AuthenticationStrings, failedModification, unknownItem, String (+99 more)
 
 ### Community 4159 - "Community 4159"
 Cohesion: 0.05
@@ -7860,8 +7840,8 @@ Cohesion: 0.06
 Nodes (43): Any, Atomic, Attribution, Backend, BeginRefundRequestHelper, CachedPurchaseContext, CheckpointWorkflowResolver, CurrentUserProvider (+35 more)
 
 ### Community 4189 - "Community 4189"
-Cohesion: 0.10
-Nodes (26): Bool, Date, Decoder, Int, KeyedDecodingContainer, PaymentQueueWrapperType, CodingKeys, error (+18 more)
+Cohesion: 0.07
+Nodes (27): alert_sound.dart, AlertSounds, _ensureLoaded, _ensureWebConfigured, _epoch, instance, _loads, play (+19 more)
 
 ### Community 4190 - "Community 4190"
 Cohesion: 0.07
@@ -7885,7 +7865,7 @@ Nodes (19): Bool, Data, Date, HTTPClient, ETagManager, ETagManager.Response, Res
 
 ### Community 4195 - "Community 4195"
 Cohesion: 0.07
-Nodes (29): build, _chatFocus, child, close, _collapse, createState, didChangeDependencies, didUpdateWidget (+21 more)
+Nodes (26): _anyClass, AnyClassKeychain, delete, home, read, readElsewhere, write, delete (+18 more)
 
 ### Community 4197 - "Community 4197"
 Cohesion: 0.04
@@ -7896,8 +7876,8 @@ Cohesion: 0.06
 Nodes (34): String, RemoteConfigStrings, audienceConfigurationDecodeFailed, audienceDecodeFailed, branchRoutedToFallback, cacheURLNotAvailable, duplicateSourceURL, exhaustedBlobSources (+26 more)
 
 ### Community 4199 - "Community 4199"
-Cohesion: 0.10
-Nodes (35): AsyncStream, Backend, BackendError, Bool, CachedTransactionMetadataPostResult, CustomerAPI, CustomerInfo, DispatchTimeInterval (+27 more)
+Cohesion: 0.09
+Nodes (39): AsyncStream, Backend, BackendError, Bool, CachedTransactionMetadataPostResult, CustomerAPI, CustomerInfo, DispatchTimeInterval (+31 more)
 
 ### Community 4200 - "Community 4200"
 Cohesion: 0.08
@@ -7932,16 +7912,16 @@ Cohesion: 0.22
 Nodes (8): 1. How this maps onto MonkeyHub (dev branch) — READ FIRST, 2. Visual spec (measured from the recording, logical px @ 390pt width), 3. (sections 3–4 removed: written against an older codebase), Color (Glass theme, dark), Geometry, MonkeyHub · Glass design language (Signal iOS 26–inspired), Motion (this is what makes it feel native), Type (Inter via google_fonts ≈ SF Pro)
 
 ### Community 4208 - "Community 4208"
-Cohesion: 0.10
-Nodes (19): FlView, gint64, GtkApplication, GtkWindow, main(), first_frame_cb(), my_application_init(), my_application_new() (+11 more)
+Cohesion: 0.07
+Nodes (51): FlMethodCall, FlMethodChannel, FlView, GApplication, GdkEvent, gint64, GtkApplication, GtkMenuItem (+43 more)
 
 ### Community 4209 - "Community 4209"
 Cohesion: 0.07
-Nodes (30): Bool, CGFloat, CustomerInfo, DebugJSONView, DebugOfferingMetadataView, DebugOfferingView, DebugPackageView, DebugPaywallJSONView (+22 more)
+Nodes (27): PatchRect, _backdrop, board, _box, _dashedOutline, _half, _hatch, _labels (+19 more)
 
 ### Community 4210 - "Community 4210"
-Cohesion: 0.14
-Nodes (11): Bool, FlutterBinaryMessenger, InstallerEnvironment, SKStoreProductViewController, String, Bool, FlutterBinaryMessenger, InstallerEnvironment (+3 more)
+Cohesion: 0.07
+Nodes (25): attach, _call, callId, CallNotificationState, callNotificationStateFor, CallNotificationSync, camera, _channel (+17 more)
 
 ### Community 4211 - "Community 4211"
 Cohesion: 0.16
@@ -7977,7 +7957,7 @@ Nodes (20): Bool, Data, DownloadableFont, Error, DefaultFontFileManager, Default
 
 ### Community 4218 - "Community 4218"
 Cohesion: 0.07
-Nodes (29): RandomAccessFile?, bitsPerSample, channels, code, commands, decode, _DecodeDart, _DecodeNative (+21 more)
+Nodes (26): awaitPlatformStart, cancelStartWait, capture, _channel, endPlatformBroadcast, _handlerInstalled, id, _installHandler (+18 more)
 
 ### Community 4219 - "Community 4219"
 Cohesion: 0.30
@@ -7996,8 +7976,8 @@ Cohesion: 0.14
 Nodes (12): LiquidGlassWidgetsPlugin, OcclusionObserver, OcclusionObserver, Double, FlutterMethodCall, FlutterMethodChannel, FlutterPluginRegistrar, FlutterResult (+4 more)
 
 ### Community 4223 - "Community 4223"
-Cohesion: 0.06
-Nodes (31): alt, altPalette, anim, _arm, base, _blade, _bodyA, _brim (+23 more)
+Cohesion: 0.16
+Nodes (12): CallManager, CXStartCallAction, CXTransaction, Any, Bool, Call, CXHandle, CXProvider (+4 more)
 
 ### Community 4224 - "Community 4224"
 Cohesion: 0.06
@@ -8016,12 +7996,12 @@ Cohesion: 0.10
 Nodes (19): demo_kit.dart, body, bodyH, _burst, _cool, crouch, _disc, facing (+11 more)
 
 ### Community 4228 - "Community 4228"
-Cohesion: 0.08
-Nodes (26): Bool, ComponentOverrides, CodingKeys, countdownStack, countFrom, date, endStack, fallback (+18 more)
+Cohesion: 0.07
+Nodes (32): Bool, ComponentOverrides, CodingKeys, countdownStack, countFrom, date, endStack, fallback (+24 more)
 
 ### Community 4229 - "Community 4229"
 Cohesion: 0.01
-Nodes (304): AndroidAudioAttributesContentType, AndroidAudioAttributesContentTypeEnumEx, AndroidAudioAttributesUsageType, AndroidAudioAttributesUsageTypeEnumEx, AndroidAudioConfiguration, AndroidAudioFocusMode, AndroidAudioFocusModeEnumEx, AndroidAudioMode (+296 more)
+Nodes (464): AndroidAudioAttributesContentType, AndroidAudioAttributesContentTypeEnumEx, AndroidAudioAttributesUsageType, AndroidAudioAttributesUsageTypeEnumEx, AndroidAudioConfiguration, AndroidAudioFocusMode, AndroidAudioFocusModeEnumEx, AndroidAudioMode (+456 more)
 
 ### Community 4230 - "Community 4230"
 Cohesion: 0.29
@@ -8052,20 +8032,20 @@ Cohesion: 0.67
 Nodes (3): ggml_compute_forward_pool_1d(), ggml_compute_forward_pool_1d_ksp(), ggml_op_pool
 
 ### Community 4237 - "Community 4237"
-Cohesion: 0.06
-Nodes (33): CBC, CBCModeWorker, Error, invalidInitializationVector, CBCMAC, Cipher, CipherError, decrypt (+25 more)
+Cohesion: 0.07
+Nodes (31): CBC, CBCModeWorker, CBCMAC, Cipher, CipherError, decrypt, encrypt, CMAC (+23 more)
 
 ### Community 4238 - "Community 4238"
-Cohesion: 0.08
-Nodes (33): Any, ErrorCode, OfferingPackageDiagnosticsPayload, SDK, SDKHealthStatus, String, Error, failedConnectingToAPI (+25 more)
+Cohesion: 0.06
+Nodes (41): Any, ErrorCode, OfferingPackageDiagnosticsPayload, SDK, SDKHealthStatus, String, Error, failedConnectingToAPI (+33 more)
 
 ### Community 4239 - "Community 4239"
-Cohesion: 0.13
-Nodes (7): CacheFetchPolicy, ConfiguredAdRewards, CustomerInfo, Error, ErrorContainer, RefundRequestStatus, Void
+Cohesion: 0.14
+Nodes (8): CacheFetchPolicy, ConfiguredAdRewards, ErrorContainer, Package, PublicError, RefundRequestStatus, Result, Void
 
 ### Community 4240 - "Community 4240"
 Cohesion: 0.01
-Nodes (180): BananaWallet, AppTheme get, ConnectionHealth, ServerStore, basic_theme.dart, bio_organic_theme.dart, CallAudioDevices, CallLogStore (+172 more)
+Nodes (202): AppTheme get, AuthService, ConnectionHealth, basic_theme.dart, bio_organic_theme.dart, CallAudioDevices, listenable, ChangeNotifier (+194 more)
 
 ### Community 4241 - "Community 4241"
 Cohesion: 0.15
@@ -8080,8 +8060,8 @@ Cohesion: 0.67
 Nodes (3): _, install, LinuxFileSecureStorage
 
 ### Community 4244 - "Community 4244"
-Cohesion: 0.11
-Nodes (29): BasicJsonType, CompatibleType, initializer_list_t, InputIt, basic_json(), decode(), flatten(), from_json() (+21 more)
+Cohesion: 0.17
+Nodes (19): CompatibleType, InputIt, basic_json(), decode(), flatten(), patch(), to_bjdata(), to_bson() (+11 more)
 
 ### Community 4247 - "Community 4247"
 Cohesion: 0.05
@@ -8092,8 +8072,8 @@ Cohesion: 0.20
 Nodes (9): AnyObject, Bool, Error, ObjCPromise, DispatchQueue, Promise, String, T (+1 more)
 
 ### Community 4250 - "Community 4250"
-Cohesion: 0.08
-Nodes (31): FileRepositoryType, Error, checksumMismatch, failedToCreateCacheDirectory, failedToFetchFileFromRemoteSource, failedToSaveCachedFile, FileRepository, FileRepositoryType (+23 more)
+Cohesion: 0.16
+Nodes (16): FileRepositoryType, Error, checksumMismatch, failedToCreateCacheDirectory, failedToFetchFileFromRemoteSource, failedToSaveCachedFile, FileRepository, FileRepositoryType (+8 more)
 
 ### Community 4251 - "Community 4251"
 Cohesion: 0.02
@@ -8132,8 +8112,8 @@ Cohesion: 0.12
 Nodes (21): AnyDecodable, Bool, ConfigTopic, Decoder, Encoder, Int, CodingKeys, activeTopics (+13 more)
 
 ### Community 4260 - "Community 4260"
-Cohesion: 0.10
-Nodes (38): Backend, Bool, CacheStatus, Date, DateProvider, DeviceCache, DiagnosticsTrackerType, Double (+30 more)
+Cohesion: 0.08
+Nodes (48): Any, Backend, Bool, CacheStatus, Configuration, Date, DateProvider, DeviceCache (+40 more)
 
 ### Community 4261 - "Community 4261"
 Cohesion: 0.18
@@ -8141,7 +8121,7 @@ Nodes (17): GUID, HRESULT, IMFSourceReader, T, UINT32, Wav16kSink, wstring, deco
 
 ### Community 4262 - "Community 4262"
 Cohesion: 0.02
-Nodes (94): ../backend/profile_api.dart, activeWindow, _applySubscription, attach, avatarFor, avatarStorageId, _backendFetch, cachedIds (+86 more)
+Nodes (86): ../backend/profile_api.dart, activeWindow, _applySubscription, attach, avatarFor, avatarStorageId, _backendFetch, cachedIds (+78 more)
 
 ### Community 4263 - "Community 4263"
 Cohesion: 0.17
@@ -8156,8 +8136,8 @@ Cohesion: 0.19
 Nodes (11): AudiencesConfigProviderType, LocalRulesEvaluator, BranchResolutionError, noAudienceConfiguration, unreadableAudiences, BranchResolver, DefaultBranchResolver, DisabledBranchResolver (+3 more)
 
 ### Community 4266 - "Community 4266"
-Cohesion: 0.29
-Nodes (6): FlutterRTCMediaRecorder, -initialize, -initWithVideoTrackaudioTrackoutputFile, -renderFrame, -setSize, -stop
+Cohesion: 0.16
+Nodes (20): Authentication, AuthenticationDelegate, IdentityChangeReason, identified, logIn, logOut, InternalAuthenticatorDelegate, Backend (+12 more)
 
 ### Community 4267 - "Community 4267"
 Cohesion: 0.13
@@ -8180,24 +8160,24 @@ Cohesion: 0.04
 Nodes (45): attach, _call, CallPip, CallPipSpec, camId, _channel, debugReset, face (+37 more)
 
 ### Community 4272 - "Community 4272"
-Cohesion: 0.05
-Nodes (57): artifacts_provider.dart, BuildEnvironment, builder.dart, cargo.dart, crate_hash.dart, environment.dart, options.dart, package:ed25519_edwards/ed25519_edwards.dart (+49 more)
+Cohesion: 0.02
+Nodes (104): artifacts_provider.dart, BuildEnvironment, builder.dart, cargo.dart, CargoBuildOptions? get, crate_hash.dart, CrateInfo, environment.dart (+96 more)
 
 ### Community 4273 - "Community 4273"
-Cohesion: 0.24
+Cohesion: 0.25
 Nodes (8): FlutterBinaryMessenger, FlutterMethodCall, FlutterMethodChannel, FlutterResult, UIViewController, NativeOverlayLayer, NativeOverlaySlot, NativeOverlay
 
 ### Community 4274 - "Community 4274"
-Cohesion: 0.14
-Nodes (19): Any, Bool, Metadata, Package, PackageType, PaywallComponentsData, PaywallData, PresentedOfferingContext (+11 more)
+Cohesion: 0.13
+Nodes (20): Identifiable, Any, Bool, Metadata, Package, PackageType, PaywallComponentsData, PaywallData (+12 more)
 
 ### Community 4275 - "Community 4275"
 Cohesion: 0.15
 Nodes (14): build, child, count, createState, dispose, initState, _Listener, _ListenerState (+6 more)
 
 ### Community 4276 - "Community 4276"
-Cohesion: 0.10
-Nodes (20): 1.11.1, 1.14.2, 1.15.1, 1.17.1, 1.2.1, 1.2.2, 1.4.1, 1.6.1 (+12 more)
+Cohesion: 0.11
+Nodes (17): 1.11.1, 1.15.1, 1.17.1, 1.2.1, 1.2.2, 1.4.1, 1.6.1, 1.7.2 (+9 more)
 
 ### Community 4277 - "Community 4277"
 Cohesion: 0.07
@@ -8205,28 +8185,28 @@ Nodes (28): required double extent,
   double, alignment, anchor, bestDistance, bottom, centre, centredAlignment, coarse (+20 more)
 
 ### Community 4278 - "Community 4278"
-Cohesion: 0.07
-Nodes (28): ChildPolicy get, _api, attach, canCall, canCreateRooms, canRequestContacts, canSeePublicRooms, canSendMedia (+20 more)
+Cohesion: 0.08
+Nodes (26): static Duration, static int get, activePremiumCount, build, child, _consecutiveOverBudget, createState, dispose (+18 more)
 
 ### Community 4279 - "Community 4279"
-Cohesion: 0.18
-Nodes (15): Variant, aes128, aes192, aes256, AES, AES Advanced usage, All at once, Incremental updates (+7 more)
+Cohesion: 0.08
+Nodes (25): companion.dart, BrainCatalog, BrainFamily, BrainSpec, byId, companionsUsing, contextTokens, covers (+17 more)
 
 ### Community 4280 - "Community 4280"
 Cohesion: 0.09
 Nodes (21): authors, Sebastian Degenaar, dependencies, Flutter, description, homepage, license, file (+13 more)
 
 ### Community 4281 - "Community 4281"
-Cohesion: 0.07
-Nodes (26): _build, _building, _emoji, emojiOverlayLanguages, EmojiSearchIndex, false, foldEmojiSearchText, _foldUnit (+18 more)
+Cohesion: 0.05
+Nodes (39): _build, _building, _emoji, emojiOverlayLanguages, EmojiSearchIndex, false, foldEmojiSearchText, _foldUnit (+31 more)
 
 ### Community 4282 - "Community 4282"
-Cohesion: 0.29
-Nodes (6): FlutterRTCMediaRecorder, -initialize, -initWithVideoTrackaudioTrackoutputFile, -renderFrame, -setSize, -stop
+Cohesion: 0.08
+Nodes (25): _cooldown, debugFeed, enabled, _firedAt, _gravity, instance, isListening, _minSpikeGap (+17 more)
 
 ### Community 4283 - "Community 4283"
-Cohesion: 0.04
-Nodes (53): _card, main, package:monkeyhub/widgets/glass_hud.dart, package:monkeyhub/widgets/glass_progress_dialog.dart, package:monkeyhub/widgets/progress_ring.dart, package:monkeyhub/widgets/scan_frame_overlay.dart, RenderCustomPaint, StateSetter (+45 more)
+Cohesion: 0.02
+Nodes (125): _card, main, bottomInset, boundary, byFamily, bytes, dir, dpr (+117 more)
 
 ### Community 4284 - "Community 4284"
 Cohesion: 0.05
@@ -8269,8 +8249,8 @@ Cohesion: 0.17
 Nodes (14): algorithm, HWND, LPARAM, LRESULT, TaskClosure, UINT, WPARAM, EnqueueTask() (+6 more)
 
 ### Community 4296 - "Community 4296"
-Cohesion: 0.07
-Nodes (29): Sequence, ElementOfResult, ExpressibleByDictionaryLiteral, Element, AnyIterator, Bool, Hasher, Int (+21 more)
+Cohesion: 0.03
+Nodes (64): Sequence, ElementOfResult, ExpressibleByDictionaryLiteral, GoogleUtilities, GoogleUtilities_NSData, Heartbeat, TimePeriod, daily (+56 more)
 
 ### Community 4297 - "Community 4297"
 Cohesion: 0.18
@@ -8281,8 +8261,8 @@ Cohesion: 0.08
 Nodes (24): ProcessResult, arguments, CommandFailedException, environment, executable, exitCode, hasHomebrewRustInPath, includeParentEnvironment (+16 more)
 
 ### Community 4300 - "Community 4300"
-Cohesion: 0.02
-Nodes (104): ../calls/phone_call_activity.dart, clientId, convexUrl, Env, EnvMissingError, _get, googleIosClientId, googleServerClientId (+96 more)
+Cohesion: 0.03
+Nodes (72): clientId, convexUrl, Env, EnvMissingError, _get, googleIosClientId, googleServerClientId, googleSignInConfigured (+64 more)
 
 ### Community 4301 - "Community 4301"
 Cohesion: 0.04
@@ -8318,7 +8298,7 @@ Nodes (26): package:monkeyhub/services/live_location_platform.dart, package:monk
 
 ### Community 4309 - "Community 4309"
 Cohesion: 0.08
-Nodes (26): RenderExcludeSemantics, ShellChromeBarriers get, activate, active, attach, barriers, build, child (+18 more)
+Nodes (25): DropTone, accepted, _acceptLine, any, _cautionLine, detail, dropKindWord, dropLandingNotice (+17 more)
 
 ### Community 4310 - "Community 4310"
 Cohesion: 0.33
@@ -8341,20 +8321,20 @@ Cohesion: 0.14
 Nodes (20): Bool, Decimal, EncodedAppleReceipt, Int, PaywallEvent, PresentedOfferingContext, ProductRequestData, ProductRequestDataEncodedWrapper (+12 more)
 
 ### Community 4315 - "Community 4315"
-Cohesion: 0.08
-Nodes (25): OverlayPortalController, static const Color, Ticker, age, _anchor, background, _bubble, build (+17 more)
+Cohesion: 0.05
+Nodes (37): _frames, FrameWatch, install, _installed, instance, _jank, _jankMicros, _onTimings (+29 more)
 
 ### Community 4316 - "Community 4316"
 Cohesion: 0.05
 Nodes (40): Bool, Context, Encoder, Int, CodingKeys, appUserID, context, entryReason (+32 more)
 
 ### Community 4317 - "Community 4317"
-Cohesion: 0.08
-Nodes (22): package:collection/collection.dart, package:convert/convert.dart, compute, _computeHash, _computeQuickHash, CrateHash, getFiles, manifestDir (+14 more)
+Cohesion: 0.05
+Nodes (36): package:collection/collection.dart, package:convert/convert.dart, compute, _computeHash, _computeQuickHash, CrateHash, getFiles, manifestDir (+28 more)
 
 ### Community 4318 - "Community 4318"
 Cohesion: 0.01
-Nodes (179): PresenceLease, ../data/profile_overlay.dart, DateTime, filter_capsule.dart, _Group, Listenable?, fromJson, message (+171 more)
+Nodes (236): AgeBand?, _age, AgeBand, AgeGateLock, ageInYears, _AgeSheet, _AgeSheetState, api (+228 more)
 
 ### Community 4319 - "Community 4319"
 Cohesion: 0.11
@@ -8382,19 +8362,19 @@ Nodes (13): Any, AttributionPoster, AttributionData, AttributionFetcher, Attribu
 
 ### Community 4330 - "Community 4330"
 Cohesion: 0.08
-Nodes (24): api, dispose, _error, _fetched, forget, _hasMore, isEmpty, isLoading (+16 more)
+Nodes (25): _direction, fromMap, fromMaps, getCurrentDirection, getDirection, _id, initToMap, listToRtpEncodings (+17 more)
 
 ### Community 4331 - "Community 4331"
 Cohesion: 0.02
-Nodes (97): VP8LFastSLog2(), Average2_m256i(), CombinedShannonEntropy_AVX2(), GetSumAbsDiff32_AVX2(), PredictorSub10_AVX2(), PredictorSub11_AVX2(), PredictorSub5_AVX2(), TransformColor_AVX2() (+89 more)
+Nodes (95): VP8LFastSLog2(), Average2_m256i(), CombinedShannonEntropy_AVX2(), GetSumAbsDiff32_AVX2(), PredictorSub10_AVX2(), PredictorSub11_AVX2(), PredictorSub5_AVX2(), TransformColor_AVX2() (+87 more)
 
 ### Community 4332 - "Community 4332"
 Cohesion: 0.49
 Nodes (13): MultHi(), VP8Clip8(), VP8YuvToArgb(), VP8YUVToB(), VP8YuvToBgr(), VP8YuvToBgra(), VP8YUVToG(), VP8YUVToR() (+5 more)
 
 ### Community 4333 - "Community 4333"
-Cohesion: 0.08
-Nodes (25): Any, Bool, CustomerInfo, Configuration, DebugViewModel, DebugViewModel.Configuration, LoadingState, failed (+17 more)
+Cohesion: 0.09
+Nodes (24): Any, Bool, CustomerInfo, Configuration, DebugViewModel, DebugViewModel.Configuration, LoadingState, failed (+16 more)
 
 ### Community 4334 - "Community 4334"
 Cohesion: 0.40
@@ -8413,8 +8393,8 @@ Cohesion: 0.29
 Nodes (8): AttributionFetcher, AttributionTypeFactory, Bool, FakeTrackingManagerAuthorizationStatus, Selector, String, SystemInfo, TrackingManagerProxy
 
 ### Community 4338 - "Community 4338"
-Cohesion: 0.04
-Nodes (66): abstract class, @freezed, FrbException, WhisperRequestDto, package:freezed_annotation/freezed_annotation.dart, package:whisper_ggml/src/models/requests/transcribe_request.dart, package:whisper_ggml/src/models/responses/whisper_transcribe_segment.dart, package:whisper_ggml/src/models/whisper_dto.dart (+58 more)
+Cohesion: 0.06
+Nodes (38): @freezed, FrbException, package:freezed_annotation/freezed_annotation.dart, package:whisper_ggml/src/models/responses/whisper_transcribe_segment.dart, hashCode, operator, toString, VersionRequestPatterns (+30 more)
 
 ### Community 4339 - "Community 4339"
 Cohesion: 0.22
@@ -8429,8 +8409,8 @@ Cohesion: 0.19
 Nodes (16): AssetCollector, Bool, CacheAssetCollection, AssetCollector, cacheAssets(), PaywallComponent, PaywallComponent.IconComponent, PaywallComponent.ThemeImageUrls (+8 more)
 
 ### Community 4342 - "Community 4342"
-Cohesion: 0.05
-Nodes (45): api, _FakeRepo, item, main, _mb, n, noSuchMethod, repo (+37 more)
+Cohesion: 0.01
+Nodes (152): abstract class, _activityViewPending, consumeActivityView, consumeGamesView, consumeMessageFocus, consumeMoment, consumePushEntry, consumeRequestsView (+144 more)
 
 ### Community 4343 - "Community 4343"
 Cohesion: 0.40
@@ -8457,16 +8437,16 @@ Cohesion: 0.38
 Nodes (8): build(), call_line(), download(), fetch_case(), main(), media_html(), message_html(), when()
 
 ### Community 4349 - "Community 4349"
-Cohesion: 0.22
-Nodes (7): Any, Error, Int, PromiseError, timedOut, validationFailure, String
+Cohesion: 0.08
+Nodes (24): canonical, decodeList, deploymentUrl, deriveSiteUrl, encodeList, fromJson, hashCode, isSecure (+16 more)
 
 ### Community 4350 - "Community 4350"
-Cohesion: 0.06
-Nodes (38): Bool, Color, Decoder, Encoder, Hasher, Int, CGFloat, Color (+30 more)
+Cohesion: 0.05
+Nodes (45): Data, Scanner, ScannerError, outOfBounds, Bool, Data, Int, UInt8 (+37 more)
 
 ### Community 4351 - "Community 4351"
-Cohesion: 0.18
-Nodes (10): _GACAppCheckAPIService, -appCheckTokenWithAPIResponse, -defaultQueue, -initWithURLSessionbaseURLAPIKeyrequestHooks, -requestWithURLHTTPMethodbodyadditionalHeaders, -sendRequestWithURLHTTPMethodbodyadditionalHeaders, -sendURLRequest, -validateHTTPResponseStatusCode (+2 more)
+Cohesion: 0.10
+Nodes (20): BasicJsonType, from_json(), get_impl(), json_sax_dom_callback_parser, allow_exceptions, discarded, errored, keep_stack (+12 more)
 
 ### Community 4352 - "Community 4352"
 Cohesion: 0.13
@@ -8493,8 +8473,8 @@ Cohesion: 0.33
 Nodes (5): Docs, Feature designs (living, one per feature), Handbooks (living, kept current), Records (dated snapshots, not maintained), Where things go
 
 ### Community 4358 - "Community 4358"
-Cohesion: 0.18
-Nodes (10): autonym, autonymFor, base, _byCode, code, englishName, flag, kTranslationLanguages (+2 more)
+Cohesion: 0.08
+Nodes (24): all, at, built, from, hit, id, _imageUrl, index (+16 more)
 
 ### Community 4359 - "Community 4359"
 Cohesion: 0.26
@@ -8506,7 +8486,7 @@ Nodes (12): DoGradientFilter_MIPSdspR2(), DoHorizontalFilter_MIPSdspR2(), DoVert
 
 ### Community 4361 - "Community 4361"
 Cohesion: 0.06
-Nodes (32): destinations.dart, _alive, _arrival, build, _buildKeptAlive, child, createState, didUpdateWidget (+24 more)
+Nodes (30): destinations.dart, _alive, _arrival, build, _buildKeptAlive, child, createState, didUpdateWidget (+22 more)
 
 ### Community 4362 - "Community 4362"
 Cohesion: 0.12
@@ -8521,8 +8501,8 @@ Cohesion: 0.08
 Nodes (24): answer, _answeredShare, api, bind, cv, dispose, _gen, _prefs (+16 more)
 
 ### Community 4365 - "Community 4365"
-Cohesion: 0.17
-Nodes (12): HeroFlightShuttleBuilder?, build, child, createState, flightShuttleBuilder, _inShuttle, _key, _placeholder (+4 more)
+Cohesion: 0.08
+Nodes (24): code, cursor, end, flush, FormattingEntity, FormattingType, fromJson, hashCode (+16 more)
 
 ### Community 4366 - "Community 4366"
 Cohesion: 0.13
@@ -8573,8 +8553,8 @@ Cohesion: 0.17
 Nodes (13): Any, Data, Result, String, TimeInterval, URLSession, Void, ConvexHTTP (+5 more)
 
 ### Community 4378 - "Community 4378"
-Cohesion: 0.06
-Nodes (75): abort_callback, ggml_backend_sched_alloc_graph(), ggml_backend_sched_alloc_splits(), ggml_backend_sched_get_backend(), ggml_backend_sched_get_n_backends(), ggml_backend_sched_get_n_copies(), ggml_backend_sched_get_n_splits(), ggml_backend_sched_graph_compute() (+67 more)
+Cohesion: 0.08
+Nodes (23): byKey, bytes, c, cam, cast, endRecording, f, foe (+15 more)
 
 ### Community 4379 - "Community 4379"
 Cohesion: 0.24
@@ -8598,7 +8578,7 @@ Nodes (11): Buffer, BinaryMessenger, ConstraintsMap, DataChannel, EventSink, Obj
 
 ### Community 4384 - "Community 4384"
 Cohesion: 0.01
-Nodes (159): CodingKeyRepresentable, CS.BigInt, CS.BigUInt, CS.BigInt, CS.BigUInt, String, CustomPlaygroundDisplayConvertible, CustomStringConvertible (+151 more)
+Nodes (200): CodingKeyRepresentable, UInt128, CS.BigInt, CS.BigUInt, CS.BigInt, CS.BigUInt, String, CustomPlaygroundDisplayConvertible (+192 more)
 
 ### Community 4385 - "Community 4385"
 Cohesion: 0.20
@@ -8606,7 +8586,7 @@ Nodes (10): VP8FiltersInitMIPSdspR2(), VP8FiltersInitMSA(), VP8FiltersInitNEON()
 
 ### Community 4386 - "Community 4386"
 Cohesion: 0.13
-Nodes (19): DartProject, HICON, CreateBadgeIcon(), IconFromPng(), MessageHandler(), OnDestroy(), SetWindowIcons(), UpdateTaskbarBadge() (+11 more)
+Nodes (20): DartProject, RegisterPlugins(), HICON, CreateBadgeIcon(), IconFromPng(), MessageHandler(), OnCreate(), SetWindowIcons() (+12 more)
 
 ### Community 4387 - "Community 4387"
 Cohesion: 0.08
@@ -8621,8 +8601,8 @@ Cohesion: 0.04
 Nodes (35): Binding, Bool, View, PresentationDetent, Set, Binding, Bool, CGFloat (+27 more)
 
 ### Community 4390 - "Community 4390"
-Cohesion: 0.12
-Nodes (22): Bool, ComponentInteractionData, ComponentInteractionType, button, carousel, package, packageSelectionSheet, purchaseButton (+14 more)
+Cohesion: 0.08
+Nodes (23): NonogramTrouble, _bars, board, cells, _crosses, focus, gutter, _labels (+15 more)
 
 ### Community 4391 - "Community 4391"
 Cohesion: 0.08
@@ -8661,28 +8641,28 @@ Cohesion: 0.20
 Nodes (10): HTTPServerRequest, -connection, -dealloc, -init, -initWithRequestconnection, -request, -response, -responseBodyStream (+2 more)
 
 ### Community 4400 - "Community 4400"
-Cohesion: 0.12
-Nodes (20): Bool, Date, CreationData, Data, EntryReason, back, forward, start (+12 more)
+Cohesion: 0.08
+Nodes (22): convex_flutter_web, ConvexFlutterWeb, registerWith, flutter_webrtc, library, package:flutter_web_plugins/flutter_web_plugins.dart, src/desktop_capturer.dart, src/helper.dart (+14 more)
 
 ### Community 4401 - "Community 4401"
 Cohesion: 0.12
 Nodes (12): flutter(), flutter(), flutter(), flutter(), flutter(), flutter(), namespace, namespace (+4 more)
 
 ### Community 4402 - "Community 4402"
-Cohesion: 0.03
-Nodes (70): Cocoa, CoreImage, Flutter, FlutterMacOS, Any, CLLocation, CLPlacemark, FlutterBinaryMessenger (+62 more)
+Cohesion: 0.04
+Nodes (43): Cocoa, CoreImage, Flutter, FlutterMacOS, Bool, FlutterBinaryMessenger, InstallerEnvironment, SKStoreProductViewController (+35 more)
 
 ### Community 4403 - "Community 4403"
-Cohesion: 0.07
-Nodes (8): Bool, InstanceType, Int, PromotionalOffer, CommonFunctionality, String, WebPurchaseRedemption, WinBackOffer
+Cohesion: 0.09
+Nodes (6): InstanceType, PromotionalOffer, CommonFunctionality, String, WebPurchaseRedemption, WinBackOffer
 
 ### Community 4404 - "Community 4404"
 Cohesion: 0.23
 Nodes (10): Fragment, Activity, Callback, Context, Override, ResultReceiver, String, Callback (+2 more)
 
 ### Community 4405 - "Community 4405"
-Cohesion: 0.12
-Nodes (20): Bool, Date, CreationData, Data, EntryReason, back, forward, start (+12 more)
+Cohesion: 0.17
+Nodes (15): Error, checksumMismatch, failedToCreateCacheDirectory, failedToFetchFileFromRemoteSource, failedToSaveCachedFile, FileRepository, FileRepositoryType, JobKey (+7 more)
 
 ### Community 4406 - "Community 4406"
 Cohesion: 0.08
@@ -8710,7 +8690,7 @@ Nodes (7): 1.17.4 (2026-11-16), MonkeyHub's copy, Patches on liquid_glass_widget
 
 ### Community 4412 - "Community 4412"
 Cohesion: 0.05
-Nodes (40): call_history.dart, chat_message.dart, enums.dart, expression_item.dart, huddle_history.dart, message_formatting.dart, fromJson, message (+32 more)
+Nodes (37): call_history.dart, chat_message.dart, enums.dart, expression_item.dart, huddle_history.dart, message_formatting.dart, fromJson, message (+29 more)
 
 ### Community 4413 - "Community 4413"
 Cohesion: 0.50
@@ -8765,8 +8745,8 @@ Cohesion: 0.18
 Nodes (11): native_control.dart, build, child, createState, _line, NativeCut, _NativeCutScope, _NativeCutState (+3 more)
 
 ### Community 4426 - "Community 4426"
-Cohesion: 0.11
-Nodes (6): EventsListener, AdEventCaptureMethod, AdRewardEarnedUnverified, Any, AnyHashable, TrackedEventListener
+Cohesion: 0.12
+Nodes (5): AdEventCaptureMethod, AdRewardEarnedUnverified, Any, AnyHashable, PresentedOfferingContext
 
 ### Community 4427 - "Community 4427"
 Cohesion: 0.36
@@ -8801,12 +8781,12 @@ Cohesion: 0.24
 Nodes (10): 1.16.1, 1.17.0, 1.17.4, Breaking & Behavior Changes (Upgrading from ≤ 1.16.x), Bug Fixes, Bug Fixes, Bug Fixes, Features (+2 more)
 
 ### Community 4435 - "Community 4435"
-Cohesion: 0.10
-Nodes (20): ../core/input.dart, package:gamepads/gamepads.dart, package:monkeyhub/fight/view/fight_gamepad.dart, axis, button, buttonBits, clear, deadzone (+12 more)
+Cohesion: 0.09
+Nodes (22): bytes, c, cam, chars, endRecording, f, foe, forceMove (+14 more)
 
 ### Community 4436 - "Community 4436"
-Cohesion: 0.10
-Nodes (35): DescribableError, Bool, BackendError, emptySubscriberAttributes, expiredWebRedemptionToken, invalidAppleSubscriptionKey, invalidAuthorizationToken, invalidWebRedemptionToken (+27 more)
+Cohesion: 0.08
+Nodes (42): DescribableError, Bool, BackendError, emptySubscriberAttributes, expiredWebRedemptionToken, invalidAppleSubscriptionKey, invalidAuthorizationToken, invalidWebRedemptionToken (+34 more)
 
 ### Community 4437 - "Community 4437"
 Cohesion: 0.22
@@ -8817,16 +8797,16 @@ Cohesion: 0.27
 Nodes (3): Override, String, CameraEventsHandler
 
 ### Community 4439 - "Community 4439"
-Cohesion: 0.12
-Nodes (15): board, cells, conflicts, notes, paint, _peers, pop, popCell (+7 more)
+Cohesion: 0.09
+Nodes (22): chat_room.dart, agent, allows, allowsAll, allowsAny, canCall, canInteract, canPin (+14 more)
 
 ### Community 4440 - "Community 4440"
 Cohesion: 0.25
 Nodes (9): CacheableNetworkOperationFactory, CallbackCache, HTTPClient, Configuration, GetRewardVerificationStatusOperation, RewardVerificationStatusCallback, String, Void (+1 more)
 
 ### Community 4441 - "Community 4441"
-Cohesion: 0.12
-Nodes (15): models/whisper_result.dart, package:whisper_ggml/src/models/whisper_model.dart, cancelTranscription, _dir, downloadModel, getModelDir, getPath, initModel (+7 more)
+Cohesion: 0.09
+Nodes (22): DateTime get, badges, copyWith, fromJson, hashCode, isAlways, isLiveAt, kMuteAlwaysMs (+14 more)
 
 ### Community 4442 - "Community 4442"
 Cohesion: 0.22
@@ -8853,8 +8833,8 @@ Cohesion: 1.00
 Nodes (3): iceGatheringStateString(), OnIceGatheringState(), RTCIceGatheringState
 
 ### Community 4449 - "Community 4449"
-Cohesion: 0.11
-Nodes (17): GoogleUtilities, GoogleUtilities_NSData, CodingKeys, userAgentPayloads, version, HeartbeatsPayload, HeartbeatsPayload.UserAgentPayload, HTTPHeaderRepresentable (+9 more)
+Cohesion: 0.09
+Nodes (22): bits, _checkSpec, damage, _dirBits, dist, dummy, id, input (+14 more)
 
 ### Community 4452 - "Community 4452"
 Cohesion: 0.24
@@ -8909,8 +8889,8 @@ Cohesion: 0.09
 Nodes (19): first, firstWord, _lower, _nonLetters, rest, sentenceCaps, sentenceCapsOf, sentenceCase (+11 more)
 
 ### Community 4705 - "Community 4705"
-Cohesion: 0.13
-Nodes (14): Algorithm, Algorithm, md5, sha256, sha384, sha512, Checksum, ChecksumValidationFailure (+6 more)
+Cohesion: 0.16
+Nodes (21): VP8LSubPixels(), PredictorSub0_C(), PredictorSub1_C(), WEBP_INLINE, WebPPicture, _Palette, PaletteSorting, _PaletteState (+13 more)
 
 ### Community 4706 - "Community 4706"
 Cohesion: 0.33
@@ -8929,8 +8909,8 @@ Cohesion: 0.43
 Nodes (6): GIDCallbackQueue, GIDProfileData, NSError, NSString, OIDAuthState, GIDAuthFlow
 
 ### Community 4710 - "Community 4710"
-Cohesion: 0.21
-Nodes (10): Bit, one, zero, Array, HMAC, Int, UInt8, String (+2 more)
+Cohesion: 0.09
+Nodes (21): haptics.dart, AppBinding, _bindingExists, _codec, createBinaryMessenger, _doubleWindow, ensureInitialized, handlePlatformMessage (+13 more)
 
 ### Community 4713 - "Community 4713"
 Cohesion: 0.67
@@ -8945,16 +8925,16 @@ Cohesion: 0.67
 Nodes (3): 1.14.1, Bug Fixes, Performance
 
 ### Community 4963 - "Community 4963"
-Cohesion: 0.22
-Nodes (9): GDTCORMetricsController, -getAndResetMetrics, -initWithStorage, -load, -logEventsDroppedForReasonevents, -offerMetrics, -sharedInstance, -storagedidDropEvent (+1 more)
+Cohesion: 0.09
+Nodes (19): GDTCOREvent, -eventWithMetricsforTarget, GDTCORMetrics, -description, -hash, -initWithCollectionStartDatecollectionEndDatelogSourceMetricscurrentCacheSizemaxCacheSizebundleID, -isEqual, -isEqualToMetrics (+11 more)
 
 ### Community 4964 - "Community 4964"
 Cohesion: 0.29
 Nodes (11): ClockType, Configuration, CustomStringConvertible, TimingUtil, Duration, LogIntent, LogLevel, Message (+3 more)
 
 ### Community 4965 - "Community 4965"
-Cohesion: 0.18
-Nodes (11): Array, CS.BigInt, CS.BigUInt, Words, Indices, Bool, CS, Int (+3 more)
+Cohesion: 0.09
+Nodes (21): String, HostedCheckoutStrings, error_creating_session, no_registered_token, poll_cancelled, poll_customer_info_refresh_failed, poll_exhausted, poll_failed (+13 more)
 
 ### Community 4966 - "Community 4966"
 Cohesion: 0.20
@@ -9001,8 +8981,8 @@ Cohesion: 0.60
 Nodes (4): VP8L32bToPlanar_SSE41(), VP8PlanarTo24b_SSE41(), __m128i, WEBP_INLINE
 
 ### Community 4977 - "Community 4977"
-Cohesion: 0.40
-Nodes (5): EditorAddFromLibrary, EditorKeep, EditorOutcome, EditorRetake, EditorSend
+Cohesion: 0.09
+Nodes (21): ReceiptStrings, data_object_identifier_not_found_receipt, error_validating_bundle_signature, force_refreshing_receipt, loaded_receipt, local_receipt_missing_purchase, no_sandbox_receipt_intro_eligibility, no_sandbox_receipt_restore (+13 more)
 
 ### Community 4978 - "Community 4978"
 Cohesion: 0.12
@@ -9013,8 +8993,8 @@ Cohesion: 0.10
 Nodes (19): String, SigningStrings, intermediate_key_creating, intermediate_key_expired, intermediate_key_failed_creation, intermediate_key_failed_verification, intermediate_key_invalid, invalid_public_key (+11 more)
 
 ### Community 4980 - "Community 4980"
-Cohesion: 0.20
-Nodes (9): package:logging/logging.dart, enableVerboseLogging, initLogging, kDoubleSeparator, kSeparator, _lastMessageWasSeparator, _log, out (+1 more)
+Cohesion: 0.09
+Nodes (21): clear, debugPersist, debugReset, debugSeed, _dirty, FileUrlCache, _flush, instance (+13 more)
 
 ### Community 4981 - "Community 4981"
 Cohesion: 0.36
@@ -9045,16 +9025,16 @@ Cohesion: 0.09
 Nodes (31): Int, MainActor, NSApplication, NSWindow, PresentationContext, PurchasesError, Action, Alert (+23 more)
 
 ### Community 4988 - "Community 4988"
-Cohesion: 0.08
-Nodes (35): Bool, CustomerCenterConfigData, CustomerCenterPresentationMode, Int, CodingKeys, additionalContext, appSessionID, appUserID (+27 more)
+Cohesion: 0.10
+Nodes (21): active, arm, _BracketPainter, _breath, build, color, createState, detected (+13 more)
 
 ### Community 4990 - "Community 4990"
 Cohesion: 0.33
 Nodes (6): GDTCORReachability, -currentFlags, -init, -initialize, -setCallbackFlags, -sharedInstance
 
 ### Community 4991 - "Community 4991"
-Cohesion: 0.09
-Nodes (32): Bool, CustomerCenterConfigData, CustomerCenterPresentationMode, Int, CodingKeys, additionalContext, appSessionID, appUserID (+24 more)
+Cohesion: 0.08
+Nodes (35): Bool, CustomerCenterConfigData, CustomerCenterPresentationMode, Int, CodingKeys, additionalContext, appSessionID, appUserID (+27 more)
 
 ### Community 4992 - "Community 4992"
 Cohesion: 0.10
@@ -9121,8 +9101,8 @@ Cohesion: 0.23
 Nodes (10): Element, Dictionary, MergeStrategy, keepOriginalValue, overwriteValue, Sequence, Key, NewKey (+2 more)
 
 ### Community 5009 - "Community 5009"
-Cohesion: 0.02
-Nodes (80): AdServices, AppKit, CoreText, FIRLibrary, FIROptions, GIDEMMErrorHandler, -appVerificationActionString, -appVerificationRequiredAlertWithURLcompletion (+72 more)
+Cohesion: 0.04
+Nodes (50): AdServices, AppKit, CoreText, FIRLibrary, FIROptions, NSBundle, -gid_frameworkBundle, -gid_registerFonts (+42 more)
 
 ### Community 5010 - "Community 5010"
 Cohesion: 0.08
@@ -9173,8 +9153,8 @@ Cohesion: 0.17
 Nodes (13): AsyncStream, Bool, Set, StoreMessage, StoreMessagesProviderType, StoreMessageType, StoreKit.Message, StoreMessage (+5 more)
 
 ### Community 5022 - "Community 5022"
-Cohesion: 0.12
-Nodes (15): String, VirtualCurrencyStrings, empty_spend_amount, error_decoding_cached_virtual_currencies, invalid_code, invalid_spend_amount, invalidating_virtual_currencies_cache, no_cached_virtual_currencies (+7 more)
+Cohesion: 0.10
+Nodes (20): bytes, c, cam, endRecording, f, foe, forceMove, idx (+12 more)
 
 ### Community 5023 - "Community 5023"
 Cohesion: 0.13
@@ -9193,8 +9173,8 @@ Cohesion: 0.05
 Nodes (38): ReservedSubscriberAttribute, ad, adGroup, adjustID, airbridgeDeviceID, airshipChannelID, amplitudeDeviceID, amplitudeUserID (+30 more)
 
 ### Community 5027 - "Community 5027"
-Cohesion: 0.06
-Nodes (35): NetworkStrings, api_request_completed, api_request_disabling_header_parameter_signature_verification, api_request_failed, api_request_failed_all_retries, api_request_failed_status_code, api_request_faking_response, api_request_forcing_server_error (+27 more)
+Cohesion: 0.05
+Nodes (38): String, HTTPClient.ResponseMetadata, HTTPRequest, NetworkStrings, api_request_completed, api_request_disabling_header_parameter_signature_verification, api_request_failed, api_request_failed_all_retries (+30 more)
 
 ### Community 5028 - "Community 5028"
 Cohesion: 0.13
@@ -9213,8 +9193,8 @@ Cohesion: 0.17
 Nodes (12): Bool, Date, Int, PaymentQueueWrapperType, RevocationReason, Sendable, SK2Transaction, StoreEnvironment (+4 more)
 
 ### Community 5032 - "Community 5032"
-Cohesion: 0.13
-Nodes (14): all, android, androidMinSdkVersion, androidTargets, buildableTargets, darwinArch, darwinPlatform, flutter (+6 more)
+Cohesion: 0.09
+Nodes (19): Color top, bottom,, FightStageDef, fightStageName, fightStageOf, fightStageResolve, glow, id, kFightStageRandom (+11 more)
 
 ### Community 5033 - "Community 5033"
 Cohesion: 0.14
@@ -9233,8 +9213,8 @@ Cohesion: 0.30
 Nodes (7): Bool, CustomerInfoResponse, Date, DispatchTimeInterval, CustomerInfo, Set, String
 
 ### Community 5037 - "Community 5037"
-Cohesion: 0.04
-Nodes (65): Bool, ColorInformation, Colors, Configuration, ExitOffers, Feature, Images, Int (+57 more)
+Cohesion: 0.14
+Nodes (15): AsyncStream, Bool, Box, Never, S, StoreKit2PurchaseIntentListener, StoreKit2PurchaseIntentListenerDelegate, StoreKit2PurchaseIntentListenerType (+7 more)
 
 ### Community 5038 - "Community 5038"
 Cohesion: 0.25
@@ -9249,8 +9229,8 @@ Cohesion: 0.09
 Nodes (29): Bool, DefaultDecodable, DefaultValue, DefaultValueProvider, EmptyArray, EmptyDictionary, EmptyString, False (+21 more)
 
 ### Community 5041 - "Community 5041"
-Cohesion: 0.02
-Nodes (74): Encodable, AttributionNetwork, adjust, adServices, appleSearchAds, appsFlyer, branch, facebook (+66 more)
+Cohesion: 0.01
+Nodes (195): Encodable, AttributionNetwork, adjust, adServices, appleSearchAds, appsFlyer, branch, facebook (+187 more)
 
 ### Community 5042 - "Community 5042"
 Cohesion: 0.27
@@ -9273,8 +9253,8 @@ Cohesion: 0.41
 Nodes (6): ReceiptParserLogger, LogLevel, LogMessage, String, UInt, LoggerType
 
 ### Community 5047 - "Community 5047"
-Cohesion: 0.12
-Nodes (16): FlutterWebRTCPlugin, -buildDesktopSourcesListWithTypesforceReloadresult, -didDesktopSourceAdded, -didDesktopSourceNameChanged, -didDesktopSourceRemoved, -didDesktopSourceThumbnailChanged, -didSourceCaptureError, -didSourceCapturePaused (+8 more)
+Cohesion: 0.04
+Nodes (51): ReplayKit, FlutterRPScreenRecorder, -handleSourceBuffersampleType, -initWithDelegate, -startCapture, -stopCapture, -stopCaptureWithCompletionHandler, FlutterRPScreenRecorder (+43 more)
 
 ### Community 5048 - "Community 5048"
 Cohesion: 0.24
@@ -9297,8 +9277,8 @@ Cohesion: 0.28
 Nodes (10): Any, BillingPlanType, Bool, Contents, Decimal, Int, Contents, InstallmentsInfo (+2 more)
 
 ### Community 5053 - "Community 5053"
-Cohesion: 0.14
-Nodes (14): BackdropKey, glass_backdrop_group_boundary.dart, backdropKey, build, child, createState, enabled, GlassBackdropGroup (+6 more)
+Cohesion: 0.10
+Nodes (19): accepts, begin, countVideoTransceivers, dirty, ensureRecvVideoSlots, false, finish, hasUnassociatedVideoSender (+11 more)
 
 ### Community 5054 - "Community 5054"
 Cohesion: 0.28
@@ -9329,8 +9309,8 @@ Cohesion: 0.15
 Nodes (14): Bool, ChangePlanProduct, CustomerCenterConfigData.Support.SupportTickets, CustomerDetails, CustomerType, active, all, none (+6 more)
 
 ### Community 5061 - "Community 5061"
-Cohesion: 0.07
-Nodes (29): AppAuth, AppAuthCore, GTMSessionFetcher, GTMSessionFetcherCore, GIDAuthentication, -encodeWithCoder, -initWithAuthState, -initWithCoder (+21 more)
+Cohesion: 0.08
+Nodes (28): AppAuth, AppAuthCore, GTMSessionFetcher, GTMSessionFetcherCore, GIDAuthentication, -encodeWithCoder, -initWithAuthState, -initWithCoder (+20 more)
 
 ### Community 5062 - "Community 5062"
 Cohesion: 0.29
@@ -9341,8 +9321,12 @@ Cohesion: 0.29
 Nodes (10): Bool, Date, SubscriptionInfo, PeriodType, ProductIdentifier, ProductPaidPrice, PurchaseOwnershipType, Store (+2 more)
 
 ### Community 5064 - "Community 5064"
-Cohesion: 0.18
-Nodes (12): Atomic, DeliveredSettings, Int, DelegateStorage, DeliveredSettings, SDKSettingsConfigProvider, SDKSettingsConfigProviderDelegate, SDKSettingsConfigProviderType (+4 more)
+Cohesion: 0.17
+Nodes (13): Atomic, DeliveredSettings, Int, DelegateStorage, DeliveredSettings, SDKSettingsConfigProvider, SDKSettingsConfigProviderDelegate, SDKSettingsConfigProviderType (+5 more)
+
+### Community 5065 - "Community 5065"
+Cohesion: 0.21
+Nodes (3): Error, StoreProduct, StoreProductDiscount
 
 ### Community 5066 - "Community 5066"
 Cohesion: 0.32
@@ -9409,28 +9393,28 @@ Cohesion: 0.07
 Nodes (39): Bool, Date, DateProvider, Int, Purpose, api, blob, RemoteConfigSource (+31 more)
 
 ### Community 5082 - "Community 5082"
-Cohesion: 0.06
-Nodes (41): Bool, Date, ComponentInteractionData, ComponentInteractionType, button, carousel, package, packageSelectionSheet (+33 more)
+Cohesion: 0.07
+Nodes (34): Bool, Date, ComponentInteractionData, ComponentInteractionType, button, carousel, package, packageSelectionSheet (+26 more)
 
 ### Community 5083 - "Community 5083"
-Cohesion: 0.03
-Nodes (65): Bool, ComponentInteractionType, EventType, ExitOfferType, Int, CodingKeys, appUserID, componentName (+57 more)
+Cohesion: 0.05
+Nodes (40): CodingKeys, appUserID, componentName, componentType, componentURL, componentValue, currentPackageIdentifier, currentProductIdentifier (+32 more)
 
 ### Community 5084 - "Community 5084"
 Cohesion: 0.14
 Nodes (13): Self, SK2Product, ProductCategory, nonSubscription, subscription, ProductType, autoRenewableSubscription, consumable (+5 more)
 
 ### Community 5085 - "Community 5085"
-Cohesion: 0.14
-Nodes (13): GDTCORLogSourceMetrics, -description, -dictionaryByMergingDictionarywithOtherDictionaryuniquingKeysWithBlock, -encodeWithCoder, -hash, -initWithCoder, -initWithDroppedEventCounterByLogSource, -isEqual (+5 more)
+Cohesion: 0.11
+Nodes (18): bytes, c, cam, endRecording, foe, forceMove, idx, img (+10 more)
 
 ### Community 5086 - "Community 5086"
 Cohesion: 0.29
 Nodes (5): Element, Array, Collection, Sequence, Index
 
 ### Community 5087 - "Community 5087"
-Cohesion: 0.33
-Nodes (7): _GACAppCheckAPIServiceProtocol, AppCheckCoreToken, Bool, Data, Promise, String, RecaptchaAPIService
+Cohesion: 0.11
+Nodes (18): ../diagnostics/diag_log.dart, _channel, didChangeAppLifecycleState, didHaveMemoryPressure, foregroundImageBytes, _hiddenDelay, _hooks, _inactiveDelay (+10 more)
 
 ### Community 5088 - "Community 5088"
 Cohesion: 0.27
@@ -9441,8 +9425,8 @@ Cohesion: 0.20
 Nodes (9): GTMKeychainStore, GIDAuthStateMigration, -extractAuthSessionWithTokenURLcallbackPath, -init, -initWithKeychainStore, -migrateIfNeededWithTokenURLcallbackPathisFreshInstall, -passwordForService, -performDataProtectedMigrationIfNeeded (+1 more)
 
 ### Community 5090 - "Community 5090"
-Cohesion: 0.22
-Nodes (14): ggml_new_f32(), ggml_new_i32(), ggml_set_f32(), ggml_set_i32(), ggml_vec_set_bf16(), ggml_vec_set_f16(), ggml_vec_set_f32(), ggml_vec_set_i16() (+6 more)
+Cohesion: 0.11
+Nodes (18): String, IdentityStrings, configured_app_user_id_differs_from_cached, deleting_attributes_none_found, identifying_app_user_id, invalidating_http_cache, log_out_called_for_user, log_out_success (+10 more)
 
 ### Community 5091 - "Community 5091"
 Cohesion: 0.29
@@ -9465,8 +9449,27 @@ Cohesion: 0.51
 Nodes (4): Any, String, AppstackAttributionKeys, SubscriberAttributesManager
 
 ### Community 5096 - "Community 5096"
-Cohesion: 0.14
-Nodes (13): LogIntent, appleError, appleWarning, info, purchase, rcError, rcPurchaseSuccess, rcSuccess (+5 more)
+Cohesion: 0.11
+Nodes (18): never,
+  cellular,, privateChats,
+  groups,, stickers,
+
+  
+  
+  chatHistory,
+
+  
+  
+  
+  
+  companions,
+
+  
+  
+  
+  
+  
+  speechModel,, cellular, always, _byName, CacheLimit, CallDataSaver (+10 more)
 
 ### Community 5097 - "Community 5097"
 Cohesion: 0.20
@@ -9509,16 +9512,16 @@ Cohesion: 0.39
 Nodes (5): Atomic, Locale, PriceFormatterProvider, NumberFormatter, String
 
 ### Community 5107 - "Community 5107"
-Cohesion: 0.15
-Nodes (12): GTMSessionSyncMonitorInternal, -dealloc, -functionsHoldingSynchronizationOnObject, -initWithSynchronizationObjectallowRecursivefunctionName, GTMStandardUserAgentProvider, -initWithBundle, -userAgent, GTMUserAgentStringProvider (+4 more)
+Cohesion: 0.11
+Nodes (18): _, canonical, fromWords, generate, join, _known, legacy, normalizeRecoveryPhrase (+10 more)
 
 ### Community 5108 - "Community 5108"
 Cohesion: 0.06
 Nodes (35): String, Configuration.APIKeyValidationResult, OfferingStrings, cannot_find_product_configuration_error, completion_handlers_waiting_on_products, configuration_error_no_products_for_offering, configuration_error_products_not_found, custom_package_type (+27 more)
 
 ### Community 5109 - "Community 5109"
-Cohesion: 0.13
-Nodes (10): AnyPublisher, CurrentValueSubject, Never, WebBundleEvent, cacheClearRequested, empty, receivedAssetURLs, WebBundleEventBus (+2 more)
+Cohesion: 0.20
+Nodes (6): AnyPublisher, CurrentValueSubject, Never, WebBundleEventBus, URLWithValidation, WebBundleEvent
 
 ### Community 5110 - "Community 5110"
 Cohesion: 0.39
@@ -9542,7 +9545,7 @@ Nodes (25): Atomic, Bool, CurrentUserProvider, HTTPClient, CurrentTokenRefreshSt
 
 ### Community 5115 - "Community 5115"
 Cohesion: 0.08
-Nodes (28): Any, Bool, Decimal, Encoder, NSDecimalNumber, PromotionalOffer, Self, SK1ProductDiscount (+20 more)
+Nodes (30): Any, Bool, Decimal, Encoder, NSDecimalNumber, PromotionalOffer, Self, SK1ProductDiscount (+22 more)
 
 ### Community 5116 - "Community 5116"
 Cohesion: 0.12
@@ -9613,12 +9616,12 @@ Cohesion: 0.36
 Nodes (5): Attribute, accessGroup, useFileBasedKeychain, KeychainAttribute, String
 
 ### Community 5133 - "Community 5133"
-Cohesion: 0.13
-Nodes (16): Any, Configuration, NSError, PurchasesError, Error, backendError, configurationError, missingProducts (+8 more)
+Cohesion: 0.11
+Nodes (17): ../../backend/call_log_api.dart, ../call_stats_monitor.dart, add, bucket, CallQualityRecorder, cap, _defaultReporter, _done (+9 more)
 
 ### Community 5134 - "Community 5134"
-Cohesion: 0.27
-Nodes (11): WebPInitUpsamplersMIPSdspR2(), WebPInitYUV444ConvertersMIPSdspR2(), YuvToArgb(), YuvToBgr(), YuvToBgra(), YuvToRgb(), YuvToRgb565(), YuvToRgba() (+3 more)
+Cohesion: 0.11
+Nodes (17): allowed, apply, _busy, _detachBudget, follow, _host, install, instance (+9 more)
 
 ### Community 5135 - "Community 5135"
 Cohesion: 0.12
@@ -9629,12 +9632,12 @@ Cohesion: 0.08
 Nodes (26): Bool, CurrentUserProvider, ExternalPurchaseManager, ExternalPurchasePreparationResult, BackendError, HostedCheckoutManager, HostedCheckoutStartResult, alreadyPurchased (+18 more)
 
 ### Community 5137 - "Community 5137"
-Cohesion: 0.29
-Nodes (11): GApplication, gchar, MyApplicationClass, create_tray(), my_application_activate(), my_application_class_init(), my_application_local_command_line(), my_application_shutdown() (+3 more)
+Cohesion: 0.25
+Nodes (8): FIRAllocatedUnfairLock, HeartbeatStorage, Storage, HeartbeatsBundle, DispatchQueue, Storage, String, WeakContainer
 
 ### Community 5138 - "Community 5138"
-Cohesion: 0.12
-Nodes (16): Comparable, Bool, Int, LogLevel, Bool, Int, LogLevel, Int (+8 more)
+Cohesion: 0.09
+Nodes (21): Comparable, ComparisonResult, CS.BigInt, CS.BigUInt, Bool, CS, Bool, Int (+13 more)
 
 ### Community 5139 - "Community 5139"
 Cohesion: 0.33
@@ -9677,20 +9680,20 @@ Cohesion: 0.43
 Nodes (6): GIDCallbackQueue, GIDProfileData, NSError, NSString, OIDAuthState, GIDAuthFlow
 
 ### Community 5149 - "Community 5149"
-Cohesion: 0.24
-Nodes (11): GdkEvent, GtkWidget, GAsyncResult, gboolean, GObject, apply_close_action(), close_response_cb(), my_application_dispose() (+3 more)
+Cohesion: 0.11
+Nodes (17): GIDEMMErrorHandler, -appVerificationActionString, -appVerificationRequiredAlertWithURLcompletion, -appVerificationTextString, -appVerificationTitleString, -cancelString, -deviceNotCompliantAlertWithCompletion, -deviceNotCompliantString (+9 more)
 
 ### Community 5150 - "Community 5150"
 Cohesion: 0.33
 Nodes (5): GACAppCheckDebugProviderAPIService, -appCheckTokenWithDebugTokenlimitedUse, -HTTPBodyWithDebugTokenlimitedUse, -initWithAPIServiceresourceName, NSString
 
 ### Community 5151 - "Community 5151"
-Cohesion: 0.33
-Nodes (5): GACDeviceCheckAPIService, -appCheckTokenWithDeviceTokenlimitedUse, -HTTPBodyWithDeviceTokenlimitedUse, -initWithAPIServiceresourceName, NSString
+Cohesion: 0.13
+Nodes (14): Bool, DateProvider, DimensionProvider, DimensionResolver, DimensionValue, Int, LocalRule, LocalRulesEvaluationError (+6 more)
 
 ### Community 5152 - "Community 5152"
-Cohesion: 0.33
-Nodes (5): FIRMessagingTokenFetchOperation, -handleResponseWithDataresponseerror, -initWithAuthorizedEntityscopeoptionscheckinPreferencesinstanceIDheartbeatLogger, -parseFetchTokenResponse, -performTokenOperation
+Cohesion: 0.11
+Nodes (15): CodingKeys, alignment, distribution, type, Dimension, horizontal, vertical, zlayer (+7 more)
 
 ### Community 5153 - "Community 5153"
 Cohesion: 0.09
@@ -9701,12 +9704,12 @@ Cohesion: 0.53
 Nodes (3): Box, WeakBox, T
 
 ### Community 5155 - "Community 5155"
-Cohesion: 0.06
-Nodes (32): AnyEncodable, TransferRepresentation, Bool, CGFloat, AnyEncodable, CustomerInfo, DebugJSONView, DebugOfferingMetadataView (+24 more)
+Cohesion: 0.04
+Nodes (58): Bool, AnyEncodable, CustomerInfo, DebugJSONView, DebugOfferingMetadataView, DebugOfferingView, DebugPackageView, DebugPaywallJSONView (+50 more)
 
 ### Community 5156 - "Community 5156"
-Cohesion: 0.14
-Nodes (8): CacheFetchPolicy, ConfiguredAdRewards, ErrorContainer, Package, PublicError, RefundRequestStatus, Result, Void
+Cohesion: 0.13
+Nodes (8): CacheFetchPolicy, ConfiguredAdRewards, Error, ErrorContainer, NSNumber, RefundRequestStatus, Set, Void
 
 ### Community 5157 - "Community 5157"
 Cohesion: 0.33
@@ -9717,40 +9720,40 @@ Cohesion: 0.50
 Nodes (3): AsyncSleeper, TaskSleeper, TimeInterval
 
 ### Community 5159 - "Community 5159"
-Cohesion: 0.40
-Nodes (4): FIRMessagingTokenDeleteOperation, -handleResponseWithDataresponseerror, -initWithAuthorizedEntityscopecheckinPreferencesinstanceIDactionheartbeatLogger, -performTokenOperation
+Cohesion: 0.21
+Nodes (9): ErrorCode, SDK, Error, failedConnectingToAPI, failedFetchingOfferings, failedMakingSignedRequest, invalidAPIKey, unknown (+1 more)
 
 ### Community 5160 - "Community 5160"
 Cohesion: 0.09
 Nodes (29): CheckpointResolutionReason, CheckpointEvent, CheckpointEvent.Data, hit, CheckpointHitResult, configurationUnavailable, noMatch, presentUI (+21 more)
 
 ### Community 5161 - "Community 5161"
-Cohesion: 0.09
-Nodes (21): Any, Bool, Decimal, Decoder, Encoder, Int, Self, SK1Product (+13 more)
+Cohesion: 0.11
+Nodes (17): Any, Bool, Decimal, Decoder, Encoder, Int, Self, SK1Product (+9 more)
 
 ### Community 5162 - "Community 5162"
-Cohesion: 0.04
-Nodes (48): attach, bounds, _buildGeometryPicture, detach, _devicePixelRatio, dispose, fromLiquidGlassShape, gatherShapeData (+40 more)
+Cohesion: 0.26
+Nodes (11): Any, CLLocation, CLPlacemark, FlutterBinaryMessenger, FlutterResult, Int, MKLocalSearch, MKMapItem (+3 more)
 
 ### Community 5164 - "Community 5164"
 Cohesion: 0.07
-Nodes (34): BigUInteger, RSA, SignatureError, sign, verify, Array, Data, Int (+26 more)
+Nodes (38): BigUInteger, RSA, Array, Data, Int, UInt8, Array, ArraySlice (+30 more)
 
 ### Community 5165 - "Community 5165"
-Cohesion: 0.18
-Nodes (11): UnexpectedBackendResponseError, customerInfoNil, customerInfoResponseParsing, getOfferUnexpectedResponse, loginResponseDecoding, offeringHasNoWorkflow, postOfferIdBadResponse, postOfferIdMissingOffersInResponse (+3 more)
+Cohesion: 0.13
+Nodes (14): Bool, DateProvider, DimensionProvider, DimensionResolver, DimensionValue, Int, LocalRule, LocalRulesEvaluationError (+6 more)
 
 ### Community 5166 - "Community 5166"
-Cohesion: 0.29
-Nodes (9): Product.PurchaseError, StoreKitError, PurchasesError, String, Product.PurchaseError, StoreKitError, PurchasesError, String (+1 more)
+Cohesion: 0.26
+Nodes (11): Any, CLLocation, CLPlacemark, FlutterBinaryMessenger, FlutterResult, Int, MKLocalSearch, MKMapItem (+3 more)
 
 ### Community 5169 - "Community 5169"
 Cohesion: 0.08
 Nodes (12): Any, AttributionNetwork, CheckpointParams, CheckpointResolution, ConfiguredAdRewards, Int, RefundRequestStatus, RewardVerificationPollStatus (+4 more)
 
 ### Community 5170 - "Community 5170"
-Cohesion: 0.25
-Nodes (7): BitShiftError, invalidIndex, rangeFlipped, rangeLargerThanByte, unhandledRange, UInt8, String
+Cohesion: 0.12
+Nodes (17): MaterialScrollBehavior, build, buildScrollbar, child, createState, DesktopScrollBehavior, didUpdateWidget, _findStrip (+9 more)
 
 ### Community 5171 - "Community 5171"
 Cohesion: 0.06
@@ -9761,8 +9764,8 @@ Cohesion: 0.14
 Nodes (23): Body, Bool, Data, Date, Headers, HTTPClient, HTTPResponse, HTTPResponseOrigin (+15 more)
 
 ### Community 5173 - "Community 5173"
-Cohesion: 0.10
-Nodes (26): Decoder, Encoder, FontInfo, FontInfoType, FontsConfig, PaywallComponent, AppConfig, CodingKeys (+18 more)
+Cohesion: 0.11
+Nodes (24): Decoder, Encoder, FontInfoType, FontsConfig, PaywallComponent, AppConfig, CodingKeys, app (+16 more)
 
 ### Community 5174 - "Community 5174"
 Cohesion: 0.14
@@ -9773,8 +9776,8 @@ Cohesion: 0.08
 Nodes (12): Any, AttributionNetwork, CheckpointParams, CheckpointResolution, ConfiguredAdRewards, Int, RefundRequestStatus, RewardVerificationPollStatus (+4 more)
 
 ### Community 5176 - "Community 5176"
-Cohesion: 0.06
-Nodes (31): animate, _arriving, ArrivingRow, _ArrivingRowState, build, child, createState, _ctrl (+23 more)
+Cohesion: 0.25
+Nodes (11): CFB, CFBModeWorker, SegmentSize, cfb128, cfb8, Array, ArraySlice, BlockModeOption (+3 more)
 
 ### Community 5177 - "Community 5177"
 Cohesion: 0.11
@@ -9805,12 +9808,12 @@ Cohesion: 0.11
 Nodes (18): Atomic, Bool, DiagnosticsTrackerType, Int, OperationDispatcher, SandboxEnvironmentDetector, SK1Product, SKMutablePayment (+10 more)
 
 ### Community 5198 - "Community 5198"
-Cohesion: 0.36
-Nodes (9): Bool, CustomerCenterBaseData, CustomerCenterConfigData, CustomerCenterPresentationMode, CustomerCenterBaseData, Data, Int, Locale (+1 more)
+Cohesion: 0.11
+Nodes (15): compareNames, _fold, foldName, indexed, out, places, sameTimedScore, toString (+7 more)
 
 ### Community 5199 - "Community 5199"
-Cohesion: 0.18
-Nodes (11): UnexpectedBackendResponseError, customerInfoNil, customerInfoResponseParsing, getOfferUnexpectedResponse, loginResponseDecoding, offeringHasNoWorkflow, postOfferIdBadResponse, postOfferIdMissingOffersInResponse (+3 more)
+Cohesion: 0.12
+Nodes (16): String, EventsManagerStrings, ad_event_cannot_serialize, ad_event_flush_already_in_progress, ad_event_flush_starting, ad_event_flush_with_empty_store, ad_event_sync_failed, ad_event_tracking_disabled (+8 more)
 
 ### Community 5200 - "Community 5200"
 Cohesion: 0.11
@@ -9821,24 +9824,24 @@ Cohesion: 0.14
 Nodes (16): AdEvent, AdEventStoreType, CurrentUserProvider, EventsListener, EventsManager, EventsManagerType, FeatureEvent, FeatureEventStoreType (+8 more)
 
 ### Community 5202 - "Community 5202"
-Cohesion: 0.07
-Nodes (30): ASN1Identifier, bitString, bmpString, boolean, characterString, embeddedPdv, endOfContent, enumerated (+22 more)
+Cohesion: 0.03
+Nodes (93): ArraySlice, ASN1Class, application, contextSpecific, `private`, universal, ASN1Container, ASN1EncodingType (+85 more)
 
 ### Community 5203 - "Community 5203"
 Cohesion: 0.11
 Nodes (21): Bool, Double, AdEventStore, AdEventStoreStrings, error_checking_file_size, error_emptying_file, error_fetching_events, error_initializing (+13 more)
 
 ### Community 5204 - "Community 5204"
-Cohesion: 0.15
-Nodes (26): Bool, BackendError, emptySubscriberAttributes, expiredWebRedemptionToken, invalidAppleSubscriptionKey, invalidAuthorizationToken, invalidWebRedemptionToken, missingAppUserID (+18 more)
+Cohesion: 0.09
+Nodes (37): Bool, BackendError, emptySubscriberAttributes, expiredWebRedemptionToken, invalidAppleSubscriptionKey, invalidAuthorizationToken, invalidWebRedemptionToken, missingAppUserID (+29 more)
 
 ### Community 5205 - "Community 5205"
 Cohesion: 0.14
 Nodes (16): AdEvent, AdEventStoreType, CurrentUserProvider, EventsListener, EventsManager, EventsManagerType, FeatureEvent, FeatureEventStoreType (+8 more)
 
 ### Community 5206 - "Community 5206"
-Cohesion: 0.07
-Nodes (30): ASN1Identifier, bitString, bmpString, boolean, characterString, embeddedPdv, endOfContent, enumerated (+22 more)
+Cohesion: 0.18
+Nodes (12): AllTransactionsProviderType, Date, DateProvider, DeviceCache, AllTransactionsProviderType, SK2AllTransactionsProvider, SK2ObserverModeReceiptRetry, StoreKit2ObserverModePurchaseDetector (+4 more)
 
 ### Community 5207 - "Community 5207"
 Cohesion: 0.10
@@ -9849,12 +9852,12 @@ Cohesion: 0.16
 Nodes (20): Any, Bool, Builder, DangerousSettings, EntitlementVerificationMode, NetworkTimeout, Purchases, PurchasesAreCompletedBy (+12 more)
 
 ### Community 5209 - "Community 5209"
-Cohesion: 0.07
-Nodes (28): _apply, AudioLevelMonitor, dispose, id, interval, levelOf, _levels, _localLevel (+20 more)
+Cohesion: 0.06
+Nodes (31): _apply, AudioLevelMonitor, AudioLevelSource, dispose, id, interval, levelOf, _levels (+23 more)
 
 ### Community 5210 - "Community 5210"
-Cohesion: 0.21
-Nodes (11): Any, Bool, CompoundProductIdentifier, InstallmentsInfoFactoryType, Set, SK2StoreProduct, Error, productsRequestError (+3 more)
+Cohesion: 0.24
+Nodes (9): Bool, CompoundProductIdentifier, InstallmentsInfoFactoryType, Set, SK2StoreProduct, Error, productsRequestError, ProductsFetcherSK2 (+1 more)
 
 ### Community 5211 - "Community 5211"
 Cohesion: 0.17
@@ -9870,15 +9873,15 @@ Nodes (23): Any, AttributionFetcher, AttributionNetwork, BackendConfiguration, B
 
 ### Community 5214 - "Community 5214"
 Cohesion: 0.12
-Nodes (21): AnyDecodable, Bool, ConfigTopic, Decoder, Encoder, Int, CodingKeys, activeTopics (+13 more)
+Nodes (16): _channel, debugSupportedOverride, _handlerInstalled, _installHandler, NativeMediaItem, NativeVideoPlayer, _onGalleryClosed, photo (+8 more)
 
 ### Community 5215 - "Community 5215"
 Cohesion: 0.14
 Nodes (20): Bool, Decimal, EncodedAppleReceipt, Int, PaywallEvent, PresentedOfferingContext, ProductRequestData, ProductRequestDataEncodedWrapper (+12 more)
 
 ### Community 5216 - "Community 5216"
-Cohesion: 0.25
-Nodes (7): BitShiftError, invalidIndex, rangeFlipped, rangeLargerThanByte, unhandledRange, UInt8, String
+Cohesion: 0.21
+Nodes (10): BlockMode, ECB, ECBModeWorker, Array, ArraySlice, BlockModeOption, CipherModeWorker, CipherOperationOnBlock (+2 more)
 
 ### Community 5217 - "Community 5217"
 Cohesion: 0.23
@@ -9929,44 +9932,44 @@ Cohesion: 0.17
 Nodes (14): Bool, Double, RulesEngine, RulesEngine.Value, Value, array, bool, float (+6 more)
 
 ### Community 5229 - "Community 5229"
-Cohesion: 0.27
-Nodes (8): UInt128, Array, ArraySlice, Bool, Int, IntegerLiteralType, UInt64, UInt8
+Cohesion: 0.13
+Nodes (15): call_chrome.dart, ../video_quality_governor.dart, appliedHold, build, _changed, createState, didUpdateWidget, dispose (+7 more)
 
 ### Community 5230 - "Community 5230"
-Cohesion: 0.36
-Nodes (8): CollectColorBlueTransforms_MIPSdspR2(), CollectColorRedTransforms_MIPSdspR2(), ColorTransformDelta(), TransformColor_MIPSdspR2(), TransformColorBlue(), TransformColorRed(), VP8LMultipliers, WEBP_INLINE
+Cohesion: 0.12
+Nodes (15): factory_impl.dart, active, addTrack, _audioTracks, clone, dispose, fromMap, getAudioTracks (+7 more)
 
 ### Community 5231 - "Community 5231"
-Cohesion: 0.31
-Nodes (10): FlMethodCall, FlMethodChannel, GtkMenuItem, gpointer, badge_method_call_cb(), launcher_icon_method_call_cb(), tray_open_cb(), tray_quit_cb() (+2 more)
+Cohesion: 0.12
+Nodes (15): String, ExternalPurchaseStrings, already_preparing, custom_link_does_not_apply, custom_link_skipped_in_simulator, disabled_in_simulator, eligibility_resolved, error_registering_token (+7 more)
 
 ### Community 5232 - "Community 5232"
 Cohesion: 0.08
-Nodes (24): accept, _active, activeIndex, _close, _closeAndNotify, controller, dismiss, _dismissedAt (+16 more)
+Nodes (25): accept, _active, activeIndex, _close, _closeAndNotify, controller, dismiss, _dismissedAt (+17 more)
 
 ### Community 5233 - "Community 5233"
 Cohesion: 0.08
 Nodes (25): decode, encode, fullLens, hashCode, isStandard, kShaderAngle, kShaderBlur, kShaderChromatic (+17 more)
 
 ### Community 5234 - "Community 5234"
-Cohesion: 0.20
-Nodes (9): GDTCORMetricsMetadata, -encodeWithCoder, -hash, -initWithCoder, -initWithCollectionStartDatelogSourceMetrics, -isEqual, -isEqualToMetricsMetadata, -metadataWithCollectionStartDatelogSourceMetrics (+1 more)
+Cohesion: 0.26
+Nodes (10): Data, GetIntroEligibilityResponse, OfferingsAPI, Body, GetIntroEligibilityOperation, Set, String, UserSpecificConfiguration (+2 more)
 
 ### Community 5235 - "Community 5235"
-Cohesion: 0.20
-Nodes (9): GDTCORProductData, -copyWithZone, -encodeWithCoder, -hash, -initWithCoder, -initWithProductID, -isEqual, -isEqualToProductData (+1 more)
+Cohesion: 0.16
+Nodes (13): Decoder, DisplacementStrategy, DisplacementStrategy, greedy, lazy, PaywallComponent, Transition, TransitionType (+5 more)
 
 ### Community 5236 - "Community 5236"
-Cohesion: 0.12
-Nodes (5): AdEventCaptureMethod, AdRewardEarnedUnverified, Any, AnyHashable, PresentedOfferingContext
+Cohesion: 0.11
+Nodes (5): AdEventCaptureMethod, AdRewardEarnedUnverified, Any, AnyHashable, CustomerInfo
 
 ### Community 5237 - "Community 5237"
 Cohesion: 0.27
 Nodes (6): Array, Int, UInt8, Error, invalidPaddingValue, PKCS7Padding
 
 ### Community 5238 - "Community 5238"
-Cohesion: 0.11
-Nodes (21): Bool, ComponentOverrides, CodingKeys, applePromoOfferProductCode, hapticFeedbackEnabled, id, isSelectedByDefault, name (+13 more)
+Cohesion: 0.10
+Nodes (22): Bool, ComponentOverrides, CodingKeys, applePromoOfferProductCode, hapticFeedbackEnabled, id, isSelectedByDefault, name (+14 more)
 
 ### Community 5239 - "Community 5239"
 Cohesion: 0.31
@@ -10008,6 +10011,10 @@ Nodes (20): Atomic, Bool, Int, IntroEligibility, IntroEligibilityStatus, Never, 
 Cohesion: 0.12
 Nodes (18): AsyncStream, Bool, Box, DiagnosticsTrackerType, Never, S, SK2Transaction, ResultData (+10 more)
 
+### Community 5249 - "Community 5249"
+Cohesion: 0.14
+Nodes (14): BananaGlyph, _BananaGlyphState, build, createState, didChangeDependencies, didUpdateWidget, dispose, _pop (+6 more)
+
 ### Community 5250 - "Community 5250"
 Cohesion: 0.09
 Nodes (17): ExternalPurchaseCustomLinkType, Bool, StoreKitExternalPurchaseCustomLink, ExternalPurchaseAvailability, ExternalPurchaseNoticeResult, ExternalPurchaseNoticeType, ExternalPurchaseTokenType, PaymentAuthorizationProvider (+9 more)
@@ -10030,7 +10037,7 @@ Nodes (13): Data, HTTPRequest, HTTPRequestBody, HTTPStatusCode, FallbackSignatur
 
 ### Community 5255 - "Community 5255"
 Cohesion: 0.13
-Nodes (16): Any, Configuration, NSError, PurchasesError, Error, backendError, configurationError, missingProducts (+8 more)
+Nodes (14): String, LocalRulesStrings, customerInfoUnavailable, dimensionResolutionFailed, evaluatingRules, invalidDimensionName, noRulesToEvaluate, ruleDidNotMatch (+6 more)
 
 ### Community 5256 - "Community 5256"
 Cohesion: 0.16
@@ -10057,12 +10064,12 @@ Cohesion: 0.16
 Nodes (24): Any, Bool, Data, Error, ErrorResponse, NetworkError, decoding, dnsError (+16 more)
 
 ### Community 5262 - "Community 5262"
-Cohesion: 0.24
-Nodes (8): Bool, DangerousSettings, Configuration.Builder, ConfigurationBuilderDeprecatable, LogLevel, Purchases, Set, String
+Cohesion: 0.14
+Nodes (13): Self, SK2Product, ProductCategory, nonSubscription, subscription, ProductType, autoRenewableSubscription, consumable (+5 more)
 
 ### Community 5263 - "Community 5263"
-Cohesion: 0.20
-Nodes (9): RemoteConfigTopic, adRewards, audiences, checkpointRules, sdkSettings, sources, subscriberDimensions, uiConfig (+1 more)
+Cohesion: 0.21
+Nodes (12): Bool, Decimal, InstallmentsInfo, Locale, NumberFormatter, PriceFormatterProvider, StoreProduct, StoreProductDiscount (+4 more)
 
 ### Community 5264 - "Community 5264"
 Cohesion: 0.08
@@ -10081,8 +10088,8 @@ Cohesion: 0.12
 Nodes (18): Bool, JitterableDelay, `default`, long, none, timeInterval, OperationDispatcher, DispatchQueue (+10 more)
 
 ### Community 5268 - "Community 5268"
-Cohesion: 0.11
-Nodes (20): Encoder, Int, CodingKeys, appSessionID, appUserID, id, offeringId, paywallId (+12 more)
+Cohesion: 0.27
+Nodes (7): ConnectionRequest, ConnectionService, CallkitConnectionService, Bundle, Connection, PhoneAccountHandle, String
 
 ### Community 5269 - "Community 5269"
 Cohesion: 0.11
@@ -10101,8 +10108,8 @@ Cohesion: 0.20
 Nodes (13): Any, AttributionPoster, AttributionData, AttributionFetcher, AttributionNetwork, Backend, CurrentUserProvider, DeviceCache (+5 more)
 
 ### Community 5273 - "Community 5273"
-Cohesion: 0.17
-Nodes (15): Bool, defaultLogHandler(), LoggerStore, LoggerType, LogLevel, debug, error, info (+7 more)
+Cohesion: 0.10
+Nodes (21): Bool, defaultLogHandler(), LoggerStore, LoggerType, LogLevel, debug, error, info (+13 more)
 
 ### Community 5274 - "Community 5274"
 Cohesion: 0.18
@@ -10117,8 +10124,8 @@ Cohesion: 0.12
 Nodes (18): Bool, JitterableDelay, `default`, long, none, timeInterval, OperationDispatcher, DispatchQueue (+10 more)
 
 ### Community 5277 - "Community 5277"
-Cohesion: 0.12
-Nodes (19): AppUserConfiguration, BackendError, CacheableNetworkOperationFactory, CallbackCache, ExternalPurchaseTokenCallback, ExternalPurchaseTokenResponse, ExternalPurchaseTokenType, CodingKeys (+11 more)
+Cohesion: 0.21
+Nodes (11): AppUserConfiguration, BackendError, CacheableNetworkOperationFactory, CallbackCache, ExternalPurchaseTokenCallback, ExternalPurchaseTokenResponse, PostExternalPurchaseTokenOperation, PostData (+3 more)
 
 ### Community 5278 - "Community 5278"
 Cohesion: 0.11
@@ -10133,44 +10140,44 @@ Cohesion: 0.18
 Nodes (13): Bool, Double, Comparator, greater, greaterOrEqual, less, lessOrEqual, ComparisonOperators (+5 more)
 
 ### Community 5281 - "Community 5281"
-Cohesion: 0.24
-Nodes (6): Bool, HeaderComponent, PaywallComponent, Decoder, Encoder, Hasher
+Cohesion: 0.19
+Nodes (8): Bool, ClockType, DispatchTime, IntroEligibility, Product, IntroEligibilityLog, Set, String
 
 ### Community 5282 - "Community 5282"
 Cohesion: 0.09
 Nodes (23): b, boxWide, build, CallFeedAnchors, callFeedFit, CallFeedView, _CallFeedViewState, callTileFit (+15 more)
 
 ### Community 5283 - "Community 5283"
-Cohesion: 0.69
-Nodes (3): PurchasesDiagnostics, String, HealthReportLogMessage
+Cohesion: 0.19
+Nodes (8): Bool, ClockType, DispatchTime, IntroEligibility, Product, IntroEligibilityLog, Set, String
 
 ### Community 5284 - "Community 5284"
-Cohesion: 0.38
-Nodes (6): Any, Error, Int, NSError, ErrorContainer, String
+Cohesion: 0.15
+Nodes (12): ProfileCache, kProfileNamePlaceholder, maybeOf, profileAvatar, profileName, ProfileScope, profileUsername, InheritedNotifier (+4 more)
 
 ### Community 5285 - "Community 5285"
-Cohesion: 0.21
-Nodes (11): Any, Bool, CheckpointEvent, CustomerCenterAnswerSubmittedEvent, CustomerCenterEvent, CustomPaywallEvent, FeatureEvent, PaywallEvent (+3 more)
+Cohesion: 0.24
+Nodes (9): Any, CheckpointEvent, CustomerCenterAnswerSubmittedEvent, CustomerCenterEvent, CustomPaywallEvent, PaywallEvent, PaywallEvent.ComponentInteractionData, WorkflowEvent (+1 more)
 
 ### Community 5286 - "Community 5286"
 Cohesion: 0.31
 Nodes (8): InternalLogHandler, ErrorMessage, Logger, LogIntent, LogLevel, LogMessage, String, UInt
 
 ### Community 5287 - "Community 5287"
-Cohesion: 0.17
-Nodes (13): Atomic, DeliveredSettings, Int, DelegateStorage, DeliveredSettings, SDKSettingsConfigProvider, SDKSettingsConfigProviderDelegate, SDKSettingsConfigProviderType (+5 more)
+Cohesion: 0.18
+Nodes (12): Atomic, DeliveredSettings, Int, DelegateStorage, DeliveredSettings, SDKSettingsConfigProvider, SDKSettingsConfigProviderDelegate, SDKSettingsConfigProviderType (+4 more)
 
 ### Community 5288 - "Community 5288"
-Cohesion: 0.09
-Nodes (20): Background, color, image, video, BackgroundType, color, image, video (+12 more)
+Cohesion: 0.15
+Nodes (12): DiagEvent get, collapsed, collapseEvents, count, DiagGroup, events, first, i (+4 more)
 
 ### Community 5289 - "Community 5289"
 Cohesion: 0.07
 Nodes (31): Atomic, Bool, CurrentUserProvider, ExternalPurchaseManager, ExternalPurchasePreparationResult, notApplicable, registered, stopped (+23 more)
 
 ### Community 5290 - "Community 5290"
-Cohesion: 0.03
-Nodes (77): Bool, Date, Int, PaymentQueueWrapperType, RevocationReason, Sendable, SimulatedStoreTransaction, StoreEnvironment (+69 more)
+Cohesion: 0.07
+Nodes (33): Any, Bool, Date, Int, PaymentQueueWrapperType, RevocationReason, Sendable, SimulatedStoreTransaction (+25 more)
 
 ### Community 5291 - "Community 5291"
 Cohesion: 0.13
@@ -10181,8 +10188,8 @@ Cohesion: 0.09
 Nodes (13): Bool, DebugSwiftUIRootView, DebugViewController, UIViewController, NSCoder, UIHostingController, Bool, DebugSwiftUIRootView (+5 more)
 
 ### Community 5293 - "Community 5293"
-Cohesion: 0.21
-Nodes (11): Any, Bool, CheckpointEvent, CustomerCenterAnswerSubmittedEvent, CustomerCenterEvent, CustomPaywallEvent, FeatureEvent, PaywallEvent (+3 more)
+Cohesion: 0.24
+Nodes (9): Any, CheckpointEvent, CustomerCenterAnswerSubmittedEvent, CustomerCenterEvent, CustomPaywallEvent, PaywallEvent, PaywallEvent.ComponentInteractionData, WorkflowEvent (+1 more)
 
 ### Community 5294 - "Community 5294"
 Cohesion: 0.12
@@ -10201,20 +10208,20 @@ Cohesion: 0.23
 Nodes (18): Bool, Border, ColorScheme, ComponentOverrides, PartialVideoComponent, PaywallComponent, VideoComponent, ComponentType (+10 more)
 
 ### Community 5298 - "Community 5298"
-Cohesion: 0.07
-Nodes (31): Atomic, Bool, CurrentUserProvider, ExternalPurchaseManager, ExternalPurchasePreparationResult, notApplicable, registered, stopped (+23 more)
+Cohesion: 0.13
+Nodes (17): Atomic, Bool, CurrentUserProvider, ExternalPurchaseManager, NoticeOutcome, cancelled, continued, failed (+9 more)
 
 ### Community 5299 - "Community 5299"
 Cohesion: 0.13
 Nodes (18): Any, Bool, Date, DateProvider, NSObject, ReservedSubscriberAttribute, String, BackendKey (+10 more)
 
 ### Community 5300 - "Community 5300"
-Cohesion: 0.24
-Nodes (8): Bool, DangerousSettings, Configuration.Builder, ConfigurationBuilderDeprecatable, LogLevel, Purchases, Set, String
+Cohesion: 0.15
+Nodes (12): btns, combined, dir, dirs, frames, main, next, out (+4 more)
 
 ### Community 5301 - "Community 5301"
-Cohesion: 0.20
-Nodes (9): RemoteConfigTopic, adRewards, audiences, checkpointRules, sdkSettings, sources, subscriberDimensions, uiConfig (+1 more)
+Cohesion: 0.26
+Nodes (7): RulesEngineLoggerBridge, RulesEngineLogMessage, String, RulesEngineLoggerBridge, RulesEngineLogMessage, String, RulesEngineLogger
 
 ### Community 5302 - "Community 5302"
 Cohesion: 0.09
@@ -10241,12 +10248,12 @@ Cohesion: 0.13
 Nodes (15): AdRewardConfiguration, AnyDecodable, ConfiguredAdRewards, Data, RemoteConfigManagerType, RewardsByAdUnitID, AdUnitRewards, available (+7 more)
 
 ### Community 5308 - "Community 5308"
-Cohesion: 0.24
-Nodes (6): Bool, HeaderComponent, PaywallComponent, Decoder, Encoder, Hasher
+Cohesion: 0.15
+Nodes (12): String, CodableStrings, corrupted_data_error, decoding_error, encoding_error, failed_to_parse_duration, invalid_data_when_decoding, invalid_json_error (+4 more)
 
 ### Community 5309 - "Community 5309"
-Cohesion: 0.01
-Nodes (294): Date, EntitlementReward, String, RewardVerificationPollStatus, failed, pending, unknown, verified (+286 more)
+Cohesion: 0.16
+Nodes (16): Bool, Character, Date, DateProvider, DimensionProvider, DimensionValue, DimensionResolutionError, appUserChanged (+8 more)
 
 ### Community 5310 - "Community 5310"
 Cohesion: 0.09
@@ -10273,8 +10280,8 @@ Cohesion: 0.12
 Nodes (17): Any, Bool, Box, CompoundProductIdentifier, Decimal, Hasher, InstallmentsInfo, Locale (+9 more)
 
 ### Community 5316 - "Community 5316"
-Cohesion: 0.27
-Nodes (5): Any, Bool, Int, BillingPlanType, String
+Cohesion: 0.18
+Nodes (10): AnimationType, Decoder, Int, Animation, AnimationType, easeIn, easeInOut, easeOut (+2 more)
 
 ### Community 5317 - "Community 5317"
 Cohesion: 0.16
@@ -10285,16 +10292,16 @@ Cohesion: 0.22
 Nodes (11): Any, Bool, CFString, Data, OSStatus, AccessGroup, Keychain, SecureItemAttributes (+3 more)
 
 ### Community 5319 - "Community 5319"
-Cohesion: 0.20
-Nodes (9): package:toml/toml.dart, CrateInfo, fileName, load, ManifestException, message, packageName, parseManifest (+1 more)
+Cohesion: 0.17
+Nodes (12): Bool, ComponentInteractionType, EventType, ExitOfferType, FeatureEventsRequest, FeatureEventsRequest.PaywallEvent.EventType, PaywallEvent, PaywallSource (+4 more)
 
 ### Community 5320 - "Community 5320"
 Cohesion: 0.10
 Nodes (22): audio, class, hashCode, identical, initialPrompt, keepModelLoaded, maxContext, noContext (+14 more)
 
 ### Community 5321 - "Community 5321"
-Cohesion: 0.33
-Nodes (6): Array, Units, Int, Unit, RandomAccessCollection, Words
+Cohesion: 0.15
+Nodes (11): Bool, Date, Int, PaymentQueueWrapperType, RevocationReason, Sendable, SimulatedStoreTransaction, StoreEnvironment (+3 more)
 
 ### Community 5322 - "Community 5322"
 Cohesion: 0.14
@@ -10309,8 +10316,8 @@ Cohesion: 0.19
 Nodes (12): Data, Date, Error, Failure, ResponseContext, HTTPRequestTimeoutManager, HTTPResponse, Result (+4 more)
 
 ### Community 5325 - "Community 5325"
-Cohesion: 0.25
-Nodes (7): Backend, IdentityManager, PaymentAuthorizationProvider, healthy, healthyWithWarnings, unhealthy, SDKHealthManager
+Cohesion: 0.24
+Nodes (10): Backend, IdentityManager, PaymentAuthorizationProvider, PurchasesDiagnostics, String, HealthReportLogMessage, healthy, healthyWithWarnings (+2 more)
 
 ### Community 5326 - "Community 5326"
 Cohesion: 0.14
@@ -10333,8 +10340,8 @@ Cohesion: 0.17
 Nodes (15): CacheableNetworkOperationFactory, CallbackCache, CustomerInfo, IdentityAPI, LogInCallback, Body, CodingKeys, appUserID (+7 more)
 
 ### Community 5331 - "Community 5331"
-Cohesion: 0.13
-Nodes (17): AppUserConfiguration, BackendError, CacheableNetworkOperationFactory, CallbackCache, Encoder, IsPurchaseAllowedByRestoreBehaviorCallback, IsPurchaseAllowedByRestoreBehaviorResponse, CodingKeys (+9 more)
+Cohesion: 0.21
+Nodes (11): AppUserConfiguration, BackendError, CacheableNetworkOperationFactory, CallbackCache, IsPurchaseAllowedByRestoreBehaviorCallback, IsPurchaseAllowedByRestoreBehaviorResponse, PostIsPurchaseAllowedByRestoreBehaviorOperation, PostData (+3 more)
 
 ### Community 5332 - "Community 5332"
 Cohesion: 0.21
@@ -10345,8 +10352,8 @@ Cohesion: 0.18
 Nodes (6): SKPaymentTransaction, StorefrontType, StoreKit1Wrapper, StoreTransaction, StoreTransactionType, SubscriberAttribute
 
 ### Community 5334 - "Community 5334"
-Cohesion: 0.22
-Nodes (8): GIDEMMSupport, -additionalTokenRefreshParametersForAuthSession, -dictionaryWithStringValuesFromDictionary, -handleTokenFetchEMMErrorcompletion, -init, -parametersWithParametersemmSupportisPasscodeInfoRequired, -updatedEMMParametersWithParameters, -updateErrorForAuthSessionoriginalErrorcompletion
+Cohesion: 0.15
+Nodes (11): Bool, Date, Int, PaymentQueueWrapperType, RevocationReason, Sendable, StoreEnvironment, Storefront (+3 more)
 
 ### Community 5335 - "Community 5335"
 Cohesion: 0.24
@@ -10361,8 +10368,8 @@ Cohesion: 0.28
 Nodes (6): PresentationContext, PurchasableSK2Product, Set, StoreKit2ProductPurchaser, StoreKit2ProductPurchaserType, SystemInfo
 
 ### Community 5338 - "Community 5338"
-Cohesion: 0.22
-Nodes (8): package:flutter/animation.dart, package:monkeyhub/widgets/haptic_ramp.dart, caps, main, native, progress, ticks, twoWay
+Cohesion: 0.15
+Nodes (12): GTMSessionSyncMonitorInternal, -dealloc, -functionsHoldingSynchronizationOnObject, -initWithSynchronizationObjectallowRecursivefunctionName, GTMStandardUserAgentProvider, -initWithBundle, -userAgent, GTMUserAgentStringProvider (+4 more)
 
 ### Community 5339 - "Community 5339"
 Cohesion: 0.10
@@ -10418,7 +10425,7 @@ Nodes (12): Bool, CheckpointRuleSet, Int, CheckpointRulesProviderError, payloadU
 
 ### Community 5352 - "Community 5352"
 Cohesion: 0.13
-Nodes (12): APISourceState, noSource, source, unresolved, HTTPResponse, HTTPResponseType, NetworkError, Result (+4 more)
+Nodes (12): HTTPResponse, HTTPResponseType, NetworkError, Result, State, URL, VerificationDiagnostics, VerifiedHTTPResponse (+4 more)
 
 ### Community 5353 - "Community 5353"
 Cohesion: 0.14
@@ -10453,20 +10460,20 @@ Cohesion: 0.10
 Nodes (19): required List, i0, i1, isNative, kNativeTabBarGlowBlurRadius, kNativeTabBarGlowColorDark, kNativeTabBarGlowColorLight, kNativeTabBarGlowRadius (+11 more)
 
 ### Community 5361 - "Community 5361"
-Cohesion: 0.10
-Nodes (20): class, ClientError_ConvexError, ClientError_InternalError, ClientError_ServerError, ClientErrorPatterns, data, hashCode, identical (+12 more)
+Cohesion: 0.02
+Nodes (80): GlassLensModel, int get, ReleaseModelRequest, hashCode, identical, null, operator, orElse (+72 more)
 
 ### Community 5362 - "Community 5362"
-Cohesion: 0.11
-Nodes (23): AccumulateSSE_SSE2(), HorizontalAdd16b_SSE2(), HorizontalAdd32b_SSE2(), SSIMGet_SSE2(), SubtractAndSquare_SSE2(), VP8SSIMDspInitSSE2(), SSIMCalculation(), SSIMGet_C() (+15 more)
+Cohesion: 0.07
+Nodes (51): AccumulateSSE_SSE2(), HorizontalAdd16b_SSE2(), HorizontalAdd32b_SSE2(), SSIMGet_SSE2(), SubtractAndSquare_SSE2(), VP8SSIMDspInitSSE2(), SSIMCalculation(), SSIMGet_C() (+43 more)
 
 ### Community 5363 - "Community 5363"
 Cohesion: 0.11
 Nodes (19): ggml_compute_forward_geglu(), ggml_compute_forward_geglu_erf(), ggml_compute_forward_geglu_erf_f16(), ggml_compute_forward_geglu_erf_f32(), ggml_compute_forward_geglu_f16(), ggml_compute_forward_geglu_f32(), ggml_compute_forward_geglu_quick(), ggml_compute_forward_geglu_quick_f16() (+11 more)
 
 ### Community 5364 - "Community 5364"
-Cohesion: 0.25
-Nodes (7): _build, _cache, chatGameArtState, rules, _showcase, state, ../../turn_games/registry.dart
+Cohesion: 0.15
+Nodes (12): String, CodableStrings, corrupted_data_error, decoding_error, encoding_error, failed_to_parse_duration, invalid_data_when_decoding, invalid_json_error (+4 more)
 
 ### Community 5365 - "Community 5365"
 Cohesion: 0.15
@@ -10513,16 +10520,16 @@ Cohesion: 0.12
 Nodes (14): AsyncStream, DispatchTimeInterval, Element, Error, Async, AsyncSequence, Int, PublicError (+6 more)
 
 ### Community 5376 - "Community 5376"
-Cohesion: 0.25
-Nodes (6): FlPluginRegistry, fl_register_plugins(), flutter_web_r_t_c_plugin_register_with_registrar(), flutter_webrtc_plugin_get_shared_instance(), FlPluginRegistrar, FlutterWebRTC
+Cohesion: 0.17
+Nodes (12): Bool, ComponentInteractionType, EventType, ExitOfferType, FeatureEventsRequest, FeatureEventsRequest.PaywallEvent.EventType, PaywallEvent, PaywallSource (+4 more)
 
 ### Community 5377 - "Community 5377"
 Cohesion: 0.22
 Nodes (10): Bool, SynchronizedLargeItemCache, Data, DirectoryHelper, JSONDecoder, LargeItemCacheType, Lock, String (+2 more)
 
 ### Community 5378 - "Community 5378"
-Cohesion: 0.39
-Nodes (4): R, T, Void, AtomicBox
+Cohesion: 0.15
+Nodes (11): Bool, Date, Int, PaymentQueueWrapperType, RevocationReason, Sendable, SimulatedStoreTransaction, StoreEnvironment (+3 more)
 
 ### Community 5379 - "Community 5379"
 Cohesion: 0.18
@@ -10573,8 +10580,8 @@ Cohesion: 0.50
 Nodes (6): Any, Package, PackageType, PresentedOfferingContext, PresentedOfferingContext.TargetingContext, String
 
 ### Community 5391 - "Community 5391"
-Cohesion: 0.25
-Nodes (7): ASN1ObjectIdentifier, data, digestedData, encryptedData, envelopedData, signedAndEnvelopedData, signedData
+Cohesion: 0.15
+Nodes (11): Bool, Date, Int, PaymentQueueWrapperType, RevocationReason, Sendable, StoreEnvironment, Storefront (+3 more)
 
 ### Community 5392 - "Community 5392"
 Cohesion: 0.22
@@ -10629,8 +10636,8 @@ Cohesion: 0.18
 Nodes (12): Bool, ComponentOverrides, PartialWebViewComponent, PaywallComponent, WebViewComponent, ComponentType, Hasher, Int (+4 more)
 
 ### Community 5405 - "Community 5405"
-Cohesion: 0.29
-Nodes (6): array_t, binary_t, friend, binary(), swap(), object_t
+Cohesion: 0.16
+Nodes (17): array_t, binary_t, boolean_t, friend, binary(), get_impl_ptr(), get_ptr(), is_binary() (+9 more)
 
 ### Community 5406 - "Community 5406"
 Cohesion: 0.12
@@ -10662,7 +10669,7 @@ Nodes (13): AsyncStream, Bool, Set, StoreMessage, StoreMessagesProviderType, Sto
 
 ### Community 5414 - "Community 5414"
 Cohesion: 0.15
-Nodes (16): ArraySlice, ASN1Class, application, contextSpecific, `private`, universal, ASN1Container, ASN1EncodingType (+8 more)
+Nodes (12): ensureAudioSession, isVoiceProcessingBypassed, isVoiceProcessingEnabled, NativeAudioManagement, selectAudioInput, setIsVoiceProcessingBypassed, setMicrophoneMute, setSpeakerphoneOn (+4 more)
 
 ### Community 5415 - "Community 5415"
 Cohesion: 0.12
@@ -10673,8 +10680,8 @@ Cohesion: 0.29
 Nodes (11): ClockType, Configuration, CustomStringConvertible, TimingUtil, Duration, LogIntent, LogLevel, Message (+3 more)
 
 ### Community 5417 - "Community 5417"
-Cohesion: 0.15
-Nodes (16): BackendConfiguration, Bool, CallbackCache, CreateTicketResponseHandler, CustomerCenterConfigCallback, CustomerCenterConfigResponseHandler, CodingKeys, appUserID (+8 more)
+Cohesion: 0.17
+Nodes (11): event_channel.dart, MediaDevices, enumerateDevices, getDisplayMedia, getSources, getUserMedia, handleEvent, instance (+3 more)
 
 ### Community 5418 - "Community 5418"
 Cohesion: 0.19
@@ -10689,8 +10696,8 @@ Cohesion: 0.29
 Nodes (8): ContentEncoding, Data, Int, Element, Range, String, T, UnsafeRawBufferPointer
 
 ### Community 5421 - "Community 5421"
-Cohesion: 0.05
-Nodes (34): CommonCrypto, CryptoKit, Array, Data, HashFunction, String, T, UInt8 (+26 more)
+Cohesion: 0.10
+Nodes (15): CommonCrypto, Array, Data, HashFunction, String, T, UInt8, UUID (+7 more)
 
 ### Community 5422 - "Community 5422"
 Cohesion: 0.24
@@ -10706,7 +10713,7 @@ Nodes (12): Any, DispatchTimeInterval, InMemoryCachedObject, Error, foundConsuma
 
 ### Community 5425 - "Community 5425"
 Cohesion: 0.05
-Nodes (33): Combine, AnyPublisher, Bool, CurrentValueSubject, Never, StoreKit.VerificationResult<StoreKit.Transaction>, SubscriptionHistoryTracker, Task (+25 more)
+Nodes (31): Combine, Bool, Status, hasHistory, noHistory, unknown, StoreKit.VerificationResult<StoreKit.Transaction>, WebBundleEvent (+23 more)
 
 ### Community 5426 - "Community 5426"
 Cohesion: 0.19
@@ -10721,16 +10728,16 @@ Cohesion: 0.15
 Nodes (8): Bool, Data, ArraySlice, Date, Int, Int64, String, UInt64
 
 ### Community 5429 - "Community 5429"
-Cohesion: 0.50
-Nodes (6): Any, Package, PackageType, PresentedOfferingContext, PresentedOfferingContext.TargetingContext, String
+Cohesion: 0.20
+Nodes (11): FIRInstallationsStore, -initWithSecureStorageaccessGroup, -installationExistsForAppIDappName, -installationForAppIDappName, -removeInstallationForAppIDappName, -saveInstallation, -setInstallationExistsforItemWithIdentifier, dispatch_queue_t (+3 more)
 
 ### Community 5430 - "Community 5430"
 Cohesion: 0.20
 Nodes (11): AppUserConfiguration, CacheableNetworkOperationFactory, CallbackCache, HealthReport, InternalAPI, Callback, HealthReportOperation, String (+3 more)
 
 ### Community 5431 - "Community 5431"
-Cohesion: 0.25
-Nodes (7): ASN1ObjectIdentifier, data, digestedData, encryptedData, envelopedData, signedAndEnvelopedData, signedData
+Cohesion: 0.23
+Nodes (7): CustomerInfo, DeviceCache, SubscriberDimensionsStore, SubscriberDimensionsStoreType, String, SubscriberDimensions, UInt64
 
 ### Community 5432 - "Community 5432"
 Cohesion: 0.16
@@ -10769,8 +10776,8 @@ Cohesion: 0.12
 Nodes (15): String, ExternalPurchaseStrings, already_preparing, custom_link_does_not_apply, custom_link_skipped_in_simulator, disabled_in_simulator, eligibility_resolved, error_registering_token (+7 more)
 
 ### Community 5441 - "Community 5441"
-Cohesion: 0.12
-Nodes (15): String, VirtualCurrencyStrings, empty_spend_amount, error_decoding_cached_virtual_currencies, invalid_code, invalid_spend_amount, invalidating_virtual_currencies_cache, no_cached_virtual_currencies (+7 more)
+Cohesion: 0.33
+Nodes (10): empty(), end_array(), end_object(), is_array(), is_discarded(), is_structured(), parent_pointer(), pop_back() (+2 more)
 
 ### Community 5442 - "Community 5442"
 Cohesion: 0.26
@@ -10793,8 +10800,8 @@ Cohesion: 0.21
 Nodes (10): Dictionary, LocalizationValidationError, invalidUrl, missingLocalization, PaywallComponent.LocalizationDictionary, PaywallComponent.VideoLocalizationDictionary, Locale, PaywallComponent (+2 more)
 
 ### Community 5447 - "Community 5447"
-Cohesion: 0.38
-Nodes (4): AEADXChaCha20Poly1305, Array, Bool, UInt8
+Cohesion: 0.23
+Nodes (7): CustomerInfo, DeviceCache, SubscriberDimensionsStore, SubscriberDimensionsStoreType, String, SubscriberDimensions, UInt64
 
 ### Community 5448 - "Community 5448"
 Cohesion: 0.23
@@ -10817,16 +10824,16 @@ Cohesion: 0.21
 Nodes (13): Backend, CurrentUserProvider, DateProvider, DiagnosticsTrackerType, IntroEligibilityCalculator, OperationDispatcher, ProductsManagerType, SK2StoreProduct (+5 more)
 
 ### Community 5453 - "Community 5453"
-Cohesion: 0.12
-Nodes (16): FlutterWebRTCPlugin, -buildDesktopSourcesListWithTypesforceReloadresult, -didDesktopSourceAdded, -didDesktopSourceNameChanged, -didDesktopSourceRemoved, -didDesktopSourceThumbnailChanged, -didSourceCaptureError, -didSourceCapturePaused (+8 more)
+Cohesion: 0.18
+Nodes (9): arrayOfBytes(), FixedWidthInteger, Array, Int, T, UInt8, Array, Int (+1 more)
 
 ### Community 5454 - "Community 5454"
 Cohesion: 0.29
 Nodes (6): main, scene, shot, _shots, _sz, package:google_fonts/google_fonts.dart
 
 ### Community 5455 - "Community 5455"
-Cohesion: 0.43
-Nodes (5): ComparisonResult, CS.BigInt, CS.BigUInt, Bool, CS
+Cohesion: 0.18
+Nodes (10): DimensionProvider, DimensionValue, bool, date, double, int, null, object (+2 more)
 
 ### Community 5456 - "Community 5456"
 Cohesion: 0.29
@@ -10837,16 +10844,16 @@ Cohesion: 0.19
 Nodes (7): APISourceFailover, APISourceState, noSource, source, unresolved, Request, URL
 
 ### Community 5458 - "Community 5458"
-Cohesion: 0.33
-Nodes (4): String, Array, Cipher, UInt8
+Cohesion: 0.35
+Nodes (6): CustomerAPI, Body, PostAdServicesTokenOperation, String, UserSpecificConfiguration, Void
 
 ### Community 5459 - "Community 5459"
 Cohesion: 0.27
 Nodes (8): LargeItemCacheType, LocalTransactionMetadata, CacheKey, LocalTransactionMetadataStore, LocalTransactionMetadataStoreType, String, SynchronizedLargeItemCache, URL
 
 ### Community 5460 - "Community 5460"
-Cohesion: 0.43
-Nodes (4): FailedEncodingEventError, StoredAdEventSerializer, StoredAdEvent, String
+Cohesion: 0.18
+Nodes (10): media_ledger.dart, package:gal/gal.dart, static final GalleryAutoSave, ensureAccess, GalleryAutoSave, instance, offerPhoto, offerVideo (+2 more)
 
 ### Community 5461 - "Community 5461"
 Cohesion: 0.14
@@ -10872,6 +10879,10 @@ Nodes (14): AdRewardFailureReason, FailureReason, backendRejected, cancelled, ex
 Cohesion: 0.13
 Nodes (14): String, LocalRulesStrings, customerInfoUnavailable, dimensionResolutionFailed, evaluatingRules, invalidDimensionName, noRulesToEvaluate, ruleDidNotMatch (+6 more)
 
+### Community 5467 - "Community 5467"
+Cohesion: 0.19
+Nodes (7): APISourceFailover, APISourceState, noSource, source, unresolved, Request, URL
+
 ### Community 5468 - "Community 5468"
 Cohesion: 0.35
 Nodes (5): WebViewDataStoreIdentifierStore, Set, SynchronizedUserDefaults, UserDefaults, UUID
@@ -10881,8 +10892,8 @@ Cohesion: 0.13
 Nodes (12): Int, APIKeyValidationResult, legacy, otherPlatforms, simulatedStore, validApplePlatform, Configuration.APIKeyValidationResult, EntitlementVerificationMode (+4 more)
 
 ### Community 5470 - "Community 5470"
-Cohesion: 0.43
-Nodes (4): FailedEncodingEventError, StoredFeatureEventSerializer, StoredFeatureEvent, String
+Cohesion: 0.24
+Nodes (7): SignatureError, sign, verify, Array, Bool, UInt8, Signature
 
 ### Community 5471 - "Community 5471"
 Cohesion: 0.27
@@ -10921,16 +10932,16 @@ Cohesion: 0.29
 Nodes (6): Bool, Data, io_service_t, MacDevice, String, UUID
 
 ### Community 5480 - "Community 5480"
-Cohesion: 0.29
-Nodes (5): NetworkError, ConnectionErrorReason, noNetwork, other, timeout
+Cohesion: 0.36
+Nodes (6): AnyPublisher, CurrentValueSubject, Never, SubscriptionHistoryTracker, Task, Void
 
 ### Community 5481 - "Community 5481"
 Cohesion: 0.22
 Nodes (7): R, State, UnsafeMutablePointer, os.lock, os_unfair_lock, sending, FIRAllocatedUnfairLock
 
 ### Community 5482 - "Community 5482"
-Cohesion: 0.38
-Nodes (5): Data, Element, RCContainer, String, UInt8
+Cohesion: 0.24
+Nodes (5): Any, String, TimeInterval, URL, ShareInbox
 
 ### Community 5483 - "Community 5483"
 Cohesion: 0.25
@@ -10957,24 +10968,24 @@ Cohesion: 0.18
 Nodes (9): Backend, Completion, DeviceCache, Set, SimulatedStoreProductsManager, StoreProductType, String, TimeInterval (+1 more)
 
 ### Community 5489 - "Community 5489"
-Cohesion: 0.15
-Nodes (11): Decimal, Int, NumberFormatter, PriceFormatterProvider, SK1ProductDiscount, SKProductDiscount, SK1StoreProductDiscount, StoreProductDiscount.PaymentMode (+3 more)
+Cohesion: 0.05
+Nodes (42): Decimal, Int, NumberFormatter, PriceFormatterProvider, SK1ProductDiscount, SKProductDiscount, SK1StoreProductDiscount, StoreProductDiscount.PaymentMode (+34 more)
 
 ### Community 5490 - "Community 5490"
 Cohesion: 0.30
 Nodes (7): Bool, CustomerInfoResponse, Date, DispatchTimeInterval, CustomerInfo, Set, String
 
 ### Community 5491 - "Community 5491"
-Cohesion: 0.14
-Nodes (13): LogIntent, appleError, appleWarning, info, purchase, rcError, rcPurchaseSuccess, rcSuccess (+5 more)
+Cohesion: 0.20
+Nodes (9): GTMKeychainStore, GIDAuthStateMigration, -extractAuthSessionWithTokenURLcallbackPath, -init, -initWithKeychainStore, -migrateIfNeededWithTokenURLcallbackPathisFreshInstall, -passwordForService, -performDataProtectedMigrationIfNeeded (+1 more)
 
 ### Community 5492 - "Community 5492"
-Cohesion: 0.38
-Nodes (4): ProductEntitlementMapping, ProductEntitlementMappingResponse, Self, String
+Cohesion: 0.20
+Nodes (9): String, ManageSubscriptionsHelper, ManageSubscriptionsHelper.Strings, Strings, error_from_appstore_show_manage_subscription, failed_to_get_management_url_error_unknown, management_url_nil_opening_default, show_manage_subscriptions_called_in_unsupported_platform (+1 more)
 
 ### Community 5493 - "Community 5493"
-Cohesion: 0.17
-Nodes (11): APISourceFailover, Bool, State, HTTPURLResponse, Int, NetworkError, Request, Self (+3 more)
+Cohesion: 0.25
+Nodes (7): Bool, HTTPURLResponse, Int, NetworkError, TimeInterval, UInt, VerifiedHTTPResponse
 
 ### Community 5494 - "Community 5494"
 Cohesion: 0.20
@@ -11005,8 +11016,8 @@ Cohesion: 0.16
 Nodes (11): Data, Error, IntroEligibilityStatus, ProductsManagerType, PurchasesReceiptParser, IntroEligibilityCalculator, Result, Set (+3 more)
 
 ### Community 5501 - "Community 5501"
-Cohesion: 0.29
-Nodes (6): DispatchTimeInterval, ReceiptRefreshPolicy, always, never, onlyIfEmpty, retryUntilProductIsFound
+Cohesion: 0.38
+Nodes (5): Bool, RemoteConfigBlobRefHelpers, String, UInt8, UnsafeRawBufferPointer
 
 ### Community 5502 - "Community 5502"
 Cohesion: 0.15
@@ -11033,8 +11044,8 @@ Cohesion: 0.38
 Nodes (4): Any, RulesEngine, RulesEngine.Value, String
 
 ### Community 5508 - "Community 5508"
-Cohesion: 0.43
-Nodes (4): FailedEncodingEventError, StoredAdEventSerializer, StoredAdEvent, String
+Cohesion: 0.36
+Nodes (6): AnyPublisher, CurrentValueSubject, Never, SubscriptionHistoryTracker, Task, Void
 
 ### Community 5509 - "Community 5509"
 Cohesion: 0.22
@@ -11053,20 +11064,20 @@ Cohesion: 0.26
 Nodes (9): Atomic, Attribution, Bool, CurrentUserProvider, CustomerInfoManager, OperationDispatcher, TransactionMetadataSyncHelper, String (+1 more)
 
 ### Community 5513 - "Community 5513"
-Cohesion: 0.18
-Nodes (10): Decimal, Int, Product, SK2ProductDiscount, SK2StoreProductDiscount, StoreProductDiscount.PaymentMode, StoreProductDiscount, String (+2 more)
+Cohesion: 0.20
+Nodes (6): AnyPublisher, CurrentValueSubject, Never, WebBundleEventBus, URLWithValidation, WebBundleEvent
 
 ### Community 5514 - "Community 5514"
 Cohesion: 0.15
 Nodes (9): FakeSigning, SignatureVerificationResult, Signing, String, FakeSigning, SignatureVerificationResult, Signing, String (+1 more)
 
 ### Community 5515 - "Community 5515"
-Cohesion: 0.16
-Nodes (13): Any, CurrentUserProvider, CustomerInfoManager, EntitlementInfo, RefundRequestStatus, SK2BeginRefundRequestHelperType, String, BeginRefundRequestHelper (+5 more)
+Cohesion: 0.26
+Nodes (9): Any, CurrentUserProvider, CustomerInfoManager, EntitlementInfo, RefundRequestStatus, SK2BeginRefundRequestHelperType, String, BeginRefundRequestHelper (+1 more)
 
 ### Community 5516 - "Community 5516"
-Cohesion: 0.43
-Nodes (4): FailedEncodingEventError, StoredFeatureEventSerializer, StoredFeatureEvent, String
+Cohesion: 0.20
+Nodes (9): count, darkEnterLuminance, darkExitLuminance, grid, meanPreviewLuminance, stepX, stepY, total (+1 more)
 
 ### Community 5517 - "Community 5517"
 Cohesion: 0.28
@@ -11085,12 +11096,12 @@ Cohesion: 0.28
 Nodes (8): CheckpointResolution, CheckpointRule, DefaultCheckpointWorkflowResolver, MediatorName, String, WorkflowDataResult, WorkflowEvent, WorkflowStep
 
 ### Community 5521 - "Community 5521"
-Cohesion: 0.29
-Nodes (5): NetworkError, ConnectionErrorReason, noNetwork, other, timeout
+Cohesion: 0.20
+Nodes (9): MediaRecorder, native/media_recorder_impl.dart, MediaRecorderNative, rtc.MediaRecorder, _delegate, MediaRecorder, start, startWeb (+1 more)
 
 ### Community 5522 - "Community 5522"
-Cohesion: 0.38
-Nodes (5): Data, Element, RCContainer, String, UInt8
+Cohesion: 0.22
+Nodes (5): AVFAudio, CallKit, CallkitIncomingAppDelegate, FlutterCallkitIncomingPlugin, NSObjectProtocol
 
 ### Community 5523 - "Community 5523"
 Cohesion: 0.22
@@ -11153,28 +11164,28 @@ Cohesion: 0.28
 Nodes (9): Decimal, Locale, PriceFormatterProvider, WebBillingProductsResponse.Product, WebBillingProductsResponse.ProductType, SimulatedStoreProductDiscount, StoreProduct, String (+1 more)
 
 ### Community 5538 - "Community 5538"
-Cohesion: 0.38
-Nodes (4): ProductEntitlementMapping, ProductEntitlementMappingResponse, Self, String
+Cohesion: 0.22
+Nodes (8): callWindow, Channels, device, haptics, installer, share, voip, window
 
 ### Community 5539 - "Community 5539"
 Cohesion: 0.35
 Nodes (5): Double, ArithmeticOperators, RulesEngine, Scope, Value
 
 ### Community 5540 - "Community 5540"
-Cohesion: 0.16
-Nodes (13): Any, CurrentUserProvider, CustomerInfoManager, EntitlementInfo, RefundRequestStatus, SK2BeginRefundRequestHelperType, String, BeginRefundRequestHelper (+5 more)
+Cohesion: 0.26
+Nodes (9): Any, CurrentUserProvider, CustomerInfoManager, EntitlementInfo, RefundRequestStatus, SK2BeginRefundRequestHelperType, String, BeginRefundRequestHelper (+1 more)
 
 ### Community 5541 - "Community 5541"
-Cohesion: 0.15
-Nodes (12): assetPath, build, displayName, id, monkeyCollection, monkeyCollectionIds, MonkeyIconCanvas, MonkeyVariant (+4 more)
+Cohesion: 0.01
+Nodes (168): @immutable, builtIn,, CallAudioRouteOption, CallAudioRoute, RoomTranslationProgress, CaptureSegment, GlassSwipeAction, GlassKnob (+160 more)
 
 ### Community 5542 - "Community 5542"
 Cohesion: 0.38
 Nodes (4): Bool, PaywallComponent, StickyFooterComponent, Hasher
 
 ### Community 5543 - "Community 5543"
-Cohesion: 0.29
-Nodes (6): DispatchTimeInterval, ReceiptRefreshPolicy, always, never, onlyIfEmpty, retryUntilProductIsFound
+Cohesion: 0.31
+Nodes (6): AdReward, Bool, RewardVerificationResult, Storage, failed, verified
 
 ### Community 5544 - "Community 5544"
 Cohesion: 0.29
@@ -11189,16 +11200,16 @@ Cohesion: 0.33
 Nodes (4): Bool, Data, PurchasesReceiptParser, TransactionsManager
 
 ### Community 5547 - "Community 5547"
-Cohesion: 0.38
-Nodes (4): Any, RulesEngine, RulesEngine.Value, String
+Cohesion: 0.36
+Nodes (7): Atomic, Bool, Bundle, LocalReceiptFetcherType, MacAppStoreDetector, BundleSandboxEnvironmentDetector, SandboxEnvironmentDetector
 
 ### Community 5548 - "Community 5548"
-Cohesion: 0.29
-Nodes (6): WebPurchaseRedemptionResult, error, expired, invalidToken, purchaseBelongsToOtherUser, success
+Cohesion: 0.44
+Nodes (5): Bool, RemoteConfigBlobRefHelpers, String, UInt8, UnsafeRawBufferPointer
 
 ### Community 5549 - "Community 5549"
-Cohesion: 0.29
-Nodes (6): FlutterRPScreenRecorder, -handleSourceBuffersampleType, -initWithDelegate, -startCapture, -stopCapture, -stopCaptureWithCompletionHandler
+Cohesion: 0.33
+Nodes (6): HostedCheckoutSession, HostedCheckoutSessionID, HostedCheckoutResponse, HostedCheckoutSessionID, String, URL
 
 ### Community 5550 - "Community 5550"
 Cohesion: 0.21
@@ -11209,8 +11220,8 @@ Cohesion: 0.30
 Nodes (7): AnyEncodable, CustomerAPI, Body, PostSubscriberAttributesOperation, SubscriberAttribute, UserSpecificConfiguration, Void
 
 ### Community 5552 - "Community 5552"
-Cohesion: 0.29
-Nodes (6): FlutterRPScreenRecorder, -handleSourceBuffersampleType, -initWithDelegate, -startCapture, -stopCapture, -stopCaptureWithCompletionHandler
+Cohesion: 0.42
+Nodes (4): Headers, HTTPClient, HTTPRequest, String
 
 ### Community 5553 - "Community 5553"
 Cohesion: 0.23
@@ -11224,13 +11235,17 @@ Nodes (4): IterationOperators, RulesEngine, Scope, Value
 Cohesion: 0.41
 Nodes (5): Any, AttributionNetwork, Int, String, AttributionDataMigrator
 
+### Community 5556 - "Community 5556"
+Cohesion: 0.18
+Nodes (6): Package, PresentedOfferingContext, PublicError, Result, Sendable, StartPurchaseBlock
+
 ### Community 5557 - "Community 5557"
 Cohesion: 0.38
 Nodes (6): AnyTask, autoclosure, KeyedDeferredValueStore, H, Sendable, T
 
 ### Community 5558 - "Community 5558"
-Cohesion: 0.29
-Nodes (6): FlutterRPScreenRecorder, -handleSourceBuffersampleType, -initWithDelegate, -startCapture, -stopCapture, -stopCaptureWithCompletionHandler
+Cohesion: 0.22
+Nodes (8): Bool, DispatchQueue, Error, Int, Promise, retry(), TimeInterval, Value
 
 ### Community 5559 - "Community 5559"
 Cohesion: 0.29
@@ -11268,17 +11283,13 @@ Nodes (7): CacheableNetworkOperationFactory, CallbackCache, NetworkConfiguration
 Cohesion: 0.30
 Nodes (7): AnyEncodable, CustomerAPI, Body, PostSubscriberAttributesOperation, SubscriberAttribute, UserSpecificConfiguration, Void
 
-### Community 5568 - "Community 5568"
-Cohesion: 0.47
-Nodes (3): Array, Data, String
-
 ### Community 5569 - "Community 5569"
 Cohesion: 0.23
 Nodes (8): BackendConfiguration, Bool, CallbackCache, Int, VirtualCurrenciesAPI, String, VirtualCurrenciesCallback, VirtualCurrenciesResponseHandler
 
 ### Community 5570 - "Community 5570"
-Cohesion: 0.20
-Nodes (9): Decimal, Int, Product, SK2ProductDiscount, SK2StoreProductDiscount, StoreProductDiscount.PaymentMode, StoreProductDiscount, String (+1 more)
+Cohesion: 0.31
+Nodes (6): AdReward, Bool, RewardVerificationResult, Storage, failed, verified
 
 ### Community 5571 - "Community 5571"
 Cohesion: 0.42
@@ -11289,8 +11300,8 @@ Cohesion: 0.41
 Nodes (5): Any, AttributionNetwork, Int, String, AttributionDataMigrator
 
 ### Community 5573 - "Community 5573"
-Cohesion: 0.33
-Nodes (4): DispatchQueue, Promise, TimeInterval, Value
+Cohesion: 0.39
+Nodes (7): Any, Data, decode(), Error, invalidJWT, JWT, String
 
 ### Community 5574 - "Community 5574"
 Cohesion: 0.18
@@ -11301,8 +11312,8 @@ Cohesion: 0.24
 Nodes (8): CheckpointResolution, CheckpointRule, DefaultCheckpointWorkflowResolver, Offering, String, WorkflowDataResult, WorkflowEvent, WorkflowStep
 
 ### Community 5576 - "Community 5576"
-Cohesion: 0.33
-Nodes (4): DispatchQueue, Do, Promise, T
+Cohesion: 0.36
+Nodes (7): Atomic, Bool, Bundle, LocalReceiptFetcherType, MacAppStoreDetector, BundleSandboxEnvironmentDetector, SandboxEnvironmentDetector
 
 ### Community 5577 - "Community 5577"
 Cohesion: 0.29
@@ -11374,23 +11385,23 @@ Nodes (8): Atomic, Bool, IntroEligibilityLog, Entry, cached, pending, Subscripti
 
 ### Community 5594 - "Community 5594"
 Cohesion: 0.33
-Nodes (4): DispatchQueue, Error, Promise, Value
+Nodes (6): HostedCheckoutSession, HostedCheckoutSessionID, HostedCheckoutResponse, HostedCheckoutSessionID, String, URL
 
 ### Community 5595 - "Community 5595"
-Cohesion: 0.04
-Nodes (56): Axis get, allowNegative, allowNegativeX, allowNegativeY, allowPositive, allowPositiveX, allowPositiveY, anchorSquashFactor (+48 more)
+Cohesion: 0.31
+Nodes (7): Bool, NSWindow, PresentationContext, Self, SystemInfo, UIScene, UIViewController
 
 ### Community 5596 - "Community 5596"
-Cohesion: 0.33
-Nodes (4): Bool, DispatchQueue, Promise, Value
+Cohesion: 0.25
+Nodes (6): FlutterBinaryMessenger, Int64, VideoShrink, String, URL, Void
 
 ### Community 5597 - "Community 5597"
-Cohesion: 0.53
-Nodes (4): AdFormat, MediatorName, RewardedAdTrackingMetadata, String
+Cohesion: 0.22
+Nodes (8): AlertBurst, clear, defaultGap, defaultReminder, forget, gap, reminder, shouldAlert
 
 ### Community 5598 - "Community 5598"
-Cohesion: 0.33
-Nodes (4): AnyClass, ASIdManagerProxy, FakeASIdManager, UUID
+Cohesion: 0.25
+Nodes (8): build, createState, id, initState, _LoadedMedia, _LoadedMediaState, main, mounts
 
 ### Community 5599 - "Community 5599"
 Cohesion: 0.27
@@ -11449,36 +11460,36 @@ Cohesion: 0.27
 Nodes (7): CurrentUserProvider, Date, DimensionValue, SubscriberDimensionsProvider, String, SubscriberDimensionsConfigProviderType, SubscriberDimensionsStoreType
 
 ### Community 5613 - "Community 5613"
-Cohesion: 0.33
-Nodes (4): CacheableNetworkOperationFactory, CallbackCacheStatus, OperationQueue, T
+Cohesion: 0.50
+Nodes (7): AudioDeviceKind(), fromAudioDevice(), fromTypeName(), AudioDevice, Class, Nullable, String
 
 ### Community 5614 - "Community 5614"
-Cohesion: 0.33
-Nodes (4): Date, Dictionary, ProductPaidPrice, String
+Cohesion: 0.61
+Nodes (5): HKDF, Array, HMAC, Int, UInt8
 
 ### Community 5615 - "Community 5615"
 Cohesion: 0.29
 Nodes (6): Bool, CustomVariableKeyValidator, CustomVariableKeyValidatorStrings, invalidKey, String, Value
 
 ### Community 5616 - "Community 5616"
-Cohesion: 0.09
-Nodes (19): CodingKeys, set, toValue, PaywallComponent, StateUpdate, set, unsupported, StateUpdateValue (+11 more)
+Cohesion: 0.31
+Nodes (7): Any, Bool, Int, PlatformInfo, Purchases, Storage, String
 
 ### Community 5617 - "Community 5617"
 Cohesion: 0.24
 Nodes (7): BackendConfiguration, CallbackCache, ExternalPurchaseTokenCallback, ExternalPurchaseTokenResponseHandler, ExternalPurchaseTokenType, ExternalPurchaseTokenAPI, String
 
 ### Community 5618 - "Community 5618"
-Cohesion: 0.24
-Nodes (6): Completion, HTTPRequest, VerifiedHTTPResponse, InternalDangerousSettingsType, Signing, Value
+Cohesion: 0.33
+Nodes (5): Completion, HTTPRequest, InternalDangerousSettingsType, Signing, Value
 
 ### Community 5619 - "Community 5619"
 Cohesion: 0.27
 Nodes (7): Any, AnyHashable, Data, URLRequest, URLResponse, Int, String
 
 ### Community 5620 - "Community 5620"
-Cohesion: 0.11
-Nodes (29): CacheableNetworkOperation, CacheableNetworkOperationFactory, CallbackCache, IdentityAuthToken, AnonymousBody, Body, CodingKeys, email (+21 more)
+Cohesion: 0.06
+Nodes (39): HTTPRequestBody, DiagnosticsEvent, DiagnosticsEventsRequest, AnyEncodable, FeatureEventsRequest, StoredFeatureEvent, DiagnosticsEvent, DiagnosticsEventsRequest (+31 more)
 
 ### Community 5621 - "Community 5621"
 Cohesion: 0.53
@@ -11513,32 +11524,32 @@ Cohesion: 0.29
 Nodes (7): Backend, CustomerInfoManager, IdentityManager, String, WebPurchaseRedemptionHelper, WebPurchaseRedemptionHelperType, WebPurchaseRedemptionResult
 
 ### Community 5629 - "Community 5629"
-Cohesion: 0.33
-Nodes (5): Left, Either, left, right, Right
+Cohesion: 0.25
+Nodes (8): ggml_log_level, whisper_global, log_callback, log_callback_user_data, whisper_log_callback_default(), whisper_log_internal(), whisper_log_set(), ggml_log_callback
 
 ### Community 5630 - "Community 5630"
-Cohesion: 0.47
-Nodes (8): PrintReg(), VP8HorizontalAdd8b(), VP8L32bToPlanar_SSE2(), VP8PlanarTo24b_SSE2(), VP8Transpose_2_4x4_16b(), ConvertBGRAToRGB_SSE2(), __m128i, WEBP_INLINE
+Cohesion: 0.32
+Nodes (6): UIApplication, UIViewController, UIWindowScene, S, UIViewController, UIWindowScene
 
 ### Community 5631 - "Community 5631"
 Cohesion: 0.33
 Nodes (4): ProductsRequestFactory, Set, SKProductsRequest, String
 
 ### Community 5632 - "Community 5632"
-Cohesion: 0.33
-Nodes (4): CustomerInfoResponse, NonSubscriptionTransaction, TransactionsFactory, String
+Cohesion: 0.25
+Nodes (7): String, CacheStrings, application_support_not_available_on_tvos, cache_url_not_available, failed_to_delete_old_cache_directory, failed_to_migrate_file, failed_to_save_codable_to_cache
 
 ### Community 5633 - "Community 5633"
-Cohesion: 0.42
-Nodes (9): exp_ps_sve(), ggml_v_expf(), ggml_v_silu(), svbool_t, svfloat32_t, float32x4_t, __m128, __m256 (+1 more)
+Cohesion: 0.25
+Nodes (8): EventType, cancel, close, componentInteraction, exitOffer, impression, purchaseError, purchaseInitiated
 
 ### Community 5634 - "Community 5634"
 Cohesion: 0.42
 Nodes (4): AuthSession, GTMOAuth2Compatibility, String, URL
 
 ### Community 5635 - "Community 5635"
-Cohesion: 0.22
-Nodes (8): Bool, DispatchQueue, Error, Int, Promise, retry(), TimeInterval, Value
+Cohesion: 0.32
+Nodes (6): UIApplication, UIViewController, UIWindowScene, S, UIViewController, UIWindowScene
 
 ### Community 5636 - "Community 5636"
 Cohesion: 0.22
@@ -11549,8 +11560,8 @@ Cohesion: 0.28
 Nodes (6): AdsAPI, BackendConfiguration, CallbackCache, RewardVerificationStatusCallback, RewardVerificationStatusResponseHandler, String
 
 ### Community 5638 - "Community 5638"
-Cohesion: 0.33
-Nodes (4): LetOperator, RulesEngine, Scope, Value
+Cohesion: 0.25
+Nodes (8): EventType, cancel, close, componentInteraction, exitOffer, impression, purchaseError, purchaseInitiated
 
 ### Community 5639 - "Community 5639"
 Cohesion: 0.36
@@ -11561,16 +11572,12 @@ Cohesion: 0.22
 Nodes (8): PathType, cancel, changePlans, customAction, customUrl, missingPurchase, refundRequest, unknown
 
 ### Community 5641 - "Community 5641"
-Cohesion: 0.36
-Nodes (6): Configuration, CustomerAPI, FeatureEventsRequest, HTTPRequest, PostFeatureEventsOperation, Void
+Cohesion: 0.50
+Nodes (4): Headers, HTTPClient, HTTPRequest, String
 
 ### Community 5642 - "Community 5642"
 Cohesion: 0.39
 Nodes (7): Any, Data, decode(), Error, invalidJWT, JWT, String
-
-### Community 5643 - "Community 5643"
-Cohesion: 0.33
-Nodes (4): RootVarOperator, RulesEngine, Scope, Value
 
 ### Community 5644 - "Community 5644"
 Cohesion: 0.28
@@ -11585,8 +11592,8 @@ Cohesion: 0.28
 Nodes (6): BackendConfiguration, CallbackCache, CustomerInfoCallback, RedeemWebPurchaseAPI, RedeemWebPurchaseResponseHandler, String
 
 ### Community 5647 - "Community 5647"
-Cohesion: 0.10
-Nodes (19): Int, APIKeyValidationResult, legacy, otherPlatforms, simulatedStore, validApplePlatform, EntitlementVerificationMode, disabled (+11 more)
+Cohesion: 0.22
+Nodes (9): TimingThreshold, introEligibility, productRequest, purchasedProducts, TimingThreshold, introEligibility, productRequest, purchasedProducts (+1 more)
 
 ### Community 5648 - "Community 5648"
 Cohesion: 0.28
@@ -11601,8 +11608,8 @@ Cohesion: 0.39
 Nodes (6): Bool, CompoundProductIdentifier, CompoundProductIdentifierResolver, ResolvedIdentifiers, Set, String
 
 ### Community 5651 - "Community 5651"
-Cohesion: 0.39
-Nodes (6): Decimal, Int, StoreProductDiscount, String, SubscriptionPeriod, TestStoreProductDiscount
+Cohesion: 0.33
+Nodes (4): Data, Encodable, JSONDecoder, T
 
 ### Community 5652 - "Community 5652"
 Cohesion: 0.28
@@ -11617,16 +11624,16 @@ Cohesion: 0.28
 Nodes (6): Any, Bool, Int, String, VirtualCurrency, VirtualCurrenciesResponse
 
 ### Community 5655 - "Community 5655"
-Cohesion: 0.18
-Nodes (7): FlutterBinaryMessenger, VideoShrink, Int64, String, URL, Void, VideoShrinkCore
+Cohesion: 0.22
+Nodes (6): FlutterBinaryMessenger, Int64, String, URL, Void, VideoShrinkCore
 
 ### Community 5656 - "Community 5656"
 Cohesion: 0.22
 Nodes (8): GIDEMMSupport, -additionalTokenRefreshParametersForAuthSession, -dictionaryWithStringValuesFromDictionary, -handleTokenFetchEMMErrorcompletion, -init, -parametersWithParametersemmSupportisPasscodeInfoRequired, -updatedEMMParametersWithParameters, -updateErrorForAuthSessionoriginalErrorcompletion
 
 ### Community 5657 - "Community 5657"
-Cohesion: 0.22
-Nodes (7): Any, Error, Int, PromiseError, timedOut, validationFailure, String
+Cohesion: 0.48
+Nodes (5): AdFormat, Bool, ResolvedAdStep, MediatorName, String
 
 ### Community 5658 - "Community 5658"
 Cohesion: 0.33
@@ -11645,40 +11652,40 @@ Cohesion: 0.28
 Nodes (6): AdsAPI, BackendConfiguration, CallbackCache, RewardVerificationStatusCallback, RewardVerificationStatusResponseHandler, String
 
 ### Community 5662 - "Community 5662"
-Cohesion: 0.33
-Nodes (4): MiscOperators, RulesEngine, Scope, Value
+Cohesion: 0.57
+Nodes (4): Double, ProductPaidPrice, Locale, String
 
 ### Community 5663 - "Community 5663"
 Cohesion: 0.31
 Nodes (7): Bool, DirectoryHelper, DirectoryHelper.DirectoryType, DirectoryType, applicationSupport, cache, URL
 
 ### Community 5664 - "Community 5664"
-Cohesion: 0.36
-Nodes (6): CheckpointResolution, DefaultCheckpointWorkflowResolver, String, WorkflowDataResult, WorkflowEvent, WorkflowStep
+Cohesion: 0.38
+Nodes (4): Bool, PaywallComponent, StickyFooterComponent, Hasher
 
 ### Community 5665 - "Community 5665"
 Cohesion: 0.22
 Nodes (8): PathType, cancel, changePlans, customAction, customUrl, missingPurchase, refundRequest, unknown
 
 ### Community 5666 - "Community 5666"
-Cohesion: 0.33
-Nodes (4): DispatchQueue, Promise, TimeInterval, Value
+Cohesion: 0.48
+Nodes (5): Int, FeatureEventsRequest.PaywallEvent, PresentedOfferingContextData, StoredFeatureEvent, String
 
 ### Community 5667 - "Community 5667"
-Cohesion: 0.33
-Nodes (4): DispatchQueue, Do, Promise, T
+Cohesion: 0.29
+Nodes (5): ExternalPurchaseLinkResult, notEligible, proceed, stopped, ExternalPurchasePreparationResult
 
 ### Community 5668 - "Community 5668"
 Cohesion: 0.39
 Nodes (5): Atomic, Locale, PriceFormatterProvider, NumberFormatter, String
 
 ### Community 5669 - "Community 5669"
-Cohesion: 0.33
-Nodes (4): DispatchQueue, Error, Promise, Value
+Cohesion: 0.38
+Nodes (4): Bool, CompoundProductIdentifier, SK2Product, String
 
 ### Community 5670 - "Community 5670"
-Cohesion: 0.33
-Nodes (4): Bool, DispatchQueue, Promise, Value
+Cohesion: 0.48
+Nodes (5): AdFormat, Bool, ResolvedAdStep, MediatorName, String
 
 ### Community 5671 - "Community 5671"
 Cohesion: 0.28
@@ -11692,9 +11699,13 @@ Nodes (6): BackendConfiguration, Bool, CallbackCache, OfflineEntitlementsAPI, Pr
 Cohesion: 0.28
 Nodes (6): BackendConfiguration, CallbackCache, CustomerInfoCallback, RedeemWebPurchaseAPI, RedeemWebPurchaseResponseHandler, String
 
+### Community 5674 - "Community 5674"
+Cohesion: 0.29
+Nodes (3): EventsListener, TrackedEventListener, WebPurchaseRedemptionResult
+
 ### Community 5675 - "Community 5675"
-Cohesion: 0.33
-Nodes (4): AnyClass, ASIdManagerProxy, FakeASIdManager, UUID
+Cohesion: 0.57
+Nodes (4): Double, ProductPaidPrice, Locale, String
 
 ### Community 5676 - "Community 5676"
 Cohesion: 0.42
@@ -11705,8 +11716,8 @@ Cohesion: 0.39
 Nodes (6): Bool, CompoundProductIdentifier, CompoundProductIdentifierResolver, ResolvedIdentifiers, Set, String
 
 ### Community 5678 - "Community 5678"
-Cohesion: 0.39
-Nodes (6): Decimal, Int, StoreProductDiscount, String, SubscriptionPeriod, TestStoreProductDiscount
+Cohesion: 0.48
+Nodes (5): Int, FeatureEventsRequest.PaywallEvent, PresentedOfferingContextData, StoredFeatureEvent, String
 
 ### Community 5679 - "Community 5679"
 Cohesion: 0.39
@@ -11741,12 +11752,12 @@ Cohesion: 0.28
 Nodes (6): Any, Bool, Int, String, VirtualCurrency, VirtualCurrenciesResponse
 
 ### Community 5687 - "Community 5687"
-Cohesion: 0.33
-Nodes (4): CacheableNetworkOperationFactory, CallbackCacheStatus, OperationQueue, T
+Cohesion: 0.29
+Nodes (5): ExternalPurchaseLinkResult, notEligible, proceed, stopped, ExternalPurchasePreparationResult
 
 ### Community 5688 - "Community 5688"
 Cohesion: 0.33
-Nodes (4): Date, Dictionary, ProductPaidPrice, String
+Nodes (6): Message.Reason, StoreMessageType, billingIssue, generic, priceIncreaseConsent, winBackOffer
 
 ### Community 5689 - "Community 5689"
 Cohesion: 0.25
@@ -11756,13 +11767,9 @@ Nodes (7): FlutterScreenCaptureKitCapturer, -initWithDelegate, -selectDisplayFro
 Cohesion: 0.25
 Nodes (7): 1. Android (`android/`), 2. iOS (`ios/`), 3. TypeScript (`typescript/`), 4. JavaScript Hybrid Mappings (`purchases-js-hybrid-mappings/`), Development setup, Libraries, purchases-hybrid-common
 
-### Community 5692 - "Community 5692"
-Cohesion: 0.33
-Nodes (4): ProductsRequestFactory, Set, SKProductsRequest, String
-
 ### Community 5693 - "Community 5693"
 Cohesion: 0.33
-Nodes (4): CustomerInfoResponse, NonSubscriptionTransaction, TransactionsFactory, String
+Nodes (4): SK2Transaction, TransactionReason, purchase, renewal
 
 ### Community 5694 - "Community 5694"
 Cohesion: 0.32
@@ -11770,7 +11777,7 @@ Nodes (5): Date, DimensionValue, StoreDimensionProvider, Sendable, String
 
 ### Community 5695 - "Community 5695"
 Cohesion: 0.33
-Nodes (4): LetOperator, RulesEngine, Scope, Value
+Nodes (5): GACAppCheckDebugProviderAPIService, -appCheckTokenWithDebugTokenlimitedUse, -HTTPBodyWithDebugTokenlimitedUse, -initWithAPIServiceresourceName, NSString
 
 ### Community 5696 - "Community 5696"
 Cohesion: 0.32
@@ -11782,7 +11789,7 @@ Nodes (5): Bool, Date, Int, RateLimiter, TimeInterval
 
 ### Community 5698 - "Community 5698"
 Cohesion: 0.33
-Nodes (4): RootVarOperator, RulesEngine, Scope, Value
+Nodes (4): SK2Transaction, TransactionReason, purchase, renewal
 
 ### Community 5699 - "Community 5699"
 Cohesion: 0.32
@@ -11794,7 +11801,7 @@ Nodes (7): 1. Android (`android/`), 2. iOS (`ios/`), 3. TypeScript (`typescript/
 
 ### Community 5701 - "Community 5701"
 Cohesion: 0.33
-Nodes (4): MiscOperators, RulesEngine, Scope, Value
+Nodes (6): ggml_backend_sched_split, backend_id, i_end, i_start, inputs, n_inputs
 
 ### Community 5702 - "Community 5702"
 Cohesion: 0.39
@@ -11825,8 +11832,8 @@ Cohesion: 0.32
 Nodes (5): Bool, Date, Int, RateLimiter, TimeInterval
 
 ### Community 5709 - "Community 5709"
-Cohesion: 0.40
-Nodes (3): Async, DispatchQueue, Promise
+Cohesion: 0.47
+Nodes (5): whisper_pair, first, second, A, B
 
 ### Community 5710 - "Community 5710"
 Cohesion: 0.36
@@ -11849,12 +11856,12 @@ Cohesion: 0.39
 Nodes (4): ObjectValue, RulesEngine, Scope, Value
 
 ### Community 5715 - "Community 5715"
-Cohesion: 0.40
-Nodes (3): Catch, DispatchQueue, Promise
+Cohesion: 0.33
+Nodes (6): FlutterWebRTCPlugin, -createDataPacketCryptorresult, -dataPacketCryptorDecryptresult, -dataPacketCryptorDisposeresult, -dataPacketCryptorEncryptresult, -handleDataPacketCryptorMethodCallresult
 
 ### Community 5716 - "Community 5716"
 Cohesion: 0.40
-Nodes (3): DispatchQueue, Promise, TimeInterval
+Nodes (4): Bool, DispatchGroup, waitForPromises(), TimeInterval
 
 ### Community 5717 - "Community 5717"
 Cohesion: 0.29
@@ -11862,7 +11869,7 @@ Nodes (5): DispatchQueue, Promise, Result, Then, Void
 
 ### Community 5718 - "Community 5718"
 Cohesion: 0.40
-Nodes (3): DeepLinkParser, URL, WebPurchaseRedemption
+Nodes (3): Error, StoreKitErrorUtils, String
 
 ### Community 5719 - "Community 5719"
 Cohesion: 0.48
@@ -11882,35 +11889,31 @@ Nodes (5): Date, Clock, ClockType, DispatchTime, TimeInterval
 
 ### Community 5723 - "Community 5723"
 Cohesion: 0.40
-Nodes (3): Bool, CustomerInfo, StoreTransactionType
+Nodes (4): Bool, Error, NSError, String
 
 ### Community 5724 - "Community 5724"
-Cohesion: 0.60
-Nodes (3): RequestLane, QualityOfService, String
+Cohesion: 0.40
+Nodes (5): APIKeyValidationResult, legacy, otherPlatforms, simulatedStore, validApplePlatform
 
 ### Community 5725 - "Community 5725"
 Cohesion: 0.40
-Nodes (3): WorkflowStep, String, WorkflowEvent
+Nodes (4): Bool, DispatchGroup, waitForPromises(), TimeInterval
 
 ### Community 5726 - "Community 5726"
 Cohesion: 0.40
-Nodes (3): Bool, PaywallComponent, StackComponent
+Nodes (4): Bool, Error, NSError, String
 
 ### Community 5727 - "Community 5727"
 Cohesion: 0.40
-Nodes (3): Bool, Locale, String
+Nodes (5): FightView, ImposterView, LiarsDiceView, PartyView, RaceView
 
 ### Community 5728 - "Community 5728"
-Cohesion: 0.70
-Nodes (3): LoggerStorage, RulesEngine, RulesEngineLogger
-
-### Community 5729 - "Community 5729"
 Cohesion: 0.40
-Nodes (3): Async, DispatchQueue, Promise
+Nodes (4): cupertinoBrightness, externalBrightness, platformBrightnessOf, resolveGlassBrightness
 
 ### Community 5730 - "Community 5730"
-Cohesion: 0.40
-Nodes (3): Catch, DispatchQueue, Promise
+Cohesion: 0.67
+Nodes (3): ggml_abort_callback_t, ggml_set_abort_callback(), GGML_API
 
 ### Community 5731 - "Community 5731"
 Cohesion: 0.33
@@ -11933,20 +11936,16 @@ Cohesion: 0.29
 Nodes (6): AttributionDataMigrator, AttributionFetcher, Backend, Bool, DeviceCache, OperationDispatcher
 
 ### Community 5736 - "Community 5736"
-Cohesion: 0.40
-Nodes (3): DispatchQueue, Promise, TimeInterval
+Cohesion: 0.67
+Nodes (3): 1.14.2, Bug Fixes, Features
 
 ### Community 5737 - "Community 5737"
 Cohesion: 0.29
 Nodes (5): DispatchQueue, Promise, Result, Then, Void
 
-### Community 5738 - "Community 5738"
-Cohesion: 0.21
-Nodes (3): Error, StoreProduct, StoreProductDiscount
-
 ### Community 5739 - "Community 5739"
-Cohesion: 0.40
-Nodes (3): DeepLinkParser, URL, WebPurchaseRedemption
+Cohesion: 0.67
+Nodes (3): _RouteSettled, _RouteSettled, _RouteSettledState
 
 ### Community 5740 - "Community 5740"
 Cohesion: 0.48
@@ -11964,10 +11963,6 @@ Nodes (6): Bool, RCTestAssert(), RCTestAssertNotMainThread(), StaticString, Stri
 Cohesion: 0.38
 Nodes (5): Failure, Result, StaticString, Success, UInt
 
-### Community 5744 - "Community 5744"
-Cohesion: 0.50
-Nodes (3): Element, Set, Value
-
 ### Community 5745 - "Community 5745"
 Cohesion: 0.38
 Nodes (5): DateFormatter, DateFormatterType, ISO8601DateFormatter, Date, String
@@ -11976,49 +11971,9 @@ Nodes (5): DateFormatter, DateFormatterType, ISO8601DateFormatter, Date, String
 Cohesion: 0.43
 Nodes (5): Date, Clock, ClockType, DispatchTime, TimeInterval
 
-### Community 5747 - "Community 5747"
-Cohesion: 0.40
-Nodes (3): Bool, CustomerInfo, StoreTransactionType
-
 ### Community 5748 - "Community 5748"
 Cohesion: 0.29
 Nodes (6): Bool, Data, io_service_t, MacDevice, String, UUID
-
-### Community 5749 - "Community 5749"
-Cohesion: 0.50
-Nodes (3): AsyncSleeper, TaskSleeper, TimeInterval
-
-### Community 5750 - "Community 5750"
-Cohesion: 0.60
-Nodes (3): RequestLane, QualityOfService, String
-
-### Community 5751 - "Community 5751"
-Cohesion: 0.40
-Nodes (3): WorkflowStep, String, WorkflowEvent
-
-### Community 5752 - "Community 5752"
-Cohesion: 0.40
-Nodes (3): Bool, PaywallComponent, StackComponent
-
-### Community 5753 - "Community 5753"
-Cohesion: 0.40
-Nodes (3): Bool, Locale, String
-
-### Community 5754 - "Community 5754"
-Cohesion: 0.70
-Nodes (3): LoggerStorage, RulesEngine, RulesEngineLogger
-
-### Community 5755 - "Community 5755"
-Cohesion: 0.40
-Nodes (5): CameraPickLibrary, CameraRecorded, CameraResult, CameraReviewed, CameraUnavailable
-
-### Community 5756 - "Community 5756"
-Cohesion: 0.67
-Nodes (3): String, HTTPClient.ResponseMetadata, HTTPRequest
-
-### Community 5757 - "Community 5757"
-Cohesion: 0.67
-Nodes (3): String, HTTPClient.ResponseMetadata, HTTPRequest
 
 ### Community 5758 - "Community 5758"
 Cohesion: 0.29
@@ -12040,17 +11995,9 @@ Nodes (6): IntermediateKeyError, expired, invalidExpiration, invalidKey, invalid
 Cohesion: 0.29
 Nodes (6): AttributionDataMigrator, AttributionFetcher, Backend, Bool, DeviceCache, OperationDispatcher
 
-### Community 5763 - "Community 5763"
-Cohesion: 0.83
-Nodes (3): Date, CreationData, UUID
-
 ### Community 5764 - "Community 5764"
 Cohesion: 0.29
 Nodes (7): RTCFrameCryptor, -eventChannel, -eventSink, -onCancelWithArguments, -onListenWithArgumentseventSink, -setEventChannel, -setEventSink
-
-### Community 5765 - "Community 5765"
-Cohesion: 0.67
-Nodes (3): StorefrontType, DefaultStorefrontProvider, StorefrontProviderType
 
 ### Community 5766 - "Community 5766"
 Cohesion: 0.67
@@ -12064,37 +12011,13 @@ Nodes (4): Data, DefaultFileReader, FileReader, URL
 Cohesion: 0.53
 Nodes (4): AdFormat, MediatorName, RewardedAdTrackingMetadata, String
 
-### Community 5769 - "Community 5769"
-Cohesion: 0.33
-Nodes (3): ASIdManagerProxy, AttributionTypeFactory, TrackingManagerProxy
-
-### Community 5770 - "Community 5770"
-Cohesion: 0.40
-Nodes (5): JSONNumberKind, boolean, floatingPoint, integer, NSNumber
-
 ### Community 5771 - "Community 5771"
 Cohesion: 0.40
 Nodes (4): Data, DefaultFileReader, FileReader, URL
 
-### Community 5772 - "Community 5772"
-Cohesion: 0.53
-Nodes (3): AnyObject, String, Strings
-
 ### Community 5773 - "Community 5773"
 Cohesion: 0.53
 Nodes (3): Box, WeakBox, T
-
-### Community 5774 - "Community 5774"
-Cohesion: 0.67
-Nodes (3): ReviewDecision, ReviewDone, ReviewRetake
-
-### Community 5775 - "Community 5775"
-Cohesion: 1.00
-Nodes (3): OnPeerConnectionState(), peerConnectionStateString(), RTCPeerConnectionState
-
-### Community 5776 - "Community 5776"
-Cohesion: 0.33
-Nodes (6): FlutterWebRTCPlugin, -createDataPacketCryptorresult, -dataPacketCryptorDecryptresult, -dataPacketCryptorDisposeresult, -dataPacketCryptorEncryptresult, -handleDataPacketCryptorMethodCallresult
 
 ### Community 5777 - "Community 5777"
 Cohesion: 0.50
@@ -12104,26 +12027,22 @@ Nodes (5): ggml_compute_forward_rope_flt(), ggml_mrope_cache_init(), ggml_rope_c
 Cohesion: 0.40
 Nodes (3): DispatchQueue, Promise, Void
 
-### Community 5783 - "Community 5783"
-Cohesion: 0.18
-Nodes (6): Package, PresentedOfferingContext, PublicError, Result, Sendable, StartPurchaseBlock
-
 ## Knowledge Gaps
-- **115852 isolated node(s):** `Activity`, `FlutterEngine`, `Context`, `Long`, `FlutterEngine` (+115847 more)
+- **115853 isolated node(s):** `Activity`, `FlutterEngine`, `Context`, `Long`, `FlutterEngine` (+115848 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **434 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **433 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Foundation` connect `Community 20` to `Community 23`, `Community 51`, `Community 4153`, `Community 4158`, `Community 4159`, `Community 4160`, `Community 4164`, `Community 4168`, `Community 76`, `Community 84`, `Community 91`, `Community 4189`, `Community 4193`, `Community 4194`, `Community 4197`, `Community 4198`, `Community 4199`, `Community 4200`, `Community 4201`, `Community 4202`, `Community 4203`, `Community 4211`, `Community 4215`, `Community 4217`, `Community 4228`, `Community 4229`, `Community 134`, `Community 4232`, `Community 4234`, `Community 4235`, `Community 4238`, `Community 146`, `Community 151`, `Community 4247`, `Community 4250`, `Community 4257`, `Community 163`, `Community 4259`, `Community 4260`, `Community 4263`, `Community 168`, `Community 4264`, `Community 4265`, `Community 4274`, `Community 184`, `Community 4284`, `Community 4287`, `Community 4296`, `Community 208`, `Community 4312`, `Community 4314`, `Community 4316`, `Community 4322`, `Community 230`, `Community 4329`, `Community 4333`, `Community 4335`, `Community 240`, `Community 4336`, `Community 4340`, `Community 4341`, `Community 4343`, `Community 250`, `Community 4347`, `Community 4350`, `Community 4352`, `Community 4354`, `Community 259`, `Community 4355`, `Community 4362`, `Community 4363`, `Community 4366`, `Community 4370`, `Community 4372`, `Community 4377`, `Community 4381`, `Community 4384`, `Community 4388`, `Community 4391`, `Community 4392`, `Community 4393`, `Community 4394`, `Community 4398`, `Community 4400`, `Community 4402`, `Community 4405`, `Community 4406`, `Community 314`, `Community 4415`, `Community 4416`, `Community 4417`, `Community 4430`, `Community 4432`, `Community 4433`, `Community 4436`, `Community 4440`, `Community 4442`, `Community 4443`, `Community 4445`, `Community 4446`, `Community 352`, `Community 4449`, `Community 358`, `Community 4454`, `Community 370`, `Community 382`, `Community 383`, `Community 391`, `Community 400`, `Community 424`, `Community 443`, `Community 444`, `Community 490`, `Community 507`, `Community 530`, `Community 554`, `Community 572`, `Community 574`, `Community 576`, `Community 580`, `Community 588`, `Community 5002`, `Community 4694`, `Community 4696`, `Community 4698`, `Community 604`, `Community 4703`, `Community 4705`, `Community 4706`, `Community 616`, `Community 633`, `Community 646`, `Community 667`, `Community 678`, `Community 683`, `Community 691`, `Community 695`, `Community 710`, `Community 719`, `Community 740`, `Community 752`, `Community 762`, `Community 778`, `Community 795`, `Community 804`, `Community 821`, `Community 825`, `Community 827`, `Community 828`, `Community 829`, `Community 835`, `Community 838`, `Community 839`, `Community 840`, `Community 849`, `Community 4964`, `Community 4966`, `Community 4967`, `Community 4968`, `Community 4971`, `Community 4972`, `Community 4973`, `Community 878`, `Community 4975`, `Community 879`, `Community 882`, `Community 4979`, `Community 4978`, `Community 4981`, `Community 4982`, `Community 4986`, `Community 4987`, `Community 4988`, `Community 4989`, `Community 4991`, `Community 4992`, `Community 4993`, `Community 4995`, `Community 4999`, `Community 5000`, `Community 5001`, `Community 906`, `Community 5003`, `Community 5004`, `Community 909`, `Community 5005`, `Community 5007`, `Community 5008`, `Community 5009`, `Community 907`, `Community 5011`, `Community 5012`, `Community 5013`, `Community 919`, `Community 5016`, `Community 5015`, `Community 5018`, `Community 5019`, `Community 5020`, `Community 924`, `Community 5022`, `Community 5023`, `Community 5024`, `Community 5026`, `Community 5028`, `Community 5030`, `Community 5034`, `Community 5035`, `Community 5036`, `Community 5038`, `Community 5039`, `Community 5040`, `Community 5041`, `Community 5042`, `Community 5045`, `Community 5046`, `Community 5048`, `Community 5049`, `Community 5050`, `Community 5051`, `Community 5052`, `Community 5054`, `Community 5056`, `Community 5057`, `Community 5058`, `Community 5059`, `Community 5061`, `Community 5062`, `Community 5063`, `Community 5064`, `Community 5066`, `Community 5068`, `Community 5070`, `Community 5071`, `Community 5072`, `Community 5074`, `Community 5075`, `Community 5076`, `Community 5077`, `Community 5080`, `Community 5081`, `Community 5082`, `Community 5083`, `Community 5085`, `Community 5086`, `Community 5088`, `Community 5091`, `Community 5092`, `Community 5094`, `Community 5095`, `Community 5096`, `Community 5098`, `Community 5099`, `Community 5100`, `Community 5101`, `Community 5102`, `Community 5103`, `Community 5105`, `Community 5106`, `Community 5108`, `Community 5109`, `Community 5110`, `Community 5111`, `Community 5113`, `Community 5114`, `Community 5115`, `Community 5116`, `Community 5117`, `Community 5118`, `Community 5119`, `Community 5120`, `Community 5121`, `Community 5122`, `Community 5123`, `Community 5124`, `Community 5125`, `Community 5126`, `Community 5127`, `Community 5128`, `Community 5129`, `Community 5132`, `Community 5136`, `Community 5139`, `Community 5140`, `Community 5145`, `Community 5146`, `Community 5147`, `Community 5153`, `Community 5154`, `Community 5158`, `Community 5160`, `Community 5161`, `Community 5164`, `Community 5170`, `Community 5171`, `Community 5172`, `Community 5173`, `Community 5174`, `Community 5177`, `Community 5192`, `Community 5193`, `Community 5194`, `Community 5195`, `Community 5200`, `Community 5201`, `Community 5203`, `Community 5204`, `Community 5205`, `Community 5207`, `Community 5210`, `Community 5211`, `Community 5213`, `Community 5214`, `Community 5215`, `Community 5216`, `Community 5217`, `Community 5219`, `Community 5222`, `Community 5223`, `Community 5226`, `Community 5227`, `Community 5228`, `Community 5229`, `Community 5234`, `Community 5235`, `Community 5238`, `Community 5239`, `Community 5240`, `Community 5241`, `Community 5242`, `Community 5243`, `Community 5244`, `Community 5245`, `Community 5246`, `Community 5247`, `Community 5248`, `Community 5251`, `Community 5252`, `Community 5253`, `Community 5254`, `Community 5256`, `Community 5257`, `Community 5258`, `Community 5259`, `Community 5260`, `Community 5261`, `Community 5262`, `Community 5263`, `Community 5265`, `Community 5266`, `Community 5267`, `Community 5268`, `Community 5271`, `Community 5272`, `Community 5273`, `Community 5274`, `Community 5275`, `Community 5276`, `Community 5277`, `Community 5278`, `Community 5279`, `Community 5280`, `Community 5281`, `Community 5284`, `Community 5286`, `Community 5287`, `Community 5288`, `Community 5289`, `Community 5290`, `Community 5291`, `Community 5292`, `Community 5294`, `Community 5295`, `Community 5296`, `Community 5297`, `Community 5298`, `Community 5299`, `Community 5300`, `Community 5301`, `Community 5302`, `Community 5303`, `Community 5306`, `Community 5307`, `Community 5308`, `Community 5309`, `Community 5310`, `Community 5311`, `Community 5312`, `Community 5313`, `Community 5314`, `Community 5316`, `Community 5317`, `Community 5318`, `Community 5322`, `Community 5323`, `Community 5325`, `Community 5326`, `Community 5327`, `Community 5328`, `Community 5330`, `Community 5331`, `Community 5332`, `Community 5335`, `Community 5336`, `Community 5337`, `Community 5339`, `Community 5340`, `Community 5341`, `Community 5342`, `Community 5343`, `Community 5344`, `Community 5345`, `Community 5346`, `Community 5347`, `Community 5348`, `Community 5349`, `Community 5350`, `Community 5351`, `Community 5352`, `Community 5353`, `Community 5354`, `Community 5355`, `Community 5356`, `Community 5357`, `Community 5358`, `Community 5359`, `Community 5365`, `Community 5366`, `Community 5367`, `Community 5368`, `Community 5369`, `Community 5372`, `Community 5375`, `Community 5377`, `Community 5378`, `Community 5379`, `Community 5380`, `Community 5381`, `Community 5382`, `Community 5383`, `Community 5384`, `Community 5385`, `Community 5387`, `Community 5390`, `Community 5391`, `Community 5392`, `Community 5393`, `Community 5394`, `Community 5395`, `Community 5396`, `Community 5398`, `Community 5399`, `Community 5400`, `Community 5401`, `Community 5402`, `Community 5403`, `Community 5404`, `Community 5407`, `Community 5408`, `Community 5409`, `Community 5410`, `Community 5411`, `Community 5413`, `Community 5414`, `Community 5415`, `Community 5416`, `Community 5417`, `Community 5418`, `Community 5419`, `Community 5421`, `Community 5422`, `Community 5423`, `Community 5424`, `Community 5425`, `Community 5426`, `Community 5427`, `Community 5428`, `Community 5429`, `Community 5430`, `Community 5431`, `Community 5432`, `Community 5433`, `Community 5434`, `Community 5435`, `Community 5436`, `Community 5437`, `Community 5438`, `Community 5439`, `Community 5440`, `Community 5441`, `Community 5442`, `Community 5443`, `Community 5444`, `Community 5445`, `Community 5446`, `Community 5447`, `Community 5449`, `Community 5452`, `Community 5455`, `Community 5458`, `Community 5459`, `Community 5460`, `Community 5462`, `Community 5463`, `Community 5465`, `Community 5466`, `Community 5468`, `Community 5469`, `Community 5470`, `Community 5471`, `Community 5474`, `Community 5475`, `Community 5476`, `Community 5477`, `Community 5480`, `Community 5481`, `Community 5482`, `Community 5484`, `Community 5485`, `Community 5486`, `Community 5487`, `Community 5488`, `Community 5490`, `Community 5491`, `Community 5492`, `Community 5494`, `Community 5495`, `Community 5496`, `Community 5497`, `Community 5498`, `Community 5499`, `Community 5500`, `Community 5501`, `Community 5505`, `Community 5506`, `Community 5507`, `Community 5508`, `Community 5509`, `Community 5510`, `Community 5512`, `Community 5514`, `Community 5515`, `Community 5516`, `Community 5517`, `Community 5518`, `Community 5519`, `Community 5520`, `Community 5521`, `Community 5522`, `Community 5523`, `Community 5524`, `Community 5525`, `Community 5527`, `Community 5528`, `Community 5529`, `Community 5530`, `Community 5531`, `Community 5532`, `Community 5533`, `Community 5534`, `Community 5535`, `Community 5536`, `Community 5537`, `Community 5538`, `Community 5539`, `Community 5540`, `Community 5542`, `Community 5543`, `Community 5545`, `Community 5547`, `Community 5548`, `Community 5550`, `Community 5551`, `Community 5553`, `Community 5554`, `Community 5555`, `Community 5557`, `Community 5559`, `Community 5560`, `Community 5561`, `Community 5562`, `Community 5563`, `Community 5564`, `Community 5565`, `Community 5566`, `Community 5567`, `Community 5568`, `Community 5569`, `Community 5571`, `Community 5572`, `Community 5573`, `Community 5575`, `Community 5576`, `Community 5577`, `Community 5579`, `Community 5580`, `Community 5581`, `Community 5583`, `Community 5584`, `Community 5585`, `Community 5586`, `Community 5587`, `Community 5588`, `Community 5589`, `Community 5591`, `Community 5593`, `Community 5594`, `Community 5596`, `Community 5597`, `Community 5598`, `Community 5599`, `Community 5600`, `Community 5602`, `Community 5603`, `Community 5604`, `Community 5605`, `Community 5607`, `Community 5608`, `Community 5610`, `Community 5611`, `Community 5612`, `Community 5613`, `Community 5614`, `Community 5615`, `Community 5616`, `Community 5617`, `Community 5619`, `Community 5620`, `Community 5621`, `Community 5622`, `Community 5623`, `Community 5624`, `Community 5625`, `Community 5626`, `Community 5627`, `Community 5628`, `Community 5629`, `Community 5631`, `Community 5632`, `Community 5637`, `Community 5638`, `Community 5639`, `Community 5641`, `Community 5642`, `Community 5643`, `Community 5644`, `Community 5645`, `Community 5646`, `Community 5647`, `Community 5648`, `Community 3597`, `Community 5650`, `Community 5651`, `Community 5652`, `Community 5653`, `Community 5654`, `Community 5655`, `Community 5659`, `Community 5661`, `Community 5662`, `Community 5663`, `Community 5664`, `Community 5666`, `Community 5667`, `Community 5668`, `Community 5669`, `Community 5670`, `Community 5671`, `Community 5672`, `Community 5673`, `Community 5674`, `Community 5675`, `Community 5677`, `Community 5678`, `Community 5679`, `Community 5680`, `Community 5681`, `Community 5682`, `Community 5683`, `Community 5684`, `Community 5685`, `Community 5686`, `Community 5687`, `Community 5688`, `Community 5690`, `Community 5692`, `Community 5693`, `Community 5694`, `Community 5695`, `Community 5697`, `Community 5698`, `Community 5699`, `Community 5701`, `Community 5702`, `Community 5704`, `Community 5705`, `Community 5707`, `Community 5708`, `Community 5709`, `Community 5710`, `Community 5712`, `Community 5713`, `Community 5714`, `Community 5715`, `Community 5716`, `Community 5717`, `Community 5718`, `Community 5719`, `Community 5720`, `Community 5721`, `Community 5722`, `Community 5723`, `Community 5724`, `Community 5725`, `Community 5726`, `Community 5727`, `Community 5728`, `Community 5729`, `Community 5730`, `Community 5731`, `Community 5732`, `Community 5733`, `Community 5736`, `Community 3689`, `Community 5737`, `Community 5739`, `Community 5740`, `Community 5741`, `Community 5742`, `Community 5744`, `Community 5745`, `Community 5746`, `Community 5747`, `Community 3700`, `Community 5749`, `Community 3702`, `Community 5750`, `Community 5751`, `Community 5752`, `Community 5753`, `Community 5754`, `Community 5756`, `Community 3709`, `Community 5757`, `Community 5758`, `Community 5759`, `Community 5760`, `Community 5765`, `Community 5767`, `Community 5768`, `Community 3721`, `Community 5769`, `Community 5770`, `Community 5771`, `Community 5772`, `Community 5773`, `Community 3723`, `Community 3719`, `Community 3728`, `Community 3736`, `Community 3738`, `Community 3742`, `Community 3594`, `Community 3750`, `Community 3753`, `Community 3755`, `Community 3758`, `Community 3760`, `Community 3771`, `Community 3779`, `Community 3785`, `Community 3786`, `Community 3789`, `Community 3791`, `Community 3803`, `Community 3813`, `Community 3823`, `Community 3829`, `Community 3842`, `Community 3843`, `Community 3852`, `Community 3949`, `Community 3950`, `Community 3958`, `Community 3962`, `Community 3980`, `Community 3981`, `Community 3985`, `Community 4003`, `Community 4006`, `Community 4008`, `Community 4009`, `Community 4010`, `Community 4011`, `Community 4020`, `Community 4023`, `Community 4025`, `Community 4035`, `Community 4036`, `Community 4039`, `Community 4045`, `Community 4046`, `Community 4047`, `Community 4052`, `Community 4058`, `Community 4062`, `Community 4063`, `Community 4066`, `Community 4072`, `Community 4074`, `Community 4080`, `Community 4090`?**
-  _High betweenness centrality (0.103) - this node is a cross-community bridge._
-- **Why does `UIKit` connect `Community 5009` to `Community 4987`, `Community 4229`, `Community 5383`, `Community 5000`, `Community 3976`, `Community 906`, `Community 3978`, `Community 5004`, `Community 4366`, `Community 270`, `Community 5012`, `Community 3991`, `Community 162`, `Community 43`, `Community 5292`, `Community 4016`, `Community 4402`, `Community 4022`, `Community 3769`, `Community 5201`, `Community 84`, `Community 5205`, `Community 91`, `Community 4197`, `Community 4204`, `Community 3696`, `Community 4210`, `Community 4217`, `Community 4350`, `Community 4222`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **Why does `AppKit` connect `Community 5009` to `Community 5155`, `Community 5383`, `Community 72`, `Community 73`, `Community 906`, `Community 5004`, `Community 558`, `Community 4366`, `Community 4209`, `Community 4402`, `Community 5107`, `Community 4217`, `Community 4987`, `Community 3964`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `Foundation` connect `Community 20` to `Community 51`, `Community 4158`, `Community 4159`, `Community 4160`, `Community 4164`, `Community 4168`, `Community 76`, `Community 84`, `Community 4193`, `Community 4194`, `Community 4197`, `Community 4198`, `Community 4199`, `Community 4200`, `Community 4201`, `Community 4202`, `Community 4203`, `Community 4211`, `Community 4215`, `Community 4217`, `Community 4228`, `Community 4229`, `Community 4232`, `Community 4234`, `Community 4235`, `Community 4238`, `Community 146`, `Community 4247`, `Community 151`, `Community 4250`, `Community 4257`, `Community 162`, `Community 163`, `Community 4259`, `Community 4260`, `Community 4263`, `Community 4264`, `Community 168`, `Community 4265`, `Community 4266`, `Community 4274`, `Community 184`, `Community 4284`, `Community 4287`, `Community 4296`, `Community 208`, `Community 4312`, `Community 4314`, `Community 4316`, `Community 4322`, `Community 230`, `Community 4329`, `Community 4333`, `Community 4335`, `Community 240`, `Community 4336`, `Community 4340`, `Community 4341`, `Community 4343`, `Community 250`, `Community 4347`, `Community 4350`, `Community 4352`, `Community 4354`, `Community 259`, `Community 4355`, `Community 4362`, `Community 4363`, `Community 4366`, `Community 4370`, `Community 4372`, `Community 4377`, `Community 4381`, `Community 4384`, `Community 4388`, `Community 4391`, `Community 4392`, `Community 4393`, `Community 4394`, `Community 4398`, `Community 4405`, `Community 4406`, `Community 314`, `Community 4415`, `Community 4416`, `Community 4417`, `Community 4430`, `Community 4432`, `Community 4433`, `Community 339`, `Community 4436`, `Community 4440`, `Community 4442`, `Community 4443`, `Community 4445`, `Community 4446`, `Community 352`, `Community 4454`, `Community 370`, `Community 383`, `Community 400`, `Community 424`, `Community 443`, `Community 554`, `Community 564`, `Community 572`, `Community 576`, `Community 580`, `Community 588`, `Community 5002`, `Community 4694`, `Community 4696`, `Community 4698`, `Community 604`, `Community 4703`, `Community 4706`, `Community 616`, `Community 633`, `Community 646`, `Community 667`, `Community 678`, `Community 683`, `Community 691`, `Community 695`, `Community 710`, `Community 719`, `Community 740`, `Community 762`, `Community 778`, `Community 795`, `Community 804`, `Community 821`, `Community 825`, `Community 827`, `Community 828`, `Community 829`, `Community 835`, `Community 838`, `Community 839`, `Community 840`, `Community 849`, `Community 4963`, `Community 4964`, `Community 4965`, `Community 4966`, `Community 4967`, `Community 4968`, `Community 4971`, `Community 4972`, `Community 4973`, `Community 878`, `Community 4975`, `Community 879`, `Community 4977`, `Community 882`, `Community 4979`, `Community 4978`, `Community 4981`, `Community 4982`, `Community 4986`, `Community 4987`, `Community 4989`, `Community 4991`, `Community 4992`, `Community 4993`, `Community 4995`, `Community 4999`, `Community 5000`, `Community 5001`, `Community 906`, `Community 5003`, `Community 5004`, `Community 909`, `Community 5005`, `Community 5007`, `Community 5008`, `Community 5009`, `Community 907`, `Community 5011`, `Community 5012`, `Community 5013`, `Community 919`, `Community 5016`, `Community 5015`, `Community 5018`, `Community 5019`, `Community 5020`, `Community 924`, `Community 5023`, `Community 5024`, `Community 5026`, `Community 5027`, `Community 5028`, `Community 5030`, `Community 5034`, `Community 5035`, `Community 5036`, `Community 5038`, `Community 5039`, `Community 5040`, `Community 5041`, `Community 5042`, `Community 5045`, `Community 5046`, `Community 5048`, `Community 5049`, `Community 5050`, `Community 5051`, `Community 5052`, `Community 5054`, `Community 5056`, `Community 5057`, `Community 5058`, `Community 5059`, `Community 5061`, `Community 5062`, `Community 5063`, `Community 5064`, `Community 5066`, `Community 5068`, `Community 5070`, `Community 5071`, `Community 5072`, `Community 5074`, `Community 5075`, `Community 5076`, `Community 5077`, `Community 5080`, `Community 5081`, `Community 5086`, `Community 5088`, `Community 5090`, `Community 5091`, `Community 5092`, `Community 5094`, `Community 5095`, `Community 5098`, `Community 5099`, `Community 5100`, `Community 5101`, `Community 5102`, `Community 5103`, `Community 5105`, `Community 5106`, `Community 5108`, `Community 5110`, `Community 5111`, `Community 5113`, `Community 5114`, `Community 5115`, `Community 5116`, `Community 5117`, `Community 5118`, `Community 5119`, `Community 5120`, `Community 5121`, `Community 5122`, `Community 5123`, `Community 5124`, `Community 5125`, `Community 5126`, `Community 5127`, `Community 5128`, `Community 5129`, `Community 5132`, `Community 5136`, `Community 5138`, `Community 5139`, `Community 5140`, `Community 5145`, `Community 5146`, `Community 5147`, `Community 5151`, `Community 5152`, `Community 5153`, `Community 5154`, `Community 5158`, `Community 5160`, `Community 5161`, `Community 5164`, `Community 5165`, `Community 5171`, `Community 5172`, `Community 5173`, `Community 5174`, `Community 5177`, `Community 5192`, `Community 5193`, `Community 5194`, `Community 5195`, `Community 5199`, `Community 5200`, `Community 5201`, `Community 5202`, `Community 5203`, `Community 5204`, `Community 5205`, `Community 5206`, `Community 5207`, `Community 5210`, `Community 5211`, `Community 5213`, `Community 5215`, `Community 5217`, `Community 5219`, `Community 5222`, `Community 5223`, `Community 5226`, `Community 5227`, `Community 5228`, `Community 5231`, `Community 5234`, `Community 5235`, `Community 5238`, `Community 5239`, `Community 5240`, `Community 5241`, `Community 5242`, `Community 5243`, `Community 5244`, `Community 5245`, `Community 5246`, `Community 5247`, `Community 5248`, `Community 5251`, `Community 5252`, `Community 5253`, `Community 5254`, `Community 5255`, `Community 5256`, `Community 5257`, `Community 5258`, `Community 5259`, `Community 5260`, `Community 5261`, `Community 5263`, `Community 5265`, `Community 5266`, `Community 5267`, `Community 5271`, `Community 5272`, `Community 5273`, `Community 5274`, `Community 5275`, `Community 5276`, `Community 5278`, `Community 5279`, `Community 5280`, `Community 5281`, `Community 5283`, `Community 5286`, `Community 5287`, `Community 5289`, `Community 5290`, `Community 5291`, `Community 5292`, `Community 5294`, `Community 5295`, `Community 5296`, `Community 5297`, `Community 5299`, `Community 5301`, `Community 5302`, `Community 5303`, `Community 5306`, `Community 5307`, `Community 5308`, `Community 5309`, `Community 5310`, `Community 5311`, `Community 5312`, `Community 5313`, `Community 5314`, `Community 5316`, `Community 5317`, `Community 5318`, `Community 5319`, `Community 5321`, `Community 5322`, `Community 5323`, `Community 5325`, `Community 5326`, `Community 5327`, `Community 5328`, `Community 5330`, `Community 5332`, `Community 5334`, `Community 5335`, `Community 5336`, `Community 5337`, `Community 5339`, `Community 5340`, `Community 5341`, `Community 5342`, `Community 5343`, `Community 5344`, `Community 5345`, `Community 5346`, `Community 5347`, `Community 5348`, `Community 5349`, `Community 5350`, `Community 5351`, `Community 5352`, `Community 5353`, `Community 5354`, `Community 5355`, `Community 5356`, `Community 5357`, `Community 5358`, `Community 5359`, `Community 5364`, `Community 5365`, `Community 5366`, `Community 5367`, `Community 5368`, `Community 5369`, `Community 5372`, `Community 5375`, `Community 5376`, `Community 5377`, `Community 5378`, `Community 5379`, `Community 5380`, `Community 5381`, `Community 5382`, `Community 5383`, `Community 5384`, `Community 5385`, `Community 5387`, `Community 5390`, `Community 5391`, `Community 5392`, `Community 5393`, `Community 5394`, `Community 5395`, `Community 5396`, `Community 5398`, `Community 5399`, `Community 5400`, `Community 5401`, `Community 5402`, `Community 5403`, `Community 5404`, `Community 5407`, `Community 5408`, `Community 5409`, `Community 5410`, `Community 5411`, `Community 5413`, `Community 5415`, `Community 5416`, `Community 5418`, `Community 5419`, `Community 5421`, `Community 5422`, `Community 5423`, `Community 5424`, `Community 5425`, `Community 5426`, `Community 5427`, `Community 5428`, `Community 5430`, `Community 5431`, `Community 5432`, `Community 5433`, `Community 5434`, `Community 5435`, `Community 5436`, `Community 5437`, `Community 5438`, `Community 5439`, `Community 5440`, `Community 5442`, `Community 5443`, `Community 5444`, `Community 5445`, `Community 5446`, `Community 5447`, `Community 5449`, `Community 5452`, `Community 5455`, `Community 5458`, `Community 5459`, `Community 5462`, `Community 5463`, `Community 5465`, `Community 5466`, `Community 5468`, `Community 5469`, `Community 5471`, `Community 5474`, `Community 5475`, `Community 5476`, `Community 5477`, `Community 5481`, `Community 5482`, `Community 5484`, `Community 5485`, `Community 5486`, `Community 5487`, `Community 5488`, `Community 5489`, `Community 5490`, `Community 5492`, `Community 5494`, `Community 5495`, `Community 5496`, `Community 5497`, `Community 5498`, `Community 5499`, `Community 5500`, `Community 5501`, `Community 5505`, `Community 5506`, `Community 5507`, `Community 5509`, `Community 5510`, `Community 5512`, `Community 5514`, `Community 5517`, `Community 5518`, `Community 5519`, `Community 5520`, `Community 5522`, `Community 5523`, `Community 5524`, `Community 5525`, `Community 5527`, `Community 5528`, `Community 5529`, `Community 5530`, `Community 5531`, `Community 5532`, `Community 5533`, `Community 5534`, `Community 5535`, `Community 5536`, `Community 5537`, `Community 5539`, `Community 5542`, `Community 5543`, `Community 5545`, `Community 5547`, `Community 5549`, `Community 5550`, `Community 5551`, `Community 5552`, `Community 5553`, `Community 5554`, `Community 5555`, `Community 5557`, `Community 5559`, `Community 5560`, `Community 5561`, `Community 5562`, `Community 5563`, `Community 5564`, `Community 5565`, `Community 5566`, `Community 5567`, `Community 5569`, `Community 5570`, `Community 5571`, `Community 5572`, `Community 5573`, `Community 5575`, `Community 5576`, `Community 5577`, `Community 5579`, `Community 5580`, `Community 5581`, `Community 5583`, `Community 5584`, `Community 5585`, `Community 5586`, `Community 5587`, `Community 5588`, `Community 5589`, `Community 5591`, `Community 5593`, `Community 5594`, `Community 5599`, `Community 5600`, `Community 5602`, `Community 5603`, `Community 5604`, `Community 5605`, `Community 5607`, `Community 5608`, `Community 5610`, `Community 5611`, `Community 5612`, `Community 5615`, `Community 5616`, `Community 5617`, `Community 5619`, `Community 5620`, `Community 5621`, `Community 5622`, `Community 5623`, `Community 5624`, `Community 5625`, `Community 5626`, `Community 5627`, `Community 5628`, `Community 5631`, `Community 5632`, `Community 5637`, `Community 5639`, `Community 5642`, `Community 5644`, `Community 5645`, `Community 5646`, `Community 3597`, `Community 5648`, `Community 5650`, `Community 5651`, `Community 5652`, `Community 5653`, `Community 5654`, `Community 5655`, `Community 5657`, `Community 5659`, `Community 5661`, `Community 5662`, `Community 5663`, `Community 5664`, `Community 5667`, `Community 5668`, `Community 5669`, `Community 5670`, `Community 5671`, `Community 5672`, `Community 5673`, `Community 5674`, `Community 5675`, `Community 5677`, `Community 5679`, `Community 5680`, `Community 5681`, `Community 5682`, `Community 5683`, `Community 5684`, `Community 5685`, `Community 5686`, `Community 5687`, `Community 5690`, `Community 5692`, `Community 5693`, `Community 5694`, `Community 5697`, `Community 5698`, `Community 5699`, `Community 5702`, `Community 5704`, `Community 5705`, `Community 5707`, `Community 5708`, `Community 5710`, `Community 5712`, `Community 5713`, `Community 5714`, `Community 5717`, `Community 5719`, `Community 5720`, `Community 5721`, `Community 5722`, `Community 5723`, `Community 5726`, `Community 5731`, `Community 5732`, `Community 5733`, `Community 3689`, `Community 5737`, `Community 5740`, `Community 5741`, `Community 5742`, `Community 5745`, `Community 5746`, `Community 3700`, `Community 3702`, `Community 3709`, `Community 5758`, `Community 5759`, `Community 5760`, `Community 5767`, `Community 5768`, `Community 3721`, `Community 3719`, `Community 5771`, `Community 3723`, `Community 5773`, `Community 3728`, `Community 3742`, `Community 3750`, `Community 3753`, `Community 3755`, `Community 3758`, `Community 3760`, `Community 3771`, `Community 3779`, `Community 3785`, `Community 3786`, `Community 3789`, `Community 3791`, `Community 3803`, `Community 3829`, `Community 3842`, `Community 3843`, `Community 3852`, `Community 3949`, `Community 3950`, `Community 3957`, `Community 3962`, `Community 3980`, `Community 3981`, `Community 3985`, `Community 4006`, `Community 4009`, `Community 4010`, `Community 4011`, `Community 4020`, `Community 4023`, `Community 4025`, `Community 4035`, `Community 4036`, `Community 4044`, `Community 4045`, `Community 4046`, `Community 4047`, `Community 4052`, `Community 4058`, `Community 4062`, `Community 4063`, `Community 4072`, `Community 4074`, `Community 4080`, `Community 4090`?**
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
+- **Why does `UIKit` connect `Community 5009` to `Community 5635`, `Community 4229`, `Community 5383`, `Community 5000`, `Community 3976`, `Community 906`, `Community 138`, `Community 5004`, `Community 3978`, `Community 4366`, `Community 271`, `Community 270`, `Community 5522`, `Community 5012`, `Community 3991`, `Community 5149`, `Community 162`, `Community 5630`, `Community 43`, `Community 5292`, `Community 4016`, `Community 4402`, `Community 4156`, `Community 5201`, `Community 5205`, `Community 349`, `Community 4197`, `Community 4204`, `Community 3696`, `Community 4217`, `Community 4222`, `Community 4987`, `Community 4350`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Why does `_GlassProfileTween` connect `Community 736` to `Community 487`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **What connects `Activity`, `FlutterEngine`, `Context` to the rest of the system?**
-  _115883 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _115884 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.00041675349031048136 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
