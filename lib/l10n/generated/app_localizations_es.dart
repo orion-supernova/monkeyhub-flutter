@@ -953,6 +953,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get roomInfoScreenLeaveConfirmButton => 'Salir';
 
   @override
+  String roomLeaveOwnerBody(String name) {
+    return '$name pasará a ser el propietario.';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => 'Elegir a otra persona';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => 'Salir y nombrar propietario';
+
+  @override
+  String get roomLeaveOwnerSearch => 'Buscar miembros';
+
+  @override
+  String get roomLeaveOwnerNoMatch => 'No se encontraron miembros';
+
+  @override
   String get roomInfoScreenDeleteConfirmTitle => '¿Eliminar la sala?';
 
   @override

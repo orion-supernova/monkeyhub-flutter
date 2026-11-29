@@ -722,6 +722,10 @@ settings migration from <code>GlassEngine</code>, Lite skin in <code>LiquidGlass
   as soon as the page scrolls up. The picture is laid out once at a fixed square and only scaled and clipped (no per-frame
   decode, no blur), painted under the bar; the name and handle ride over it in white with a plain gradient scrim. Off for
   people without a photo and for rooms; the tap opens the existing fullscreen viewer.</li>
+  <li><strong>2026-11-30</strong> An owner leaving a group is told who inherits it and can choose someone else
+  (<code>owner_leave_sheet.dart</code>; choosing transfers, then leaves). No random option, and still exactly one owner:
+  admins share the daily work. Cost: <code>roomAdmin:successor</code> is a one-shot query on the owner's Leave tap only,
+  about 5 rows read, no writes, no re-runs, nothing when idle.</li>
 </ul>
 
 <footer>Maintained alongside the code. Update §5, §8 and §9 in the same commit as the change they describe.</footer>

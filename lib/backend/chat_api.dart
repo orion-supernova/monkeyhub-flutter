@@ -978,6 +978,19 @@ class ChatApi {
     return RoomPermissions.fromJson((res as Map).cast<String, dynamic>());
   }
 
+  /// Who would own the group if the caller left now. Null when the caller is
+  /// not the owner or nobody else is in it.
+  Future<String?> roomSuccessor({
+    required String roomId,
+    required String userId,
+  }) async {
+    final res = await _cv.query('roomAdmin:successor', {
+      'roomId': roomId,
+      'userId': userId,
+    });
+    return res as String?;
+  }
+
   /// Promote a member to admin, or demote an admin back to member. One call
   /// for both directions, because the UI is one toggle and the two share every
   /// check — see `roomAdmin.setAdmin`.

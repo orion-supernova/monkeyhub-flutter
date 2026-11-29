@@ -950,6 +950,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String get roomInfoScreenLeaveConfirmButton => 'Lämna';
 
   @override
+  String roomLeaveOwnerBody(String name) {
+    return '$name blir ägare.';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => 'Välj någon annan';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => 'Lämna och utse ägare';
+
+  @override
+  String get roomLeaveOwnerSearch => 'Sök medlemmar';
+
+  @override
+  String get roomLeaveOwnerNoMatch => 'Inga medlemmar hittades';
+
+  @override
   String get roomInfoScreenDeleteConfirmTitle => 'Radera rummet?';
 
   @override

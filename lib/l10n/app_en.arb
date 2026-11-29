@@ -1081,6 +1081,16 @@
   "@roomInfoScreenLeaveConfirmButton": {
     "description": "All-caps confirm button label in the leave-room confirmation dialog."
   },
+  "roomLeaveOwnerBody": "{name} will become the owner.",
+  "@roomLeaveOwnerBody": {"description": "Owner's leave sheet: who inherits the group.", "placeholders": {"name": {"type": "String"}}},
+  "roomLeaveOwnerChoose": "Choose someone else",
+  "@roomLeaveOwnerChoose": {"description": "Owner's leave sheet: pick a different next owner."},
+  "roomLeaveOwnerPickerTitle": "Leave and make owner",
+  "@roomLeaveOwnerPickerTitle": {"description": "Title of the next-owner picker; tapping a name hands over and leaves."},
+  "roomLeaveOwnerSearch": "Search members",
+  "@roomLeaveOwnerSearch": {"description": "Search hint in the next-owner picker."},
+  "roomLeaveOwnerNoMatch": "No members found",
+  "@roomLeaveOwnerNoMatch": {"description": "Next-owner picker with no matching member."},
   "roomInfoScreenDeleteConfirmTitle": "Delete room?",
   "@roomInfoScreenDeleteConfirmTitle": {
     "description": "Title of the confirmation dialog before the room owner deletes the room."

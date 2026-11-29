@@ -900,6 +900,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get roomInfoScreenLeaveConfirmButton => '退出';
 
   @override
+  String roomLeaveOwnerBody(String name) {
+    return '$nameさんがオーナーになります。';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => 'ほかの人を選ぶ';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => 'オーナーを選んで退出';
+
+  @override
+  String get roomLeaveOwnerSearch => 'メンバーを検索';
+
+  @override
+  String get roomLeaveOwnerNoMatch => 'メンバーが見つかりません';
+
+  @override
   String get roomInfoScreenDeleteConfirmTitle => 'ルームを削除しますか?';
 
   @override

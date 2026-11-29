@@ -444,24 +444,57 @@ export async function clearReleasedAvatarRequests(
  * actually still here. It grants nothing either way.
  */
 export async function ensureOwner(ctx: any, roomId: any) {
-  const byRole = (role?: string) =>
-    ctx.db
-      .query("roomMembers")
-      .withIndex("by_room_role", (q: any) =>
-        role === undefined
-          ? q.eq("roomId", roomId)
-          : q.eq("roomId", roomId).eq("role", role),
-      );
-  if (await byRole(ROLE_OWNER).first()) return;
+  if (await rowsByRole(ctx, roomId, ROLE_OWNER).first()) return;
 
-  // `by_room_role` lists a role's rows in the order they were created, which
-  // is the order people joined. With no owner, the first row of the whole room
-  // is a plain member (or a legacy row), the longest-standing one.
-  const heir = (await byRole(ROLE_ADMIN).first()) ?? (await byRole().first());
+  const heir = await findHeir(ctx, roomId);
   if (!heir) return;
   await ctx.db.patch(heir._id, { role: ROLE_OWNER });
   await ctx.db.patch(roomId, { createdBy: heir.userId });
 }
+
+function rowsByRole(ctx: any, roomId: any, role?: string) {
+  return ctx.db
+    .query("roomMembers")
+    .withIndex("by_room_role", (q: any) =>
+      role === undefined
+        ? q.eq("roomId", roomId)
+        : q.eq("roomId", roomId).eq("role", role),
+    );
+}
+
+/**
+ * Who the owner seat goes to, ignoring [leavingId]. One rule for the handover
+ * itself and for the Leave sheet that names the person beforehand.
+ *
+ * `by_room_role` lists a role's rows in the order they were created, which is
+ * the order people joined. With no admin, the first row of the whole room is a
+ * plain member (or a legacy row), the longest-standing one. Two rows are enough
+ * because at most one of them can be the person leaving.
+ */
+async function findHeir(ctx: any, roomId: any, leavingId?: any) {
+  const stays = (m: any) => m.userId !== leavingId;
+  const admins = await rowsByRole(ctx, roomId, ROLE_ADMIN).take(2);
+  return (
+    admins.find(stays) ?? (await rowsByRole(ctx, roomId).take(2)).find(stays) ?? null
+  );
+}
+
+/**
+ * The member who would own the group if the caller left now. Null unless the
+ * caller is the owner of a group with somebody else in it. Asked once, when
+ * the owner taps Leave.
+ */
+export const successor = query({
+  args: { roomId: v.id("rooms"), userId: v.optional(v.id("users")) },
+  returns: v.union(v.id("users"), v.null()),
+  handler: async (ctx, { roomId, userId }) => {
+    if (!userId) return null;
+    const room = await ctx.db.get(roomId);
+    if (!room || !isGroupRoom(room) || room.system) return null;
+    if ((await roleOf(ctx, roomId, userId)) !== ROLE_OWNER) return null;
+    return (await findHeir(ctx, roomId, userId))?.userId ?? null;
+  },
+});
 
 // ─────────────────────────────── mutations ───────────────────────────────
 

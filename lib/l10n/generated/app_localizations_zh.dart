@@ -881,6 +881,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roomInfoScreenLeaveConfirmButton => '离开';
 
   @override
+  String roomLeaveOwnerBody(String name) {
+    return '$name 将成为群主。';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => '选择其他人';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => '指定群主并离开';
+
+  @override
+  String get roomLeaveOwnerSearch => '搜索成员';
+
+  @override
+  String get roomLeaveOwnerNoMatch => '未找到成员';
+
+  @override
   String get roomInfoScreenDeleteConfirmTitle => '删除房间？';
 
   @override

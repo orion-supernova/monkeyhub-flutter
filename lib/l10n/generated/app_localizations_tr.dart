@@ -937,6 +937,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get roomInfoScreenLeaveConfirmButton => 'Ayrıl';
 
   @override
+  String roomLeaveOwnerBody(String name) {
+    return 'Yeni sahip $name olacak.';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => 'Başka birini seç';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => 'Ayrıl ve sahip seç';
+
+  @override
+  String get roomLeaveOwnerSearch => 'Üye ara';
+
+  @override
+  String get roomLeaveOwnerNoMatch => 'Üye bulunamadı';
+
+  @override
   String get roomInfoScreenDeleteConfirmTitle => 'Odayı sil?';
 
   @override

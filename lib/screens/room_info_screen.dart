@@ -37,6 +37,7 @@ import '../widgets/report_sheet.dart';
 import '../widgets/sheet_kit.dart';
 import '../widgets/message_life_picker.dart';
 import '../widgets/mute_room_sheet.dart';
+import '../widgets/owner_leave_sheet.dart';
 import '../widgets/password_field.dart';
 import '../widgets/remote_image.dart';
 import '../widgets/room_invite_friends_sheet.dart';
@@ -888,17 +889,54 @@ class _RoomInfoScreenState extends State<RoomInfoScreen> {
     final r = _room;
     final me = widget.repo.userId;
     if (r == null || me == null) return;
-    final ok = await _confirm(
-      title: AppLocalizations.of(context).roomInfoScreenLeaveConfirmTitle,
-      body: AppLocalizations.of(context).roomInfoScreenLeaveConfirmBody,
-      confirm: AppLocalizations.of(context).roomInfoScreenLeaveConfirmButton,
-    );
-    if (!ok || !mounted) return;
+    // An owner hands the group on by leaving, so say to whom first.
+    ChatUser? heir;
+    if (_isOwner) {
+      try {
+        final id = await widget.api.roomSuccessor(roomId: r.id, userId: me);
+        heir = _members.where((m) => m.id == id).firstOrNull;
+      } catch (_) {
+        // Only the sheet's wording depends on this. The server hands the
+        // group on either way.
+      }
+      if (!mounted) return;
+    }
+    ChatUser? chosen;
+    if (heir == null) {
+      final ok = await _confirm(
+        title: AppLocalizations.of(context).roomInfoScreenLeaveConfirmTitle,
+        body: AppLocalizations.of(context).roomInfoScreenLeaveConfirmBody,
+        confirm: AppLocalizations.of(context).roomInfoScreenLeaveConfirmButton,
+      );
+      if (!ok || !mounted) return;
+    } else {
+      final choice = await showOwnerLeaveSheet(context, heir: heir);
+      if (choice == null || !mounted) return;
+      if (choice == OwnerLeaveChoice.chooseOwner) {
+        chosen = await showNewOwnerPicker(
+          context,
+          api: widget.api,
+          people: [
+            for (final m in _members)
+              if (m.id != me && !m.isSystem) m,
+          ],
+        );
+        // Picking a name is the answer: closing the picker stays in the room.
+        if (chosen == null || !mounted) return;
+      }
+      HapticFeedback.mediumImpact();
+    }
     setState(() {
       _leaving = true;
       _error = null;
     });
     try {
+      if (chosen != null) {
+        await widget.repo.transferRoomOwnership(
+          roomId: r.id,
+          targetUserId: chosen.id,
+        );
+      }
       await widget.api.leaveRoom(roomId: r.id, userId: me);
       if (!mounted) return;
       Navigator.of(context).pop();

@@ -897,6 +897,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roomInfoScreenLeaveConfirmButton => '나가기';
 
   @override
+  String roomLeaveOwnerBody(String name) {
+    return '$name님이 방장이 돼요.';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => '다른 사람 선택';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => '방장 지정하고 나가기';
+
+  @override
+  String get roomLeaveOwnerSearch => '멤버 검색';
+
+  @override
+  String get roomLeaveOwnerNoMatch => '멤버를 찾을 수 없어요';
+
+  @override
   String get roomInfoScreenDeleteConfirmTitle => '방을 삭제하시겠어요?';
 
   @override

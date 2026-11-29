@@ -959,6 +959,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String get roomInfoScreenLeaveConfirmButton => 'Sair';
 
   @override
+  String roomLeaveOwnerBody(String name) {
+    return '$name passa a ser o proprietário.';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => 'Escolher outra pessoa';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => 'Sair e nomear proprietário';
+
+  @override
+  String get roomLeaveOwnerSearch => 'Procurar membros';
+
+  @override
+  String get roomLeaveOwnerNoMatch => 'Nenhum membro encontrado';
+
+  @override
   String get roomInfoScreenDeleteConfirmTitle => 'Eliminar sala?';
 
   @override
@@ -18603,6 +18620,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get roomInfoScreenLeaveConfirmButton => 'Sair';
+
+  @override
+  String roomLeaveOwnerBody(String name) {
+    return '$name vai virar o dono.';
+  }
+
+  @override
+  String get roomLeaveOwnerChoose => 'Escolher outra pessoa';
+
+  @override
+  String get roomLeaveOwnerPickerTitle => 'Sair e escolher o dono';
+
+  @override
+  String get roomLeaveOwnerSearch => 'Buscar membros';
+
+  @override
+  String get roomLeaveOwnerNoMatch => 'Nenhum membro encontrado';
 
   @override
   String get roomInfoScreenDeleteConfirmTitle => 'Excluir sala?';

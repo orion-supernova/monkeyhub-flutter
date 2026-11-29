@@ -1719,6 +1719,36 @@ abstract class AppLocalizations {
   /// **'Leave'**
   String get roomInfoScreenLeaveConfirmButton;
 
+  /// Owner's leave sheet: who inherits the group.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will become the owner.'**
+  String roomLeaveOwnerBody(String name);
+
+  /// Owner's leave sheet: pick a different next owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose someone else'**
+  String get roomLeaveOwnerChoose;
+
+  /// Title of the next-owner picker; tapping a name hands over and leaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave and make owner'**
+  String get roomLeaveOwnerPickerTitle;
+
+  /// Search hint in the next-owner picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Search members'**
+  String get roomLeaveOwnerSearch;
+
+  /// Next-owner picker with no matching member.
+  ///
+  /// In en, this message translates to:
+  /// **'No members found'**
+  String get roomLeaveOwnerNoMatch;
+
   /// Title of the confirmation dialog before the room owner deletes the room.
   ///
   /// In en, this message translates to:
