@@ -32,11 +32,15 @@ import 'banana_wallet.dart';
 /// bananas buy unlocks. [reason] is a line of context from the caller ("Unlock
 /// this fighter to use them in online fights.").
 ///
+/// [onGetBananas] replaces opening the Banana Shop, for a sheet opened from
+/// inside it: the sheet closes and the shop shows its packs.
+///
 /// Design: docs/design/bananas-and-unlocks.html, Screens.
 Future<bool> showUnlockSheet(
   BuildContext context,
   String itemId, {
   String? reason,
+  VoidCallback? onGetBananas,
 }) async {
   final wallet = BananaWallet.instance;
   final userId = wallet.userId;
@@ -55,7 +59,12 @@ Future<bool> showUnlockSheet(
       showClose: true,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
       child: SheetScrollBody(
-        child: _UnlockPanel(userId: userId, itemId: itemId, reason: reason),
+        child: _UnlockPanel(
+          userId: userId,
+          itemId: itemId,
+          reason: reason,
+          onGetBananas: onGetBananas,
+        ),
       ),
     ),
   );
@@ -140,11 +149,13 @@ class _UnlockPanel extends StatefulWidget {
     required this.userId,
     required this.itemId,
     this.reason,
+    this.onGetBananas,
   });
 
   final String userId;
   final String itemId;
   final String? reason;
+  final VoidCallback? onGetBananas;
 
   @override
   State<_UnlockPanel> createState() => _UnlockPanelState();
@@ -268,6 +279,12 @@ class _UnlockPanelState extends State<_UnlockPanel>
   }
 
   Future<void> _getBananas() async {
+    final inShop = widget.onGetBananas;
+    if (inShop != null) {
+      Navigator.of(context).pop(false);
+      inShop();
+      return;
+    }
     await showBananaShop(context);
     if (mounted) unawaited(_wallet.refresh(widget.userId));
   }

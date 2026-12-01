@@ -4789,5 +4789,11 @@
   "requestDeleteConfirmHeadline": "Radera förfrågan?",
   "requestDeleteConfirmBody": "Den försvinner för gott och du kan inte godkänna den senare. De får inte veta och kan skicka en ny.",
   "requestActionFailed": "Det gick inte. Försök igen.",
-  "bananasShopUnlock": "Lås upp"
+  "bananasShopUnlock": "Lås upp",
+  "bananasShopSpend": "Använd dina bananer",
+  "bananasTabFighters": "Kämpar",
+  "bananasTabStages": "Banor",
+  "bananasTabLooks": "Stilar",
+  "bananasTabBundles": "Paket",
+  "bananasShopTryOn": "Prova dem"
 }

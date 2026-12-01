@@ -16789,4 +16789,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => '잠금 해제';
+
+  @override
+  String get bananasShopSpend => '바나나 쓰기';
+
+  @override
+  String get bananasTabFighters => '파이터';
+
+  @override
+  String get bananasTabStages => '스테이지';
+
+  @override
+  String get bananasTabLooks => '룩';
+
+  @override
+  String get bananasTabBundles => '묶음';
+
+  @override
+  String get bananasShopTryOn => '미리 보기';
 }

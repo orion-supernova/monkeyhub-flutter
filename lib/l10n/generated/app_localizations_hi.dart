@@ -17477,4 +17477,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => 'अनलॉक';
+
+  @override
+  String get bananasShopSpend => 'अपने केले खर्च करें';
+
+  @override
+  String get bananasTabFighters => 'फ़ाइटर';
+
+  @override
+  String get bananasTabStages => 'स्टेज';
+
+  @override
+  String get bananasTabLooks => 'लुक';
+
+  @override
+  String get bananasTabBundles => 'बंडल';
+
+  @override
+  String get bananasShopTryOn => 'आज़माकर देखें';
 }

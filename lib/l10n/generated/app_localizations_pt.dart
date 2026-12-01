@@ -17672,6 +17672,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => 'Desbloquear';
+
+  @override
+  String get bananasShopSpend => 'Gasta as tuas bananas';
+
+  @override
+  String get bananasTabFighters => 'Lutadores';
+
+  @override
+  String get bananasTabStages => 'Arenas';
+
+  @override
+  String get bananasTabLooks => 'Visuais';
+
+  @override
+  String get bananasTabBundles => 'Pacotes';
+
+  @override
+  String get bananasShopTryOn => 'Experimentar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -35322,4 +35340,22 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get bananasShopUnlock => 'Desbloquear';
+
+  @override
+  String get bananasShopSpend => 'Gaste suas bananas';
+
+  @override
+  String get bananasTabFighters => 'Lutadores';
+
+  @override
+  String get bananasTabStages => 'Arenas';
+
+  @override
+  String get bananasTabLooks => 'Visuais';
+
+  @override
+  String get bananasTabBundles => 'Pacotes';
+
+  @override
+  String get bananasShopTryOn => 'Experimentar';
 }

@@ -16757,4 +16757,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => '解除';
+
+  @override
+  String get bananasShopSpend => 'バナナを使う';
+
+  @override
+  String get bananasTabFighters => 'ファイター';
+
+  @override
+  String get bananasTabStages => 'ステージ';
+
+  @override
+  String get bananasTabLooks => 'ルック';
+
+  @override
+  String get bananasTabBundles => 'セット';
+
+  @override
+  String get bananasShopTryOn => '試してみる';
 }

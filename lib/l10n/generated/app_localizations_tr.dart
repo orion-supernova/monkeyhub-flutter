@@ -17429,4 +17429,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => 'Aç';
+
+  @override
+  String get bananasShopSpend => 'Muzlarını harca';
+
+  @override
+  String get bananasTabFighters => 'Dövüşçüler';
+
+  @override
+  String get bananasTabStages => 'Sahneler';
+
+  @override
+  String get bananasTabLooks => 'Görünümler';
+
+  @override
+  String get bananasTabBundles => 'Paketler';
+
+  @override
+  String get bananasShopTryOn => 'Dene ve gör';
 }

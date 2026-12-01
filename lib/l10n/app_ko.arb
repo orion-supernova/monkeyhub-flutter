@@ -4789,5 +4789,11 @@
   "requestDeleteConfirmHeadline": "이 요청을 삭제할까요?",
   "requestDeleteConfirmBody": "완전히 삭제되어 나중에 수락할 수 없어요. 상대에게 알리지 않으며 새 요청을 보낼 수 있어요.",
   "requestActionFailed": "잘 안 됐어요. 다시 시도해 주세요.",
-  "bananasShopUnlock": "잠금 해제"
+  "bananasShopUnlock": "잠금 해제",
+  "bananasShopSpend": "바나나 쓰기",
+  "bananasTabFighters": "파이터",
+  "bananasTabStages": "스테이지",
+  "bananasTabLooks": "룩",
+  "bananasTabBundles": "묶음",
+  "bananasShopTryOn": "미리 보기"
 }

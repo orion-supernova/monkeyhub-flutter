@@ -16611,4 +16611,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => '解锁';
+
+  @override
+  String get bananasShopSpend => '使用香蕉';
+
+  @override
+  String get bananasTabFighters => '斗士';
+
+  @override
+  String get bananasTabStages => '舞台';
+
+  @override
+  String get bananasTabLooks => '画风';
+
+  @override
+  String get bananasTabBundles => '套装';
+
+  @override
+  String get bananasShopTryOn => '试用看看';
 }

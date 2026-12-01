@@ -4789,5 +4789,11 @@
   "requestDeleteConfirmHeadline": "Apagar este pedido?",
   "requestDeleteConfirmBody": "Ele some de vez e você não poderá aceitar depois. A pessoa não fica sabendo e pode enviar um novo.",
   "requestActionFailed": "Não deu certo. Tente de novo.",
-  "bananasShopUnlock": "Desbloquear"
+  "bananasShopUnlock": "Desbloquear",
+  "bananasShopSpend": "Gaste suas bananas",
+  "bananasTabFighters": "Lutadores",
+  "bananasTabStages": "Arenas",
+  "bananasTabLooks": "Visuais",
+  "bananasTabBundles": "Pacotes",
+  "bananasShopTryOn": "Experimentar"
 }

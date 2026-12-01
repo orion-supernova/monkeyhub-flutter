@@ -4783,5 +4783,11 @@
   "requestDeleteConfirmHeadline": "Bu istek silinsin mi?",
   "requestDeleteConfirmBody": "Kalıcı olarak silinir, sonradan kabul edemezsin. Karşı tarafa söylenmez ve yeni bir istek gönderebilir.",
   "requestActionFailed": "Olmadı. Tekrar dene.",
-  "bananasShopUnlock": "Aç"
+  "bananasShopUnlock": "Aç",
+  "bananasShopSpend": "Muzlarını harca",
+  "bananasTabFighters": "Dövüşçüler",
+  "bananasTabStages": "Sahneler",
+  "bananasTabLooks": "Görünümler",
+  "bananasTabBundles": "Paketler",
+  "bananasShopTryOn": "Dene ve gör"
 }

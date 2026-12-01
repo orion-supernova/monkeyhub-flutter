@@ -55,7 +55,7 @@ void main() {
 
   /// Mid-screen, clear of the page's top bar.
   Future<void> centre(WidgetTester tester, Finder f) async {
-    Scrollable.ensureVisible(tester.element(f), alignment: .5);
+    Scrollable.ensureVisible(tester.element(f.first), alignment: .5);
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -75,15 +75,34 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
   });
 
-  testWidgets('a picture tries the fighter on', (tester) async {
+  testWidgets('packs come before anything they buy', (tester) async {
     await open(tester);
-    expect(find.text('NYX'), findsOneWidget);
+    final pack = tester.getTopLeft(find.text(r'$0.99')).dy;
+    expect(pack, lessThan(852));
+    expect(pack, lessThan(tester.getTopLeft(find.text('Jungle Fist')).dy));
+  });
+
+  testWidgets('a fighter opens the Jungle Fist page on that fighter', (tester) async {
+    await open(tester);
     await centre(tester, find.text('NYX'));
     await tester.tap(find.text('NYX'));
-    await tester.pump();
-    // The scene's title and the card.
+    for (var i = 0; i < 60; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    // The scene's title and its card.
     expect(find.text('NYX'), findsNWidgets(2));
-    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Unlock \u00B7 \u{1F34C} 90'), findsOneWidget);
+  });
+
+  testWidgets('the Jungle Fist tabs switch what is on the shelf', (tester) async {
+    await open(tester);
+    await centre(tester, find.text('Looks'));
+    await tester.tap(find.text('Looks'));
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.text('Pixel art'), findsOneWidget);
+    expect(find.text('NYX'), findsNothing);
   });
 
   testWidgets('a price arms on the first tap, and disarms by itself', (tester) async {
@@ -114,13 +133,27 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
   });
 
-  testWidgets('a bundle opens its unlock sheet', (tester) async {
+  testWidgets('a bundle opens its sheet, whose Get bananas returns to the packs', (tester) async {
     await open(tester);
+    Future<void> settle() async {
+      for (var i = 0; i < 80; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+    }
+
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -4000));
+    await settle();
     await centre(tester, find.text('Game night'));
     await tester.tap(find.text('Game night'));
-    for (var i = 0; i < 80; i++) {
-      await tester.pump(const Duration(milliseconds: 16));
-    }
+    await settle();
     expect(find.text('Unlock Game night'), findsOneWidget);
+    BananaWallet.instance.balance = 3;
+    BananaWallet.instance.debugApply({'balance': 3});
+    await tester.pump();
+    await tester.tap(find.text('Get bananas'));
+    await settle();
+    expect(find.text('Unlock Game night'), findsNothing);
+    expect(find.byType(BananaShopPage), findsOneWidget);
+    expect(tester.getTopLeft(find.text(r'$0.99')).dy, inInclusiveRange(0, 852));
   });
 }

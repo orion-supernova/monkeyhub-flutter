@@ -4789,5 +4789,11 @@
   "requestDeleteConfirmHeadline": "¿Borrar esta solicitud?",
   "requestDeleteConfirmBody": "Se borra para siempre y no podrás aceptarla después. No se le avisa y puede enviar una nueva.",
   "requestActionFailed": "No funcionó. Inténtalo de nuevo.",
-  "bananasShopUnlock": "Desbloquear"
+  "bananasShopUnlock": "Desbloquear",
+  "bananasShopSpend": "Gasta tus plátanos",
+  "bananasTabFighters": "Luchadores",
+  "bananasTabStages": "Escenarios",
+  "bananasTabLooks": "Estilos",
+  "bananasTabBundles": "Lotes",
+  "bananasShopTryOn": "Pruébalos"
 }

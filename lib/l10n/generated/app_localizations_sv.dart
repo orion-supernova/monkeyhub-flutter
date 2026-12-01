@@ -17547,4 +17547,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => 'Lås upp';
+
+  @override
+  String get bananasShopSpend => 'Använd dina bananer';
+
+  @override
+  String get bananasTabFighters => 'Kämpar';
+
+  @override
+  String get bananasTabStages => 'Banor';
+
+  @override
+  String get bananasTabLooks => 'Stilar';
+
+  @override
+  String get bananasTabBundles => 'Paket';
+
+  @override
+  String get bananasShopTryOn => 'Prova dem';
 }

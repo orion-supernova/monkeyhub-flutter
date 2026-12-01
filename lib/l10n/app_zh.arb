@@ -4789,5 +4789,11 @@
   "requestDeleteConfirmHeadline": "删除此请求？",
   "requestDeleteConfirmBody": "删除后无法恢复，之后也不能再接受。对方不会收到通知，并且可以重新发送。",
   "requestActionFailed": "操作失败，请重试。",
-  "bananasShopUnlock": "解锁"
+  "bananasShopUnlock": "解锁",
+  "bananasShopSpend": "使用香蕉",
+  "bananasTabFighters": "斗士",
+  "bananasTabStages": "舞台",
+  "bananasTabLooks": "画风",
+  "bananasTabBundles": "套装",
+  "bananasShopTryOn": "试用看看"
 }

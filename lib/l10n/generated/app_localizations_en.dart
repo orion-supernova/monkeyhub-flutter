@@ -17501,4 +17501,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => 'Unlock';
+
+  @override
+  String get bananasShopSpend => 'Spend your bananas';
+
+  @override
+  String get bananasTabFighters => 'Fighters';
+
+  @override
+  String get bananasTabStages => 'Stages';
+
+  @override
+  String get bananasTabLooks => 'Looks';
+
+  @override
+  String get bananasTabBundles => 'Bundles';
+
+  @override
+  String get bananasShopTryOn => 'Try them on';
 }

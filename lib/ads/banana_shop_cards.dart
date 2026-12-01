@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator, Cuperti
 import 'package:flutter/material.dart';
 
 import '../chat_games/game_start_sheet.dart' show ChatGameArt;
+import '../fight/core/characters/roster.dart' show roster;
 import '../fight/view/art/art_common.dart' show FightLook;
 import '../fight/view/art/stages/stages.dart' show kFightStages;
 import '../fight/view/fight_character_grid.dart' show fightFamilyOf, fightFamilyTones;
@@ -13,7 +14,6 @@ import '../theme/motion.dart';
 import '../theme/theme_preference.dart';
 import '../theme/theme_scope.dart';
 import '../widgets/spring_press.dart';
-import 'banana_shop.dart' show shopFighterId, shopLook, shopStageId;
 import 'banana_shop_hero.dart' show kBananaGold, kBananaInk;
 import 'banana_store.dart';
 
@@ -66,16 +66,22 @@ class ShopSectionTitle extends StatelessWidget {
 /// A row of cards: sideways on a phone, wrapped where a mouse has no easy way
 /// to scroll sideways.
 class ShopShelf extends StatelessWidget {
-  const ShopShelf({super.key, required this.children, required this.wrap});
+  const ShopShelf({
+    super.key,
+    required this.children,
+    required this.wrap,
+    this.gutter = _gutter,
+  });
 
   final List<Widget> children;
   final bool wrap;
+  final double gutter;
 
   @override
   Widget build(BuildContext context) {
     if (wrap) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: _gutter),
+        padding: EdgeInsets.symmetric(horizontal: gutter),
         child: Wrap(spacing: 12, runSpacing: 16, children: children),
       );
     }
@@ -83,7 +89,7 @@ class ShopShelf extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       physics: const BouncingScrollPhysics(),
       clipBehavior: Clip.none,
-      padding: const EdgeInsets.symmetric(horizontal: _gutter),
+      padding: EdgeInsets.symmetric(horizontal: gutter),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -105,7 +111,7 @@ class ShopItemCard extends StatelessWidget {
     required this.width,
     required this.name,
     required this.art,
-    required this.selected,
+    this.selected = false,
     required this.onPreview,
     required this.pill,
   });
@@ -389,8 +395,7 @@ class ShopBundleArt extends StatelessWidget {
 
 // ── Packs ───────────────────────────────────────────────────────────────────
 
-/// One pack on sale: a pile that grows with what is in it, the count, and the
-/// store's price.
+/// One pack on sale.
 class PackCard extends StatelessWidget {
   const PackCard({
     super.key,
@@ -405,7 +410,7 @@ class PackCard extends StatelessWidget {
   final bool busy;
   final VoidCallback? onTap;
 
-  static String name(AppLocalizations l10n, String id) => switch (id) {
+  String _name(AppLocalizations l10n) => switch (pack.id) {
     'handful' => l10n.bananasPackHandful,
     'basket' => l10n.bananasPackBasket,
     'crate' => l10n.bananasPackCrate,
@@ -417,145 +422,153 @@ class PackCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ThemeScope.of(context);
     final l10n = AppLocalizations.of(context);
-    final count = MaterialLocalizations.of(
-      context,
-    ).formatDecimal(doubled ? pack.bananas * 2 : pack.bananas);
-    final light = theme.isLight;
     return SpringPress(
       onTap: onTap,
-      focusRadius: 24,
-      child: Container(
-        width: 140,
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: light
-                ? const [Color(0xfffff3c4), Color(0xffffe08a)]
-                : const [Color(0xff4a3a10), Color(0xff261d0a)],
-          ),
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              height: 84,
-              child: Center(child: PackIcon(id: pack.id, size: 74)),
+      focusRadius: 18,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.surfaceSunken,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: theme.ink.withValues(alpha: .08)),
             ),
-            const SizedBox(height: 6),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                '\u{1F34C} $count',
-                style: theme.bodyEmph.copyWith(
-                  color: light ? kBananaInk : Colors.white,
-                  fontSize: 21,
-                  fontWeight: FontWeight.w800,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(12, doubled ? 26 : 14, 12, 12),
+              child: SizedBox(
+                width: double.infinity,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    PackIcon(id: pack.id),
+                    const SizedBox(height: 6),
+                    Text(
+                      _name(l10n),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.bodyEmph.copyWith(color: theme.ink),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '\u{1F34C} ${MaterialLocalizations.of(context).formatDecimal(doubled ? pack.bananas * 2 : pack.bananas)}',
+                      textAlign: TextAlign.center,
+                      style: theme.caption.copyWith(color: theme.inkSoft),
+                    ),
+                    const SizedBox(height: 6),
+                    busy
+                        ? const CupertinoActivityIndicator()
+                        : FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              pack.priceString,
+                              style: theme.bodyEmph.copyWith(
+                                color: theme.accent,
+                              ),
+                            ),
+                          ),
+                  ],
                 ),
               ),
             ),
-            Text(
-              name(l10n, pack.id),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.caption.copyWith(
-                color: light ? const Color(0xff6b5212) : const Color(0xffe6cf8c),
-              ),
-            ),
-            if (doubled) ...[
-              const SizedBox(height: 2),
-              FittedBox(
-                fit: BoxFit.scaleDown,
+          ),
+          if (doubled)
+            Positioned(
+              top: -6,
+              right: 8,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: theme.accent,
+                  borderRadius: BorderRadius.circular(99),
+                ),
                 child: Text(
                   l10n.bananasShopRibbon,
                   style: theme.caption.copyWith(
-                    color: light ? const Color(0xff8a4b00) : kBananaGold,
+                    color: theme.accentInk,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
-            ],
-            const SizedBox(height: 10),
-            Container(
-              height: 36,
-              width: double.infinity,
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: BoxDecoration(
-                color: kBananaGold,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: busy
-                  ? const CupertinoActivityIndicator(radius: 8, color: kBananaInk)
-                  : FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        pack.priceString,
-                        style: theme.bodyEmph.copyWith(
-                          color: kBananaInk,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }
 }
 
-/// A pack's picture: a heap of bananas, bigger for a bigger pack.
+/// A pack's picture. The Basket is a composite: three bananas fanned in a
+/// basket, peeking above the rim.
 class PackIcon extends StatelessWidget {
   const PackIcon({super.key, required this.id, this.size = 40});
 
   final String id;
   final double size;
 
-  /// Bananas per row, bottom row first.
-  static List<int> _rows(String id) => switch (id) {
-    'handful' => const [1],
-    'basket' => const [2, 1],
-    'crate' => const [3, 2, 1],
-    'tree' => const [4, 3, 2, 1],
-    _ => const [6, 5, 4, 2, 1],
-  };
-
   @override
   Widget build(BuildContext context) {
-    final rows = _rows(id);
-    final g = size * (id == 'handful' ? .78 : id == 'basket' ? .56 : id == 'crate' ? .46 : id == 'tree' ? .4 : .36);
-    final width = size * 1.45;
-    final stepX = g * .56, stepY = g * .44;
-    final heap = g + stepY * (rows.length - 1);
-    final children = <Widget>[];
-    for (var r = rows.length - 1; r >= 0; r--) {
-      for (var i = 0; i < rows[r]; i++) {
-        final off = i - (rows[r] - 1) / 2;
-        children.add(
-          Positioned(
-            left: width / 2 + off * stepX - g / 2,
-            top: size - (size - heap) / 2 - g - r * stepY,
-            child: Transform.rotate(
-              angle: off * .16 + (r.isEven ? .05 : -.1),
-              child: Text(
-                '\u{1F34C}',
-                textScaler: TextScaler.noScaling,
-                style: TextStyle(fontSize: g, height: 1),
-              ),
-            ),
-          ),
-        );
-      }
-    }
-    return RepaintBoundary(
-      child: SizedBox(
-        width: width,
+    TextStyle style(double f) =>
+        TextStyle(fontSize: size * f, height: 1);
+    Widget glyph(String g, [double f = 1]) => Text(
+      g,
+      textScaler: TextScaler.noScaling,
+      style: style(f),
+    );
+    if (id == 'basket') {
+      return SizedBox(
+        width: size * 1.3,
         height: size,
-        child: Stack(clipBehavior: Clip.none, children: children),
-      ),
+        child: Stack(
+          alignment: Alignment.bottomCenter,
+          clipBehavior: Clip.none,
+          children: [
+            // Bananas first, so the basket's rim hides their lower halves.
+            Positioned(
+              left: size * 0.10,
+              top: size * 0.02,
+              child: Transform.rotate(angle: -0.5, child: glyph('\u{1F34C}', 0.62)),
+            ),
+            Positioned(
+              right: size * 0.10,
+              top: size * 0.02,
+              child: Transform.rotate(angle: 0.5, child: glyph('\u{1F34C}', 0.62)),
+            ),
+            Positioned(
+              top: -size * 0.04,
+              child: glyph('\u{1F34C}', 0.7),
+            ),
+            Positioned(bottom: -size * 0.04, child: glyph('\u{1F9FA}', 0.86)),
+          ],
+        ),
+      );
+    }
+    final g = switch (id) {
+      'handful' => '\u{1F34C}',
+      'crate' => '\u{1F4E6}',
+      'tree' => '\u{1F334}',
+      _ => '\u{1F98D}',
+    };
+    return SizedBox(
+      width: size * 1.3,
+      height: size,
+      child: Center(child: glyph(g, 0.9)),
     );
   }
 }
+
+// ── Catalog ids to what the fight art draws ─────────────────────────────────
+
+int shopFighterId(String itemId) {
+  final i = kFighterKeys.indexOf(itemId.substring('fighter.'.length));
+  return i < 0 || i >= roster.length ? 0 : i;
+}
+
+int shopStageId(String itemId) {
+  final i = kStageKeys.indexOf(itemId.substring('stage.'.length));
+  return i < 0 ? 0 : i;
+}
+
+FightLook shopLook(String itemId) =>
+    itemId == 'look.pixel' ? FightLook.pixel : FightLook.painted;

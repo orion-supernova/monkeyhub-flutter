@@ -20523,5 +20523,29 @@
   "bananasShopUnlock": "Unlock",
   "@bananasShopUnlock": {
     "description": "Banana Shop: a card's price pill after the first tap; a second tap unlocks the item with bananas. Keep it to one short word."
+  },
+  "bananasShopSpend": "Spend your bananas",
+  "@bananasShopSpend": {
+    "description": "Banana Shop: heading over the collections (Jungle Fist, chat games) that bananas unlock."
+  },
+  "bananasTabFighters": "Fighters",
+  "@bananasTabFighters": {
+    "description": "Banana Shop, Jungle Fist section: segmented tab. Short plural."
+  },
+  "bananasTabStages": "Stages",
+  "@bananasTabStages": {
+    "description": "Banana Shop, Jungle Fist section: segmented tab. Short plural."
+  },
+  "bananasTabLooks": "Looks",
+  "@bananasTabLooks": {
+    "description": "Banana Shop, Jungle Fist section: segmented tab for art styles. Short plural."
+  },
+  "bananasTabBundles": "Bundles",
+  "@bananasTabBundles": {
+    "description": "Banana Shop, Jungle Fist section: segmented tab for discounted sets. Short plural."
+  },
+  "bananasShopTryOn": "Try them on",
+  "@bananasShopTryOn": {
+    "description": "Banana Shop, Jungle Fist section: button that opens a live preview page where fighters, stages and looks can be tried before unlocking."
   }
 }

@@ -28860,6 +28860,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlock'**
   String get bananasShopUnlock;
+
+  /// Banana Shop: heading over the collections (Jungle Fist, chat games) that bananas unlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend your bananas'**
+  String get bananasShopSpend;
+
+  /// Banana Shop, Jungle Fist section: segmented tab. Short plural.
+  ///
+  /// In en, this message translates to:
+  /// **'Fighters'**
+  String get bananasTabFighters;
+
+  /// Banana Shop, Jungle Fist section: segmented tab. Short plural.
+  ///
+  /// In en, this message translates to:
+  /// **'Stages'**
+  String get bananasTabStages;
+
+  /// Banana Shop, Jungle Fist section: segmented tab for art styles. Short plural.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks'**
+  String get bananasTabLooks;
+
+  /// Banana Shop, Jungle Fist section: segmented tab for discounted sets. Short plural.
+  ///
+  /// In en, this message translates to:
+  /// **'Bundles'**
+  String get bananasTabBundles;
+
+  /// Banana Shop, Jungle Fist section: button that opens a live preview page where fighters, stages and looks can be tried before unlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Try them on'**
+  String get bananasShopTryOn;
 }
 
 class _AppLocalizationsDelegate

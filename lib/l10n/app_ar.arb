@@ -4789,5 +4789,11 @@
   "requestDeleteConfirmHeadline": "حذف هذا الطلب؟",
   "requestDeleteConfirmBody": "سيُحذف نهائيًا ولن تتمكن من قبوله لاحقًا. لن يُبلَّغ الطرف الآخر ويمكنه إرسال طلب جديد.",
   "requestActionFailed": "لم ينجح ذلك. حاول مرة أخرى.",
-  "bananasShopUnlock": "فتح"
+  "bananasShopUnlock": "فتح",
+  "bananasShopSpend": "أنفق موزك",
+  "bananasTabFighters": "المقاتلون",
+  "bananasTabStages": "الساحات",
+  "bananasTabLooks": "المظاهر",
+  "bananasTabBundles": "الحزم",
+  "bananasShopTryOn": "جرّبها"
 }

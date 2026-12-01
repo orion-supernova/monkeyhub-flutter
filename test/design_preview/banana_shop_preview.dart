@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:monkeyhub/ads/banana_shop.dart';
 import 'package:monkeyhub/ads/banana_store.dart';
 import 'package:monkeyhub/ads/banana_wallet.dart';
+import 'package:monkeyhub/ads/fist_shop_page.dart';
 import 'package:monkeyhub/theme/basic_theme.dart';
 
 import 'preview_kit.dart';
@@ -47,6 +48,7 @@ void main() {
     Locale locale = const Locale('en'),
     double text = 1,
     Size size = kIphone16Pro,
+    Widget page = const BananaShopPage(),
     Future<void> Function()? act,
   }) async {
     final desktop = size.width > 600;
@@ -61,7 +63,7 @@ void main() {
             data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(text)),
             child: DefaultTextStyle.merge(
               style: const TextStyle(fontFamilyFallback: ['PreviewEmoji']),
-              child: const BananaShopPage(),
+              child: page,
             ),
           ),
         ),
@@ -76,7 +78,7 @@ void main() {
         if (act != null) await act();
         if (scroll > 0) {
           await tester.drag(
-            find.byType(SingleChildScrollView).first,
+            find.byType(Scrollable).first,
             Offset(0, -scroll),
           );
         }
@@ -86,24 +88,12 @@ void main() {
   }
 
   testWidgets('dark', (t) => shot(t, 'dark'));
-  testWidgets('dark mid', (t) => shot(t, 'dark_mid', scroll: 560));
+  testWidgets('dark mid', (t) => shot(t, 'dark_mid', scroll: 640));
   testWidgets('dark end', (t) => shot(t, 'dark_end', scroll: 3000));
-  testWidgets('light mid', (t) => shot(t, 'light_mid', light: true, scroll: 560));
-  testWidgets('light top', (t) => shot(t, 'light', light: true));
-  testWidgets('tr big', (t) => shot(t, 'tr_big', locale: const Locale('tr'), text: 1.5, scroll: 500));
+  testWidgets('light', (t) => shot(t, 'light', light: true));
+  testWidgets('light mid', (t) => shot(t, 'light_mid', light: true, scroll: 640));
+  testWidgets('tr big', (t) => shot(t, 'tr_big', locale: const Locale('tr'), text: 1.5));
+  testWidgets('tr big mid', (t) => shot(t, 'tr_big_mid', locale: const Locale('tr'), text: 1.5, scroll: 900));
   testWidgets('desktop', (t) => shot(t, 'desktop', size: const Size(1280, 900)));
-  testWidgets('armed', (t) => shot(t, 'armed', act: () async {
-    await t.tap(find.text('\u{1F34C} 60').first);
-  }));
-  testWidgets('pixel neon', (t) => shot(t, 'pixel', act: () async {
-    for (final n in ['Neon alley', 'Neon Alley', 'Neon', 'Pixel art']) {
-      final f = find.text(n);
-      if (f.evaluate().isEmpty) continue;
-      await t.ensureVisible(f.first);
-      await t.pump(const Duration(milliseconds: 400));
-      await t.tap(f.first);
-      await t.pump(const Duration(seconds: 1));
-      await t.pump(const Duration(seconds: 1));
-    }
-  }));
+  testWidgets('fist', (t) => shot(t, 'fist', page: const FistShopPage(item: 'fighter.kage')));
 }

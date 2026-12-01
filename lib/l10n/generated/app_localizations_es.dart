@@ -17665,4 +17665,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => 'Desbloquear';
+
+  @override
+  String get bananasShopSpend => 'Gasta tus plátanos';
+
+  @override
+  String get bananasTabFighters => 'Luchadores';
+
+  @override
+  String get bananasTabStages => 'Escenarios';
+
+  @override
+  String get bananasTabLooks => 'Estilos';
+
+  @override
+  String get bananasTabBundles => 'Lotes';
+
+  @override
+  String get bananasShopTryOn => 'Pruébalos';
 }

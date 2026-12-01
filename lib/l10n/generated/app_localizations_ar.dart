@@ -17754,4 +17754,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bananasShopUnlock => 'فتح';
+
+  @override
+  String get bananasShopSpend => 'أنفق موزك';
+
+  @override
+  String get bananasTabFighters => 'المقاتلون';
+
+  @override
+  String get bananasTabStages => 'الساحات';
+
+  @override
+  String get bananasTabLooks => 'المظاهر';
+
+  @override
+  String get bananasTabBundles => 'الحزم';
+
+  @override
+  String get bananasShopTryOn => 'جرّبها';
 }
