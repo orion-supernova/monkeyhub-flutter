@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import '../ads/banana_glyph.dart';
 import '../ads/banana_wallet.dart';
 import '../backend/chat_api.dart';
-import '../keyboard/focusable_tap.dart';
+import '../widgets/spring_press.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/theme_scope.dart';
 import '../widgets/action_buttons.dart';
@@ -110,9 +110,8 @@ class _BananaRequestsStripState extends State<BananaRequestsStrip> {
                           ),
                         ),
                       ),
-                      FocusableTap(
+                      SpringPress(
                         onTap: _busy.contains(r.id) ? null : () => _withdraw(r),
-                        radius: 14,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                           child: Text(

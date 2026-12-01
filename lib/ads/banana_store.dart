@@ -53,6 +53,14 @@ class BananaStore {
   @visibleForTesting
   static bool? debugAvailable;
 
+  /// Tests and previews: the packs on sale.
+  @visibleForTesting
+  static List<BananaPack>? debugPacks;
+
+  /// Tests and previews: stands in for the store's purchase.
+  @visibleForTesting
+  static Future<int> Function(BananaPack pack)? debugBuy;
+
   /// Whether the last [buy] ended because the player backed out.
   bool lastCancelled = false;
 
@@ -105,6 +113,8 @@ class BananaStore {
   /// when the store is unavailable or the offering is not set up.
   Future<List<BananaPack>> packs() async {
     if (!available) return const [];
+    final fake = debugPacks;
+    if (fake != null) return fake;
     try {
       await _configuring;
       final offering = (await Purchases.getOfferings()).getOffering(offeringId);
@@ -133,6 +143,8 @@ class BananaStore {
   /// within ~20 s; it may still land, the next refresh shows). Throws on a
   /// store failure.
   Future<int> buy(String userId, BananaPack pack) async {
+    final fake = debugBuy;
+    if (fake != null) return fake(pack);
     final package = pack.package;
     if (package == null) return 0;
     final wallet = BananaWallet.instance;

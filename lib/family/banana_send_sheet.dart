@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../ads/banana_glyph.dart';
-import '../keyboard/focusable_tap.dart';
+import '../widgets/spring_press.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/theme_scope.dart';
 import '../widgets/action_buttons.dart';
@@ -142,29 +142,31 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ThemeScope.of(context);
-    return FocusableTap(
-      onTap: onTap,
+    return Semantics(
       selected: selected,
-      radius: 22,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
-        decoration: BoxDecoration(
-          color: selected
-              ? theme.accent.withValues(alpha: 0.16)
-              : theme.ink.withValues(alpha: 0.07),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: selected ? theme.accent : Colors.transparent,
-            width: 1.5,
+      child: SpringPress(
+        onTap: onTap,
+        focusRadius: 22,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+          decoration: BoxDecoration(
+            color: selected
+                ? theme.accent.withValues(alpha: 0.16)
+                : theme.ink.withValues(alpha: 0.07),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: selected ? theme.accent : Colors.transparent,
+              width: 1.5,
+            ),
           ),
-        ),
-        child: DefaultTextStyle.merge(
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w600,
-            color: selected ? theme.accent : theme.ink,
+          child: DefaultTextStyle.merge(
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w600,
+              color: selected ? theme.accent : theme.ink,
+            ),
+            child: child,
           ),
-          child: child,
         ),
       ),
     );

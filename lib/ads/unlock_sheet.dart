@@ -9,13 +9,13 @@ import '../backend/convex_client.dart';
 import '../chat_games/match_copy.dart' show chatGameName;
 import '../fight/core/characters/roster.dart' show roster;
 import '../games/catalog.dart';
-import '../keyboard/focusable_tap.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/theme_scope.dart';
 import '../widgets/adaptive_sheet.dart';
 import '../widgets/app_toast.dart';
 import '../widgets/sheet_drag.dart' show SheetScrollBody;
 import '../widgets/sheet_kit.dart' show SheetFrame;
+import '../widgets/spring_press.dart';
 import '../widgets/action_buttons.dart' show SheetActionButton;
 import 'banana_shop.dart';
 import 'banana_wallet.dart';
@@ -648,7 +648,7 @@ class _StickerChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ThemeScope.of(context);
-    return FocusableTap(
+    return SpringPress(
       onTap: onTap,
       child: Container(
         width: 48,

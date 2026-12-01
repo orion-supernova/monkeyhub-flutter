@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../games/catalog.dart';
-import '../keyboard/focusable_tap.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../services/link_opener.dart';
 import '../theme/theme_scope.dart';
@@ -15,6 +14,7 @@ import '../widgets/adaptive_sheet.dart';
 import '../widgets/app_toast.dart';
 import '../widgets/sheet_drag.dart' show SheetScrollBody;
 import '../widgets/sheet_kit.dart' show SheetFrame;
+import '../widgets/spring_press.dart';
 import 'banana_sheet.dart' show showBananaWallet;
 import 'banana_store.dart';
 import 'banana_wallet.dart';
@@ -317,8 +317,9 @@ class _LinkRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ThemeScope.of(context);
-    return FocusableTap(
+    return SpringPress(
       onTap: onTap,
+      scale: 0.97,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 9),
         child: Row(
@@ -388,9 +389,9 @@ class _PackCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ThemeScope.of(context);
     final l10n = AppLocalizations.of(context);
-    return FocusableTap(
+    return SpringPress(
       onTap: onTap,
-      radius: 18,
+      focusRadius: 18,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
