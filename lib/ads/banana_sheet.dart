@@ -66,7 +66,13 @@ Future<bool> offerBananas(
 
 /// The wallet on its own, from the bananas pill: the balance, what bananas
 /// get you, and the ways to earn more. Nothing is being bought.
-Future<void> showBananaWallet(BuildContext context, {required String userId}) {
+///
+/// [inShop] leaves out the way to the Banana Shop: it is the page underneath.
+Future<void> showBananaWallet(
+  BuildContext context, {
+  required String userId,
+  bool inShop = false,
+}) {
   final wallet = BananaWallet.instance;
   unawaited(wallet.refresh(userId));
   wallet.watchWarm(userId);
@@ -76,7 +82,9 @@ Future<void> showBananaWallet(BuildContext context, {required String userId}) {
       title: AppLocalizations.of(context).bananaSheetTitle,
       showClose: true,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
-      child: SheetScrollBody(child: _BananaPanel(userId: userId)),
+      child: SheetScrollBody(
+        child: _BananaPanel(userId: userId, inShop: inShop),
+      ),
     ),
   );
 }
@@ -88,9 +96,11 @@ class _BananaPanel extends StatefulWidget {
     this.what,
     this.dayKey,
     this.game,
+    this.inShop = false,
   });
 
   final String userId;
+  final bool inShop;
 
   /// Null: the wallet on its own ([showBananaWallet]).
   final BananaUse? use;
@@ -320,13 +330,15 @@ class _BananaPanelState extends State<_BananaPanel>
             onTap: _busy ? null : _free,
           ),
         ],
-        const SizedBox(height: 10),
-        SheetActionButton(
-          label: l10n.bananasShopGetMore,
-          icon: CupertinoIcons.bag_fill,
-          tonal: true,
-          onTap: () => showBananaShop(context),
-        ),
+        if (!widget.inShop) ...[
+          const SizedBox(height: 10),
+          SheetActionButton(
+            label: l10n.bananasShopGetMore,
+            icon: CupertinoIcons.bag_fill,
+            tonal: true,
+            onTap: () => showBananaShop(context),
+          ),
+        ],
         // A child's open asks ("waiting for a grown-up"), with take-back.
         // Renders nothing when there are none.
         if (w.childAccount) ...[

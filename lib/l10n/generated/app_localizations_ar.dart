@@ -17751,4 +17751,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get requestActionFailed => 'لم ينجح ذلك. حاول مرة أخرى.';
+
+  @override
+  String get bananasShopUnlock => 'فتح';
 }

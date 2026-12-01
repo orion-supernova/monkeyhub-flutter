@@ -28854,6 +28854,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That didn\'t work. Try again.'**
   String get requestActionFailed;
+
+  /// Banana Shop: a card's price pill after the first tap; a second tap unlocks the item with bananas. Keep it to one short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get bananasShopUnlock;
 }
 
 class _AppLocalizationsDelegate

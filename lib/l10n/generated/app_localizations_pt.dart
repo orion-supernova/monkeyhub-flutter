@@ -17669,6 +17669,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get requestActionFailed => 'Não resultou. Tenta outra vez.';
+
+  @override
+  String get bananasShopUnlock => 'Desbloquear';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -35316,4 +35319,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get requestActionFailed => 'Não deu certo. Tente de novo.';
+
+  @override
+  String get bananasShopUnlock => 'Desbloquear';
 }

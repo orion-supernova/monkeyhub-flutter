@@ -17498,4 +17498,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestActionFailed => 'That didn\'t work. Try again.';
+
+  @override
+  String get bananasShopUnlock => 'Unlock';
 }

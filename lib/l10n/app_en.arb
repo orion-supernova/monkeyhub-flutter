@@ -20519,5 +20519,9 @@
   "requestDeleteConfirmBody": "It's gone for good and you can't accept it later. They aren't told, and they can send a new one.",
   "@requestDeleteConfirmBody": {"description": "Confirm sheet body: deleting is permanent, the sender isn't told and may send again."},
   "requestActionFailed": "That didn't work. Try again.",
-  "@requestActionFailed": {"description": "Toast when ignoring, restoring or deleting a request fails."}
+  "@requestActionFailed": {"description": "Toast when ignoring, restoring or deleting a request fails."},
+  "bananasShopUnlock": "Unlock",
+  "@bananasShopUnlock": {
+    "description": "Banana Shop: a card's price pill after the first tap; a second tap unlocks the item with bananas. Keep it to one short word."
+  }
 }

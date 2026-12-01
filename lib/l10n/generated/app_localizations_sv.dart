@@ -17544,4 +17544,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get requestActionFailed => 'Det gick inte. Försök igen.';
+
+  @override
+  String get bananasShopUnlock => 'Lås upp';
 }

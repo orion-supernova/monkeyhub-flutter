@@ -16786,4 +16786,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get requestActionFailed => '잘 안 됐어요. 다시 시도해 주세요.';
+
+  @override
+  String get bananasShopUnlock => '잠금 해제';
 }

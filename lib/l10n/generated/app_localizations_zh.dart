@@ -16608,4 +16608,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get requestActionFailed => '操作失败，请重试。';
+
+  @override
+  String get bananasShopUnlock => '解锁';
 }

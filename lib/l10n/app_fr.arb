@@ -4788,5 +4788,6 @@
   "requestDeleteButton": "Supprimer",
   "requestDeleteConfirmHeadline": "Supprimer cette demande ?",
   "requestDeleteConfirmBody": "Elle disparaît définitivement et tu ne pourras plus l'accepter. La personne n'est pas prévenue et peut en envoyer une nouvelle.",
-  "requestActionFailed": "Ça n'a pas marché. Réessaie."
+  "requestActionFailed": "Ça n'a pas marché. Réessaie.",
+  "bananasShopUnlock": "Débloquer"
 }

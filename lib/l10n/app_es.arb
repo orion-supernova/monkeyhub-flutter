@@ -4788,5 +4788,6 @@
   "requestDeleteButton": "Borrar",
   "requestDeleteConfirmHeadline": "¿Borrar esta solicitud?",
   "requestDeleteConfirmBody": "Se borra para siempre y no podrás aceptarla después. No se le avisa y puede enviar una nueva.",
-  "requestActionFailed": "No funcionó. Inténtalo de nuevo."
+  "requestActionFailed": "No funcionó. Inténtalo de nuevo.",
+  "bananasShopUnlock": "Desbloquear"
 }

@@ -4788,5 +4788,6 @@
   "requestDeleteButton": "हटाएँ",
   "requestDeleteConfirmHeadline": "यह अनुरोध हटाएँ?",
   "requestDeleteConfirmBody": "यह हमेशा के लिए हट जाएगा और बाद में स्वीकार नहीं कर पाएँगे। उन्हें नहीं बताया जाता, और वे नया भेज सकते हैं।",
-  "requestActionFailed": "यह नहीं हुआ। फिर से कोशिश करें।"
+  "requestActionFailed": "यह नहीं हुआ। फिर से कोशिश करें।",
+  "bananasShopUnlock": "अनलॉक"
 }

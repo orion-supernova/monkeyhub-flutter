@@ -17426,4 +17426,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get requestActionFailed => 'Olmadı. Tekrar dene.';
+
+  @override
+  String get bananasShopUnlock => 'Aç';
 }

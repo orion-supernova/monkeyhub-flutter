@@ -4782,5 +4782,6 @@
   "requestDeleteButton": "Sil",
   "requestDeleteConfirmHeadline": "Bu istek silinsin mi?",
   "requestDeleteConfirmBody": "Kalıcı olarak silinir, sonradan kabul edemezsin. Karşı tarafa söylenmez ve yeni bir istek gönderebilir.",
-  "requestActionFailed": "Olmadı. Tekrar dene."
+  "requestActionFailed": "Olmadı. Tekrar dene.",
+  "bananasShopUnlock": "Aç"
 }

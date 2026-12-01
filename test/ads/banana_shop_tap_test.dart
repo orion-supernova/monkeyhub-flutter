@@ -18,6 +18,7 @@ void main() {
     ];
     BananaWallet.instance
       ..userId = 'u'
+      ..loaded = true
       ..balance = 500
       ..owned = {}
       ..prices = {}
@@ -52,6 +53,14 @@ void main() {
     }
   }
 
+  /// Mid-screen, clear of the page's top bar.
+  Future<void> centre(WidgetTester tester, Finder f) async {
+    Scrollable.ensureVisible(tester.element(f), alignment: .5);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+  }
+
   testWidgets('tapping a pack buys it', (tester) async {
     await open(tester);
     final bought = <String>[];
@@ -59,19 +68,59 @@ void main() {
       bought.add(p.id);
       return 80;
     };
+    await centre(tester, find.text(r'$0.99'));
     await tester.tap(find.text(r'$0.99'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(bought, ['handful']);
     await tester.pump(const Duration(seconds: 10));
   });
 
-  testWidgets('tapping an item opens its unlock sheet', (tester) async {
+  testWidgets('a picture tries the fighter on', (tester) async {
     await open(tester);
-    await tester.ensureVisible(find.text('MOJO'));
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('MOJO'));
+    expect(find.text('NYX'), findsOneWidget);
+    await centre(tester, find.text('NYX'));
+    await tester.tap(find.text('NYX'));
     await tester.pump();
+    // The scene's title and the card.
+    expect(find.text('NYX'), findsNWidgets(2));
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('a price arms on the first tap, and disarms by itself', (tester) async {
+    await open(tester);
+    final price = find.descendant(
+      of: find.byKey(const ValueKey('shop_fighter.mojo')),
+      matching: find.text('\u{1F34C} 60'),
+    );
+    await centre(tester, price);
+    await tester.tap(price);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Unlock'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('Unlock'), findsNothing);
+  });
+
+  testWidgets('a price the wallet cannot cover never arms', (tester) async {
+    BananaWallet.instance.balance = 3;
+    await open(tester);
+    final price = find.descendant(
+      of: find.byKey(const ValueKey('shop_fighter.mojo')),
+      matching: find.text('\u{1F34C} 60'),
+    );
+    await centre(tester, price);
+    await tester.tap(price);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Unlock MOJO'), findsOneWidget);
+    expect(find.text('Unlock'), findsNothing);
+    await tester.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('a bundle opens its unlock sheet', (tester) async {
+    await open(tester);
+    await centre(tester, find.text('Game night'));
+    await tester.tap(find.text('Game night'));
+    for (var i = 0; i < 80; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.text('Unlock Game night'), findsOneWidget);
   });
 }

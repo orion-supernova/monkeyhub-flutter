@@ -18,6 +18,7 @@ import '../widgets/sheet_kit.dart' show SheetFrame;
 import '../widgets/spring_press.dart';
 import '../widgets/action_buttons.dart' show SheetActionButton;
 import 'banana_shop.dart';
+import 'banana_shop_cards.dart' show ShopItemArt;
 import 'banana_wallet.dart';
 
 /// Opens the unlock sheet for catalog item [itemId] (`fighter.golem`,
@@ -99,32 +100,6 @@ String unlockItemName(AppLocalizations l10n, String id) {
       };
   }
   return id;
-}
-
-/// A glyph for [id], for the preview tile and the shop rows.
-String unlockItemEmoji(String id) {
-  final item = catalogItem(id);
-  switch (item?.kind) {
-    case CatalogKind.fighter:
-      return item!.price >= 90 ? '\u{1F409}' : '\u{1F43E}';
-    case CatalogKind.stage:
-      return '\u{1F3DE}\u{FE0F}';
-    case CatalogKind.look:
-      return '\u{1F3A8}';
-    case CatalogKind.game:
-      return switch (id) {
-        'game.checkers' => '\u{1F534}',
-        'game.reversi' => '\u{26AB}',
-        'game.chess' => '\u{265F}\u{FE0F}',
-        'game.imposter' => '\u{1F575}\u{FE0F}',
-        'game.liarsdice' => '\u{1F3B2}',
-        _ => '\u{1F3C1}',
-      };
-    case CatalogKind.bundle:
-      return '\u{1F381}';
-    case null:
-      return '\u{1F34C}';
-  }
 }
 
 /// Whether the free first pick may be spent on [itemId].
@@ -497,27 +472,25 @@ class _Preview extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ThemeScope.of(context);
     return SizedBox(
-      height: 96,
+      height: 124,
       child: Stack(
         alignment: Alignment.center,
         clipBehavior: Clip.none,
         children: [
           SizedBox(
-            width: 84,
-            height: 84,
+            // A game's board is square; everything else is a wide picture.
+            width: catalogItem(itemId)?.kind == CatalogKind.game ? 112 : 152,
+            height: 112,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: theme.accentSoft,
+                Positioned.fill(
+                  child: ClipRRect(
                     borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Text(
-                    unlockItemEmoji(itemId),
-                    textScaler: TextScaler.noScaling,
-                    style: const TextStyle(fontSize: 44, height: 1),
+                    child: ColoredBox(
+                      color: theme.surfaceSunken,
+                      child: RepaintBoundary(child: ShopItemArt(id: itemId)),
+                    ),
                   ),
                 ),
                 Positioned(
@@ -533,7 +506,7 @@ class _Preview extends StatelessWidget {
               child: IgnorePointer(
                 child: AnimatedBuilder(
                   animation: burst,
-                  builder: (context, _) => _BananaBurst(t: burst.value),
+                  builder: (context, _) => BananaBurst(t: burst.value),
                 ),
               ),
             ),
@@ -574,8 +547,8 @@ class _LockBadge extends StatelessWidget {
 }
 
 /// Eight bananas thrown up and out from the tile, falling away as they fade.
-class _BananaBurst extends StatelessWidget {
-  const _BananaBurst({required this.t});
+class BananaBurst extends StatelessWidget {
+  const BananaBurst({super.key, required this.t});
   final double t;
 
   @override

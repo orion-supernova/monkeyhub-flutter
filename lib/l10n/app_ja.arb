@@ -4788,5 +4788,6 @@
   "requestDeleteButton": "削除",
   "requestDeleteConfirmHeadline": "このリクエストを削除しますか？",
   "requestDeleteConfirmBody": "完全に削除され、あとから承認できなくなります。相手には通知されず、新しく送ることができます。",
-  "requestActionFailed": "うまくいきませんでした。もう一度お試しください。"
+  "requestActionFailed": "うまくいきませんでした。もう一度お試しください。",
+  "bananasShopUnlock": "解除"
 }

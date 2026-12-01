@@ -1,76 +1,129 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator, CupertinoIcons;
+import 'package:flutter/cupertino.dart' show CupertinoActivityIndicator;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../fight/core/characters/roster.dart' show roster;
+import '../fight/view/art/art_common.dart' show FightLook;
 import '../games/catalog.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../services/link_opener.dart';
+import '../theme/motion.dart';
 import '../theme/theme_scope.dart';
 import '../update/update_destination.dart' show kDownloadPageUrl;
 import '../widgets/action_buttons.dart' show SheetActionButton;
-import '../widgets/adaptive_sheet.dart';
 import '../widgets/app_toast.dart';
-import '../widgets/sheet_drag.dart' show SheetScrollBody;
-import '../widgets/sheet_kit.dart' show SheetFrame;
-import '../widgets/spring_press.dart';
+import '../widgets/glass_buttons.dart';
+import '../widgets/liquid_glass.dart' show GlassTone;
+import '../widgets/ios_kit.dart' show GroupedRow, GroupedSection;
+import 'banana_glyph.dart';
 import 'banana_sheet.dart' show showBananaWallet;
+import 'banana_shop_cards.dart';
+import 'banana_shop_hero.dart';
 import 'banana_store.dart';
 import 'banana_wallet.dart';
 import 'unlock_sheet.dart';
 
-/// The Banana Shop: packs of bananas for sale (where the platform has a
-/// store and the account is not a child's), the other ways to earn them, and
-/// everything that bananas unlock, each row opening [showUnlockSheet].
+/// The Banana Shop, a full page. The top is a live Jungle Fist scene: tapping
+/// a fighter, stage or look card tries it on there. Every card carries its
+/// price and is bought in place: the first tap on a price turns it into
+/// "Unlock", the second spends. Packs sit under the fighters, with the free
+/// ways to earn.
+///
+/// A page, not a sheet, so the sheets it opens (the wallet, a game's or
+/// bundle's unlock sheet) never stack on one.
 ///
 /// Design: docs/design/bananas-and-unlocks.html, Screens.
 Future<void> showBananaShop(BuildContext context) {
   final wallet = BananaWallet.instance;
   final userId = wallet.userId;
   if (userId != null) unawaited(wallet.refresh(userId));
-  final l10n = AppLocalizations.of(context);
-  return showAdaptiveSheet<void>(
-    context,
-    builder: (_) => SheetFrame(
-      title: l10n.bananasShopTitle,
-      showClose: true,
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
-      // The unlock list runs well past one screen: it scrolls, and a pull
-      // from the top still drags the sheet closed.
-      child: const SheetScrollBody(child: _ShopPanel()),
-    ),
+  return Navigator.of(context).push(
+    MaterialPageRoute<void>(builder: (_) => const BananaShopPage()),
   );
 }
 
-class _ShopPanel extends StatefulWidget {
-  const _ShopPanel();
+class BananaShopPage extends StatefulWidget {
+  const BananaShopPage({super.key});
 
   @override
-  State<_ShopPanel> createState() => _ShopPanelState();
+  State<BananaShopPage> createState() => _BananaShopPageState();
 }
 
-class _ShopPanelState extends State<_ShopPanel> {
+class _BananaShopPageState extends State<BananaShopPage>
+    with SingleTickerProviderStateMixin {
   final _wallet = BananaWallet.instance;
   final _store = BananaStore.instance;
+  final _scroll = ScrollController();
+  final _packsKey = GlobalKey();
+  late final AnimationController _burst = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+
   List<BananaPack>? _packs;
-  String? _buying;
+  String? _buyingPack;
+
+  /// The item being unlocked, and the price pill waiting for its second tap.
+  String? _unlocking;
+  String? _armed;
+  Timer? _disarm;
+
+  // What the scene shows.
+  late int _fighter;
+  int _stage = 1;
+  FightLook _look = FightLook.cartoon;
+
+  /// The item the scene's button is about: the last thing tried on.
+  late String _focus;
+
+  /// Bumped by an unlock: the fighter throws a punch.
+  bool _cheer = false;
+  late int _shownBalance = _wallet.balance;
+  int _pops = 0;
+
+  /// The scene has scrolled away: the bar is over the page, not a picture.
+  bool _past = false;
+  double _heroHeight = 0;
+
+  void _scrolled() {
+    final past = _scroll.offset > _heroHeight * .45 + 60;
+    if (past != _past) setState(() => _past = past);
+  }
 
   @override
   void initState() {
     super.initState();
+    _scroll.addListener(_scrolled);
     _wallet.addListener(_changed);
     if (_store.available) unawaited(_loadPacks());
+    final fighters = [
+      for (final i in kCatalog)
+        if (i.kind == CatalogKind.fighter) i.id,
+    ];
+    _focus = fighters.firstWhere(
+      (id) => !_wallet.ownsItem(id),
+      orElse: () => fighters.first,
+    );
+    _fighter = shopFighterId(_focus);
   }
 
   @override
   void dispose() {
     _wallet.removeListener(_changed);
+    _disarm?.cancel();
+    _burst.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
   void _changed() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {
+      if (_wallet.balance > _shownBalance) _pops++;
+      _shownBalance = _wallet.balance;
+    });
   }
 
   Future<void> _loadPacks() async {
@@ -78,12 +131,14 @@ class _ShopPanelState extends State<_ShopPanel> {
     if (mounted) setState(() => _packs = packs);
   }
 
-  Future<void> _buy(BananaPack pack) async {
+  // ── Buying ────────────────────────────────────────────────────────────────
+
+  Future<void> _buyPack(BananaPack pack) async {
     final userId = _wallet.userId;
-    if (userId == null || _buying != null) return;
+    if (userId == null || _buyingPack != null) return;
     final l10n = AppLocalizations.of(context);
     final toast = AppToast.of(context);
-    setState(() => _buying = pack.id);
+    setState(() => _buyingPack = pack.id);
     try {
       final gained = await _store.buy(userId, pack);
       if (!mounted) return;
@@ -96,430 +151,454 @@ class _ShopPanelState extends State<_ShopPanel> {
     } catch (_) {
       toast.show(l10n.bananasShopFailed);
     }
-    if (mounted) setState(() => _buying = null);
+    if (mounted) setState(() => _buyingPack = null);
   }
+
+  bool _free(String id) => _wallet.firstPickReady && firstPickEligible(id);
+
+  /// A price pill: the first tap arms it, the second buys. Nothing arms that
+  /// cannot be bought: a child asks, and a short wallet goes to the packs.
+  void _tapPrice(String id) {
+    if (_unlocking != null) return;
+    if (_armed == id) {
+      unawaited(_unlock(id));
+      return;
+    }
+    if (_wallet.childAccount) {
+      unawaited(showUnlockSheet(context, id));
+      return;
+    }
+    if (_wallet.loaded && !_free(id) && _wallet.balance < _wallet.priceOf(id)) {
+      _short(id);
+      return;
+    }
+    HapticFeedback.selectionClick();
+    _preview(id, scroll: false);
+    setState(() => _armed = id);
+    _disarm?.cancel();
+    _disarm = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => _armed = null);
+    });
+  }
+
+  void _short(String id) {
+    final l10n = AppLocalizations.of(context);
+    AppToast.of(context).show(
+      l10n.bananasSheetShort(_wallet.priceOf(id) - _wallet.balance),
+    );
+    _toPacks();
+  }
+
+  void _toPacks() {
+    final target = _packsKey.currentContext;
+    if (target == null) return;
+    Scrollable.ensureVisible(
+      target,
+      alignment: 0.22,
+      duration: MotionScope.of(context).d(const Duration(milliseconds: 420)),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  Future<void> _unlock(String id) async {
+    final userId = _wallet.userId;
+    if (userId == null || _unlocking != null) return;
+    final l10n = AppLocalizations.of(context);
+    final toast = AppToast.of(context);
+    final calm = MotionScope.of(context).calm;
+    _disarm?.cancel();
+    setState(() {
+      _armed = null;
+      _unlocking = id;
+    });
+    try {
+      if (!_wallet.loaded) await _wallet.refresh(userId);
+      await _wallet.unlock(userId, id, firstPick: _free(id));
+      if (!mounted) return;
+      HapticFeedback.heavyImpact();
+      toast.show(l10n.bananasSheetUnlocked(unlockItemName(l10n, id)));
+      setState(() => _cheer = true);
+      if (!calm) unawaited(_burst.forward(from: 0));
+      Timer(const Duration(milliseconds: 1400), () {
+        if (mounted) setState(() => _cheer = false);
+      });
+    } catch (e) {
+      if (!mounted) return;
+      switch (unlockErrorCode(e)) {
+        case 'OWNED':
+          unawaited(_wallet.refresh(userId));
+        case 'NO_BANANAS':
+          await _wallet.refresh(userId);
+          if (mounted) _short(id);
+        default:
+          toast.show(l10n.bananasSheetFailed);
+      }
+    }
+    if (mounted) setState(() => _unlocking = null);
+  }
+
+  // ── Trying on ─────────────────────────────────────────────────────────────
+
+  /// A card's picture: the scene puts it on. Games and bundles have nothing
+  /// to put on, so they open their sheet.
+  void _preview(String id, {bool scroll = true}) {
+    final kind = catalogItem(id)?.kind;
+    if (kind == CatalogKind.game || kind == CatalogKind.bundle) {
+      if (scroll) unawaited(showUnlockSheet(context, id));
+      return;
+    }
+    setState(() {
+      _focus = id;
+      _armed = null;
+      switch (kind) {
+        case CatalogKind.fighter:
+          _fighter = shopFighterId(id);
+        case CatalogKind.stage:
+          _stage = shopStageId(id);
+        case CatalogKind.look:
+          _look = shopLook(id);
+        default:
+      }
+    });
+    if (!scroll) return;
+    HapticFeedback.selectionClick();
+    if (_scroll.hasClients && _scroll.offset > 60) {
+      _scroll.animateTo(
+        0,
+        duration: MotionScope.of(context).d(const Duration(milliseconds: 460)),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  // ── Build ─────────────────────────────────────────────────────────────────
+
+  static const double _gutter = 20;
 
   @override
   Widget build(BuildContext context) {
     final theme = ThemeScope.of(context);
     final l10n = AppLocalizations.of(context);
-    final w = _wallet;
-    return Material(
-      type: MaterialType.transparency,
-      child: DefaultTextStyle.merge(
+    final media = MediaQuery.of(context);
+    return Scaffold(
+      backgroundColor: theme.background,
+      body: DefaultTextStyle.merge(
         style: theme.body,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: 4),
-            Text(
-              l10n.bananaBalance(w.balance),
-              textAlign: TextAlign.center,
-              style: theme.displaySmall.copyWith(color: theme.ink),
-            ),
-            const SizedBox(height: 18),
-            _SectionLabel(l10n.bananasShopPacks),
-            ..._packSection(context),
-            const SizedBox(height: 20),
-            _SectionLabel(l10n.bananasShopEarn),
-            _LinkRow(
-              glyph: '\u{1F34C}',
-              title: l10n.bananasShopEarnRow,
-              onTap: () {
-                final id = w.userId;
-                if (id != null) showBananaWallet(context, userId: id);
-              },
-            ),
-            const SizedBox(height: 20),
-            _SectionLabel(l10n.bananasShopUnlocks),
-            ..._unlocks(context),
-          ],
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final side = ((box.maxWidth - 920) / 2).clamp(0.0, double.infinity);
+            final heroHeight =
+                (box.maxHeight * 0.52).clamp(340.0, 480.0) + media.padding.top;
+            _heroHeight = heroHeight;
+            final wide = box.maxWidth >= 700;
+            final tone = _past ? GlassTone.app : GlassTone.media;
+            return Stack(
+              children: [
+                SingleChildScrollView(
+                  controller: _scroll,
+                  padding: EdgeInsets.only(bottom: 32 + media.padding.bottom),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(height: heroHeight, child: _hero(context)),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: side),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: _sections(context, wide),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // Past the scene, cards dissolve under the bar instead of
+                // sliding raw behind the glass.
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: media.padding.top + 72,
+                  child: IgnorePointer(
+                    child: AnimatedBuilder(
+                      animation: _scroll,
+                      builder: (context, child) {
+                        final past = _scroll.hasClients
+                            ? (_scroll.offset - heroHeight * .45) / 90
+                            : 0.0;
+                        return Opacity(
+                          opacity: past.clamp(0.0, 1.0),
+                          child: child,
+                        );
+                      },
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              theme.background,
+                              theme.background.withValues(alpha: .92),
+                              theme.background.withValues(alpha: 0),
+                            ],
+                            stops: const [0, .7, 1],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: media.padding.top + 4,
+                  left: 16,
+                  right: 16,
+                  child: Row(
+                    children: [
+                      GlassBackButton(tone: tone),
+                      const Spacer(),
+                      GlassPillButton(
+                        tone: tone,
+                        label: '${_wallet.balance}',
+                        semanticLabel: l10n.bananaBalance(_wallet.balance),
+                        glyph: BananaGlyph(size: 20, popKey: _pops),
+                        onTap: _toPacks,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  List<Widget> _packSection(BuildContext context) {
+  Widget _hero(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final id = _focus;
+    final owned = _wallet.ownsItem(id);
+    final price = _wallet.priceOf(id);
+    final child = _wallet.childAccount;
+    final free = !child && _free(id);
+    final short = !child && !free && _wallet.balance < price;
+    return ShopHero(
+      fighter: _fighter,
+      stage: _stage,
+      look: _look,
+      cheer: _cheer,
+      burst: _burst,
+      title: unlockItemName(l10n, id),
+      subtitle: owned
+          ? null
+          : free
+          ? l10n.bananasSheetFirstPickNote
+          : short
+          ? l10n.bananasSheetShort(price - _wallet.balance)
+          : l10n.bananasSheetForever,
+      button: ShopHeroButton(
+        label: owned
+            ? l10n.bananasShopOwned
+            : child
+            ? l10n.bananasAskButton
+            : free
+            ? l10n.bananasSheetFirstPick
+            : short
+            ? l10n.bananasSheetGetBananas
+            : l10n.bananasUnlockFor(price),
+        owned: owned,
+        busy: _unlocking == id,
+        onTap: owned || _unlocking != null
+            ? null
+            : child
+            ? () => unawaited(showUnlockSheet(context, id))
+            : short
+            ? _toPacks
+            : () => unawaited(_unlock(id)),
+      ),
+    );
+  }
+
+  List<Widget> _sections(BuildContext context, bool wide) {
+    final l10n = AppLocalizations.of(context);
+    Widget shelf(
+      String title,
+      CatalogKind kind,
+      double width,
+      Widget Function(String id) art,
+    ) {
+      final ids = [
+        for (final i in kCatalog)
+          if (i.kind == kind) i.id,
+      ];
+      return Padding(
+        padding: const EdgeInsets.only(top: 26),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ShopSectionTitle(
+              title,
+              trailing: l10n.bananasShopOwnedCount(
+                ids.where(_wallet.ownsItem).length,
+                ids.length,
+              ),
+            ),
+            ShopShelf(
+              wrap: wide,
+              children: [
+                for (final id in ids)
+                  ShopItemCard(
+                    key: ValueKey('shop_$id'),
+                    width: width,
+                    name: unlockItemName(l10n, id),
+                    selected: id == _focus,
+                    art: art(id),
+                    onPreview: () => _preview(id),
+                    pill: PricePill(
+                      state: _wallet.ownsItem(id)
+                          ? PriceState.owned
+                          : _unlocking == id
+                          ? PriceState.busy
+                          : _armed == id
+                          ? PriceState.armed
+                          : !_wallet.childAccount && _free(id)
+                          ? PriceState.free
+                          : PriceState.price,
+                      price: _wallet.priceOf(id),
+                      onTap: () => _tapPrice(id),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
+    return [
+      shelf(
+        l10n.bananasGroupFighters,
+        CatalogKind.fighter,
+        112,
+        (id) => ShopFighterArt(id: shopFighterId(id), look: _look),
+      ),
+      Padding(
+        key: _packsKey,
+        padding: const EdgeInsets.only(top: 26),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ShopSectionTitle(
+              l10n.bananasShopPacks,
+              trailing: _packs?.isNotEmpty == true && _wallet.firstPackBonus
+                  ? l10n.bananasShopFirstDouble
+                  : null,
+              accent: true,
+            ),
+            ..._packSection(context, wide),
+            const SizedBox(height: 14),
+            GroupedSection(
+              margin: const EdgeInsets.symmetric(horizontal: _gutter),
+              children: [
+                GroupedRow(
+                  title: l10n.bananasShopEarn,
+                  subtitle: l10n.bananasShopEarnRow,
+                  onTap: () {
+                    final id = _wallet.userId;
+                    if (id != null) {
+                      showBananaWallet(context, userId: id, inShop: true);
+                    }
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      shelf(
+        l10n.bananasGroupStages,
+        CatalogKind.stage,
+        176,
+        (id) => ShopStageArt(id: shopStageId(id), look: _look),
+      ),
+      shelf(
+        l10n.bananasGroupLooks,
+        CatalogKind.look,
+        160,
+        (id) => ShopLookArt(look: shopLook(id), fighter: _fighter),
+      ),
+      shelf(
+        l10n.bananasGroupGames,
+        CatalogKind.game,
+        132,
+        (id) => ShopGameArt(game: id.substring('game.'.length)),
+      ),
+      shelf(
+        l10n.bananasGroupBundles,
+        CatalogKind.bundle,
+        176,
+        (id) => ShopBundleArt(id: id),
+      ),
+    ];
+  }
+
+  List<Widget> _packSection(BuildContext context, bool wide) {
     final theme = ThemeScope.of(context);
     final l10n = AppLocalizations.of(context);
-    if (_wallet.childAccount) {
-      return [_Note(l10n.bananasShopChild)];
-    }
+    Widget note(String text) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: _gutter),
+      child: Text(text, style: theme.body.copyWith(color: theme.inkSoft)),
+    );
+    if (_wallet.childAccount) return [note(l10n.bananasShopChild)];
     if (!_store.available) {
       return [
-        _Note(l10n.bananasShopAppOnly),
-        const SizedBox(height: 10),
-        SheetActionButton(
-          label: l10n.appOnlyGetApp,
-          tonal: true,
-          onTap: () => LinkOpener.openExternal(kDownloadPageUrl),
+        note(l10n.bananasShopAppOnly),
+        const SizedBox(height: 12),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _gutter),
+          child: SheetActionButton(
+            label: l10n.appOnlyGetApp,
+            tonal: true,
+            onTap: () => LinkOpener.openExternal(kDownloadPageUrl),
+          ),
         ),
       ];
     }
     final packs = _packs;
     if (packs == null) {
-      return [
-        const SizedBox(height: 24),
-        const Center(child: CupertinoActivityIndicator()),
-        const SizedBox(height: 24),
+      return const [
+        SizedBox(height: 180, child: Center(child: CupertinoActivityIndicator())),
       ];
     }
-    if (packs.isEmpty) return [_Note(l10n.bananasShopNoPacks)];
+    if (packs.isEmpty) return [note(l10n.bananasShopNoPacks)];
     return [
-      for (var i = 0; i < packs.length; i += 2) ...[
-        if (i > 0) const SizedBox(height: 10),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _PackCard(
-                  pack: packs[i],
-                  doubled: _wallet.firstPackBonus,
-                  busy: _buying == packs[i].id,
-                  onTap: _buying == null ? () => _buy(packs[i]) : null,
-                ),
-              ),
-              const SizedBox(width: 10),
-              if (i + 1 < packs.length)
-                Expanded(
-                  child: _PackCard(
-                    pack: packs[i + 1],
-                    doubled: _wallet.firstPackBonus,
-                    busy: _buying == packs[i + 1].id,
-                    onTap: _buying == null ? () => _buy(packs[i + 1]) : null,
-                  ),
-                )
-              else
-                const Spacer(),
-            ],
-          ),
-        ),
-      ],
-      if (_wallet.firstPackBonus) ...[
-        const SizedBox(height: 8),
-        Text(
-          l10n.bananasShopFirstDouble,
-          textAlign: TextAlign.center,
-          style: theme.caption.copyWith(color: theme.accent),
-        ),
-      ],
-    ];
-  }
-
-  List<Widget> _unlocks(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final groups = <(String, CatalogKind)>[
-      (l10n.bananasGroupFighters, CatalogKind.fighter),
-      (l10n.bananasGroupStages, CatalogKind.stage),
-      (l10n.bananasGroupLooks, CatalogKind.look),
-      (l10n.bananasGroupGames, CatalogKind.game),
-      (l10n.bananasGroupBundles, CatalogKind.bundle),
-    ];
-    final out = <Widget>[];
-    for (final (title, kind) in groups) {
-      final items = [
-        for (final i in kCatalog)
-          if (i.kind == kind) i,
-      ];
-      final owned = items.where((i) => _wallet.ownsItem(i.id)).length;
-      out.add(
-        Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 4),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: ThemeScope.of(context).bodyEmph.copyWith(
-                    color: ThemeScope.of(context).ink,
-                  ),
-                ),
-              ),
-              Text(
-                l10n.bananasShopOwnedCount(owned, items.length),
-                style: ThemeScope.of(context).caption.copyWith(
-                  color: ThemeScope.of(context).inkMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-      for (final i in items) {
-        final has = _wallet.ownsItem(i.id);
-        out.add(
-          _LinkRow(
-            glyph: unlockItemEmoji(i.id),
-            title: unlockItemName(l10n, i.id),
-            trailing: has
-                ? l10n.bananasShopOwned
-                : '\u{1F34C} ${_wallet.priceOf(i.id)}',
-            muted: has,
-            onTap: () => showUnlockSheet(context, i.id),
-          ),
-        );
-      }
-    }
-    return out;
-  }
-}
-
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ThemeScope.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Text(
-        text,
-        style: theme.label.copyWith(color: theme.inkMuted),
-      ),
-    );
-  }
-}
-
-class _Note extends StatelessWidget {
-  const _Note(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ThemeScope.of(context);
-    return Text(
-      text,
-      textAlign: TextAlign.center,
-      style: theme.caption.copyWith(color: theme.inkMuted),
-    );
-  }
-}
-
-/// A tappable row: glyph, title, optional trailing price or state.
-class _LinkRow extends StatelessWidget {
-  const _LinkRow({
-    required this.glyph,
-    required this.title,
-    required this.onTap,
-    this.trailing,
-    this.muted = false,
-  });
-
-  final String glyph;
-  final String title;
-  final String? trailing;
-  final bool muted;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ThemeScope.of(context);
-    return SpringPress(
-      onTap: onTap,
-      scale: 0.97,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 9),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 32,
-              child: Text(
-                glyph,
-                textAlign: TextAlign.center,
-                textScaler: TextScaler.noScaling,
-                style: const TextStyle(fontSize: 22, height: 1),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                title,
-                style: theme.body.copyWith(
-                  color: muted ? theme.inkMuted : theme.ink,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            if (trailing != null)
-              Text(
-                trailing!,
-                style: theme.bodyEmph.copyWith(
-                  color: muted ? theme.inkMuted : theme.ink,
-                ),
-              )
-            else
-              Icon(
-                CupertinoIcons.chevron_forward,
-                size: 14,
-                color: theme.inkMuted,
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One pack on sale.
-class _PackCard extends StatelessWidget {
-  const _PackCard({
-    required this.pack,
-    required this.doubled,
-    required this.busy,
-    required this.onTap,
-  });
-
-  final BananaPack pack;
-  final bool doubled;
-  final bool busy;
-  final VoidCallback? onTap;
-
-  String _name(AppLocalizations l10n) => switch (pack.id) {
-    'handful' => l10n.bananasPackHandful,
-    'basket' => l10n.bananasPackBasket,
-    'crate' => l10n.bananasPackCrate,
-    'tree' => l10n.bananasPackTree,
-    _ => l10n.bananasPackJungle,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ThemeScope.of(context);
-    final l10n = AppLocalizations.of(context);
-    return SpringPress(
-      onTap: onTap,
-      focusRadius: 18,
-      child: Stack(
-        clipBehavior: Clip.none,
+      ShopShelf(
+        wrap: wide,
         children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: theme.surfaceSunken,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    PackIcon(id: pack.id),
-                    const SizedBox(height: 6),
-                    Text(
-                      _name(l10n),
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.bodyEmph.copyWith(color: theme.ink),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '\u{1F34C} ${doubled ? pack.bananas * 2 : pack.bananas}',
-                      textAlign: TextAlign.center,
-                      style: theme.caption.copyWith(color: theme.inkSoft),
-                    ),
-                    const SizedBox(height: 6),
-                    busy
-                        ? const CupertinoActivityIndicator()
-                        : FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              pack.priceString,
-                              style: theme.bodyEmph.copyWith(
-                                color: theme.accent,
-                              ),
-                            ),
-                          ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          if (doubled)
-            Positioned(
-              top: -6,
-              right: 8,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: theme.accent,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: Text(
-                  l10n.bananasShopRibbon,
-                  style: theme.caption.copyWith(
-                    color: theme.accentInk,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
+          for (final p in packs)
+            PackCard(
+              key: ValueKey('pack_${p.id}'),
+              pack: p,
+              doubled: _wallet.firstPackBonus,
+              busy: _buyingPack == p.id,
+              onTap: _buyingPack == null ? () => _buyPack(p) : null,
             ),
         ],
       ),
-    );
+    ];
   }
 }
 
-/// A pack's picture. The Basket is a composite: three bananas fanned in a
-/// basket, peeking above the rim.
-class PackIcon extends StatelessWidget {
-  const PackIcon({super.key, required this.id, this.size = 40});
+// ── Catalog ids to what the fight art draws ─────────────────────────────────
 
-  final String id;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    TextStyle style(double f) =>
-        TextStyle(fontSize: size * f, height: 1);
-    Widget glyph(String g, [double f = 1]) => Text(
-      g,
-      textScaler: TextScaler.noScaling,
-      style: style(f),
-    );
-    if (id == 'basket') {
-      return SizedBox(
-        width: size * 1.3,
-        height: size,
-        child: Stack(
-          alignment: Alignment.bottomCenter,
-          clipBehavior: Clip.none,
-          children: [
-            // Bananas first, so the basket's rim hides their lower halves.
-            Positioned(
-              left: size * 0.10,
-              top: size * 0.02,
-              child: Transform.rotate(angle: -0.5, child: glyph('\u{1F34C}', 0.62)),
-            ),
-            Positioned(
-              right: size * 0.10,
-              top: size * 0.02,
-              child: Transform.rotate(angle: 0.5, child: glyph('\u{1F34C}', 0.62)),
-            ),
-            Positioned(
-              top: -size * 0.04,
-              child: glyph('\u{1F34C}', 0.7),
-            ),
-            Positioned(bottom: -size * 0.04, child: glyph('\u{1F9FA}', 0.86)),
-          ],
-        ),
-      );
-    }
-    final g = switch (id) {
-      'handful' => '\u{1F34C}',
-      'crate' => '\u{1F4E6}',
-      'tree' => '\u{1F334}',
-      _ => '\u{1F98D}',
-    };
-    return SizedBox(
-      width: size * 1.3,
-      height: size,
-      child: Center(child: glyph(g, 0.9)),
-    );
-  }
+int shopFighterId(String itemId) {
+  final i = kFighterKeys.indexOf(itemId.substring('fighter.'.length));
+  return i < 0 || i >= roster.length ? 0 : i;
 }
+
+int shopStageId(String itemId) {
+  final i = kStageKeys.indexOf(itemId.substring('stage.'.length));
+  return i < 0 ? 0 : i;
+}
+
+FightLook shopLook(String itemId) =>
+    itemId == 'look.pixel' ? FightLook.pixel : FightLook.painted;

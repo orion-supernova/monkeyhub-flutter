@@ -58,6 +58,21 @@ class FightStageThumbs {
     }
   }
 
+  /// A large still of a stage, drawn once at [size] (device pixels) with the
+  /// floor at [floor] of its height, for a hero. Not cached: the caller owns
+  /// the image and disposes it. Pixel look has no large form; use [of].
+  static ui.Image large(int id, FightLook look, ui.Size size, {double floor = .85}) {
+    final art = StageArt();
+    final rec = ui.PictureRecorder();
+    final scale = math.max(size.width / 620, size.height / 620);
+    art.paint(Canvas(rec), size, FightCamera(scale, size.width / 2 - 600 * scale, size.height * floor), look, 96, id);
+    art.dispose();
+    final pic = rec.endRecording();
+    final img = pic.toImageSync(size.width.toInt(), size.height.toInt());
+    pic.dispose();
+    return img;
+  }
+
   static ui.Picture _record(int id, FightLook look, ui.Size size) {
     final art = StageArt();
     final rec = ui.PictureRecorder();
@@ -252,7 +267,7 @@ class _StageCard extends StatelessWidget {
               : Stack(
                   fit: StackFit.expand,
                   children: [
-                    price == null ? _Thumb(key: ValueKey(look), id: id, look: look) : Opacity(opacity: .55, child: _Thumb(key: ValueKey(look), id: id, look: look)),
+                    price == null ? FightStageThumb(key: ValueKey(look), id: id, look: look) : Opacity(opacity: .55, child: FightStageThumb(key: ValueKey(look), id: id, look: look)),
                     if (price != null)
                       Positioned(
                         top: 4,
@@ -295,16 +310,16 @@ class _StageCard extends StatelessWidget {
 /// The still, drawn once (staggered over a few frames so opening the picker
 /// does not hitch) and cached; until then the card's gradient shows through.
 /// Keyed by look, so a look change draws (or reuses) that look's still.
-class _Thumb extends StatefulWidget {
-  const _Thumb({super.key, required this.id, required this.look});
+class FightStageThumb extends StatefulWidget {
+  const FightStageThumb({super.key, required this.id, required this.look});
   final int id;
   final FightLook look;
 
   @override
-  State<_Thumb> createState() => _ThumbState();
+  State<FightStageThumb> createState() => _FightStageThumbState();
 }
 
-class _ThumbState extends State<_Thumb> {
+class _FightStageThumbState extends State<FightStageThumb> {
   ui.Image? _img;
 
   @override

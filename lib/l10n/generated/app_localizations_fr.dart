@@ -17735,4 +17735,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get requestActionFailed => 'Ça n\'a pas marché. Réessaie.';
+
+  @override
+  String get bananasShopUnlock => 'Débloquer';
 }
