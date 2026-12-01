@@ -2653,6 +2653,17 @@ run_ios() {
 # the actual build+sign happens in the xcodebuild archive below, which
 # resolves its own certificate via -allowProvisioningUpdates + the ASC key —
 # the same mechanism that already works for iOS.
+#
+# The build number is the one thing macOS cannot take from pubspec: once a
+# version is live, the Mac App Store refuses any upload whose CFBundleVersion is
+# not higher than every earlier one, whatever the version (error 90061, met on
+# 2.0.3). iOS only compares within a version, so the pinned +1 stays right there.
+# Derived from the version (2.0.3 -> 2000003), so it always rises.
+macos_build_number() {
+    local v="${NEW_VERSION%%+*}" a b c
+    IFS=. read -r a b c <<< "$v"
+    echo $((a * 1000000 + b * 1000 + c))
+}
 MACOS_BUILD_TIME=0
 PKG_PATH=""
 run_macos() {
@@ -2668,7 +2679,8 @@ run_macos() {
         pod_install_with_retries macos || return 1
 
         run_with_spinner "Configuring Flutter for macOS (release)" \
-            flutter build macos --release --config-only --dart-define=MH_CHANNEL=macos-testflight || return 1
+            flutter build macos --release --config-only --build-number="$(macos_build_number)" \
+                --dart-define=MH_CHANNEL=macos-testflight || return 1
 
         run_with_spinner "Creating Xcode archive" \
             xcodebuild -workspace macos/Runner.xcworkspace \

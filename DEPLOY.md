@@ -381,6 +381,10 @@ rots one deploy at a time, and nobody notices a stale version on a front page.
 on the VM, so it has no page to refresh.
 
 Versioning: patch-only bump (`1.3.21+1 → 1.3.22+1`), the `+1` never changes.
+macOS's `CFBundleVersion` is derived from the version by `macos_build_number` in
+`deploy.sh` (2.0.3 → 2000003): once a version is live, the Mac App Store refuses a
+build number that is not higher than every earlier one (90061). pubspec keeps `+1`.
+
 Android `versionCode` is derived in `android/app/build.gradle.kts`
 (`1.3.22 → 10322`) so Play upgrades always increase.
 
