@@ -12,6 +12,7 @@ import '../theme/theme_scope.dart';
 import '../update/update_destination.dart' show kDownloadPageUrl;
 import '../widgets/adaptive_sheet.dart';
 import '../widgets/app_toast.dart';
+import '../widgets/sheet_drag.dart' show SheetScrollBody;
 import '../widgets/sheet_kit.dart' show SheetActionButton, SheetFrame;
 import 'banana_glyph.dart';
 import 'banana_shop.dart';
@@ -49,12 +50,14 @@ Future<bool> offerBananas(
       title: title ?? AppLocalizations.of(context).bananaSheetTitle,
       showClose: true,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
-      child: _BananaPanel(
-        userId: userId,
-        use: use,
-        what: what,
-        dayKey: dayKey,
-        game: game,
+      child: SheetScrollBody(
+        child: _BananaPanel(
+          userId: userId,
+          use: use,
+          what: what,
+          dayKey: dayKey,
+          game: game,
+        ),
       ),
     ),
   );
@@ -73,7 +76,7 @@ Future<void> showBananaWallet(BuildContext context, {required String userId}) {
       title: AppLocalizations.of(context).bananaSheetTitle,
       showClose: true,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
-      child: _BananaPanel(userId: userId),
+      child: SheetScrollBody(child: _BananaPanel(userId: userId)),
     ),
   );
 }
@@ -442,7 +445,13 @@ class _WhatTheyBuy extends StatelessWidget {
               children: [
                 Icon(icon, size: 16, color: theme.accent),
                 const SizedBox(width: 8),
-                Text(label, style: theme.body.copyWith(color: theme.inkSoft)),
+                Flexible(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: theme.body.copyWith(color: theme.inkSoft),
+                  ),
+                ),
               ],
             ),
           ),

@@ -11,6 +11,7 @@ import 'adaptive_sheet.dart';
 import 'ios_kit.dart'
     show groupedFooterStyle, groupedMetaStyle, groupedSubtitleStyle;
 import 'meta_text.dart';
+import 'sheet_drag.dart' show SheetScrollBody;
 import 'sheet_kit.dart' show SheetActionButton, SheetFrame, SheetRise;
 
 /// "A newer version is out" — the title in the bar, the × as "later", and one
@@ -165,107 +166,109 @@ class _UpdateSheetState extends State<_UpdateSheet> {
         showClose: !mandatory,
         handle: !mandatory,
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // The App Store's update card: the app's own icon tile as the
-            // hero, a line of why, and the version change in a quiet capsule.
-            Center(
-              child: SheetRise(
-                child: Container(
-                  width: 64,
-                  height: 64,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color.lerp(
-                          mandatory ? theme.danger : theme.accent,
-                          Colors.white,
-                          0.16,
-                        )!,
-                        mandatory ? theme.danger : theme.accent,
-                      ],
-                    ),
-                  ),
-                  child: const Icon(
-                    CupertinoIcons.arrow_down_to_line,
-                    size: 30,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              mandatory
-                  ? l10n.reportSheetUpdateMandatoryBody
-                  : l10n.reportSheetUpdateAvailableBody,
-              textAlign: TextAlign.center,
-              style: groupedFooterStyle(theme),
-            ),
-            // Play names no version, so a Play install with no release row
-            // has nothing to put after the arrow.
-            if (release.version.isNotEmpty) ...[
-              const SizedBox(height: 12),
+        child: SheetScrollBody(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // The App Store's update card: the app's own icon tile as the
+              // hero, a line of why, and the version change in a quiet capsule.
               Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: theme.ink.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    l10n.reportSheetUpdateVersionArrow(
-                      widget.currentVersion,
-                      release.version,
+                child: SheetRise(
+                  child: Container(
+                    width: 64,
+                    height: 64,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color.lerp(
+                            mandatory ? theme.danger : theme.accent,
+                            Colors.white,
+                            0.16,
+                          )!,
+                          mandatory ? theme.danger : theme.accent,
+                        ],
+                      ),
                     ),
-                    style: metaText(theme, color: theme.inkSoft),
+                    child: const Icon(
+                      CupertinoIcons.arrow_down_to_line,
+                      size: 30,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
-            ],
-            if (notes != null && notes.isNotEmpty) ...[
               const SizedBox(height: 14),
-              // Centred with everything else on the card.
               Text(
-                notes,
+                mandatory
+                    ? l10n.reportSheetUpdateMandatoryBody
+                    : l10n.reportSheetUpdateAvailableBody,
                 textAlign: TextAlign.center,
-                style: groupedSubtitleStyle(theme).copyWith(
-                  color: theme.inkSoft,
+                style: groupedFooterStyle(theme),
+              ),
+              // Play names no version, so a Play install with no release row
+              // has nothing to put after the arrow.
+              if (release.version.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.ink.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      l10n.reportSheetUpdateVersionArrow(
+                        widget.currentVersion,
+                        release.version,
+                      ),
+                      style: metaText(theme, color: theme.inkSoft),
+                    ),
+                  ),
                 ),
+              ],
+              if (notes != null && notes.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                // Centred with everything else on the card.
+                Text(
+                  notes,
+                  textAlign: TextAlign.center,
+                  style: groupedSubtitleStyle(theme).copyWith(
+                    color: theme.inkSoft,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 22),
+              SheetActionButton(
+                label: l10n.reportSheetUpdateButtonTitle,
+                icon: CupertinoIcons.arrow_down_circle_fill,
+                destructive: mandatory,
+                // The loud option here is the safe one, so Enter on a
+                // freshly-opened sheet updates — the inverse of a delete
+                // confirmation.
+                autofocus: true,
+                busy: _installing,
+                onTap: _update,
               ),
+              // Where the button is about to send them — the button is only
+              // honest if it says so.
+              if (sub.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  sub,
+                  textAlign: TextAlign.center,
+                  style: groupedMetaStyle(theme),
+                ),
+              ],
             ],
-            const SizedBox(height: 22),
-            SheetActionButton(
-              label: l10n.reportSheetUpdateButtonTitle,
-              icon: CupertinoIcons.arrow_down_circle_fill,
-              destructive: mandatory,
-              // The loud option here is the safe one, so Enter on a
-              // freshly-opened sheet updates — the inverse of a delete
-              // confirmation.
-              autofocus: true,
-              busy: _installing,
-              onTap: _update,
-            ),
-            // Where the button is about to send them — the button is only
-            // honest if it says so.
-            if (sub.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                sub,
-                textAlign: TextAlign.center,
-                style: groupedMetaStyle(theme),
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );

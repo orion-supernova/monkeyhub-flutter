@@ -2054,10 +2054,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get loginScreenSignInCta => 'GİRİŞ YAP';
 
   @override
-  String get loginScreenSignUpHeroMuted => 'yeni\n';
+  String get loginScreenSignUpHeroMuted => 'aramıza\n';
 
   @override
-  String get loginScreenSignUpHeroInk => 'üye.';
+  String get loginScreenSignUpHeroInk => 'hoş geldin.';
 
   @override
   String get loginScreenSignUpCta => 'HESAP AÇ';
@@ -2648,7 +2648,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasYes => 'Evet';
 
   @override
-  String get bananasYesGetBananas => 'Evet · muz al ve kilidi aç';
+  String get bananasYesGetBananas => 'Onayla · muz al ve aç';
 
   @override
   String get bananasSendBananas => 'Muz gönder';
@@ -2658,7 +2658,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String bananasYesFooter(String child) {
-    return 'Evet, kendi muzlarınla ödenir. $child hesabında, tüm cihazlarda açılır.';
+    return 'Onayladığında kendi muzlarından düşer ve $child hesabında tüm cihazlarda açılır.';
   }
 
   @override
@@ -2707,25 +2707,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasErrGeneric => 'Olmadı. Tekrar dene.';
 
   @override
-  String get bananasBundleAnimals => 'Hayvan dövüşçüler';
+  String get bananasBundleAnimals => 'Hayvan Dövüşçüler';
 
   @override
-  String get bananasBundleLegends => 'Efsane dövüşçüler';
+  String get bananasBundleLegends => 'Efsane Dövüşçüler';
 
   @override
-  String get bananasBundleStages => 'Tüm sahneler';
+  String get bananasBundleStages => 'Tüm Sahneler';
 
   @override
-  String get bananasBundleLooks => 'İki görünüm birden';
+  String get bananasBundleLooks => 'İki Görünüm Birden';
 
   @override
-  String get bananasBundleFist => 'Jungle Fist, tam set';
+  String get bananasBundleFist => 'Jungle Fist Tam Paket';
 
   @override
-  String get bananasBundleGamenight => 'Oyun gecesi';
+  String get bananasBundleGamenight => 'Oyun Gecesi Paketi';
 
   @override
-  String get bananasItemFallback => 'bir kilit açma';
+  String get bananasItemFallback => 'bir içerik';
 
   @override
   String get bananasKindFighter => 'Jungle Fist dövüşçüsü';
@@ -2778,14 +2778,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasSpendAll => 'Her şey';
 
   @override
-  String get bananasSpendLifelines => 'Sadece can simitleri';
+  String get bananasSpendLifelines => 'Sadece oyun içi haklar';
 
   @override
   String get bananasSpendNone => 'Hiçbir şey';
 
   @override
   String get bananasSpendFooter =>
-      '\"Sadece can simitleri\" kilit açmayı isteğe bağlar. Günlük muzu ve harçlığı kendilerine ait.';
+      '\"Sadece oyun içi haklar\" seçiliyken yeni içerik açmak için senden onay ister. Günlük muzu ve harçlığı kendine aittir.';
 
   @override
   String get bananasAutoYes => 'Otomatik evet sınırı';
@@ -2801,7 +2801,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasHistoryEmpty => 'Henüz bir şey yok.';
 
   @override
-  String get bananasLedgerGift => 'Bir yetişkinden hediye';
+  String get bananasLedgerGift => 'Ailenden hediye';
 
   @override
   String get bananasLedgerAllowance => 'Haftalık harçlık';
@@ -2818,28 +2818,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasLedgerSpent => 'Harcandı';
 
   @override
-  String get bananasWaitingTitle => 'Bir yetişkini bekliyor';
+  String get bananasWaitingTitle => 'Aileden onay bekleniyor';
 
   @override
   String get bananasWithdraw => 'Geri al';
 
   @override
   String bananasYesTitle(String guardian) {
-    return '$guardian evet dedi!';
+    return '$guardian onayladı!';
   }
 
   @override
   String bananasYesBody(String item) {
-    return '$item artık senin, tüm cihazlarda.';
+    return '$item artık senin, tüm cihazlarında hazır!';
   }
 
   @override
   String bananasGiftTitle(String guardian) {
-    return '$guardian sana muz gönderdi!';
+    return '$guardian sana muz gönderdi! 🍌';
   }
 
   @override
-  String get bananasGiftBody => 'İstediğin şeye harca.';
+  String get bananasGiftBody => 'Dilediğin gibi harca!';
 
   @override
   String get bananasPlayNow => 'Şimdi oyna';
@@ -2854,7 +2854,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasThanksSent => 'Gönderildi 💛';
 
   @override
-  String get bananasGrownUp => 'Bir yetişkin';
+  String get bananasGrownUp => 'Ebeveyn';
 
   @override
   String get familyScreenEmptyStateBody =>
@@ -4395,15 +4395,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reportSheetUpdateRequiredTitle => 'Güncelleme gerekli';
 
   @override
-  String get reportSheetUpdateAvailableTitle => 'Güncelleme mevcut';
+  String get reportSheetUpdateAvailableTitle => 'Yeni sürüm hazır';
 
   @override
   String get reportSheetUpdateMandatoryBody =>
-      'Bu sürüm artık düzgün çalışamayacak kadar eski. Devam etmek için güncelle.';
+      'Bu sürüm artık çok eski. Kaldığın yerden devam etmek için uygulamayı güncelle.';
 
   @override
   String get reportSheetUpdateAvailableBody =>
-      'MonkeyHub’ın yeni bir sürümü var.';
+      'MonkeyHub’ın yepyeni bir sürümü yayında.';
 
   @override
   String reportSheetUpdateVersionArrow(
@@ -7255,7 +7255,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sunucun değişti. Yeniden bağlanılıyor…';
 
   @override
-  String get loginScreenSignInWithPhone => 'sign in with your phone';
+  String get loginScreenSignInWithPhone => 'telefonunla giriş yap';
 
   @override
   String get loginScreenUsePasswordInstead => 'Bunun yerine şifre kullan';
@@ -9283,11 +9283,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeScreenCarouselIsDark => 'KOYU MOD TEMAN';
 
   @override
-  String get onboardingThemeTitle => 'sana göre olsun.';
+  String get onboardingThemeTitle => 'tarzını seç.';
 
   @override
   String get onboardingThemeBody =>
-      'bir görünüm seç. istediğin zaman ayarlardan değiştirebilirsin.';
+      'uygulamanın havasını belirle. istediğin zaman ayarlardan değiştirebilirsin.';
 
   @override
   String get onboardingThemeYourTheme => 'TEMAN';
@@ -9899,23 +9899,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get acctChangeUsernameTitle => 'Kullanıcı adı değişsin mi?';
 
   @override
-  String get onboardingLookTitle => 'Sana göre olsun';
+  String get onboardingLookTitle => 'Tarzını seç';
 
   @override
   String get onboardingLookBody =>
-      'Bir görünüm seç. İstediğin zaman Ayarlar\'dan değiştirebilirsin.';
+      'Uygulamanın havasını belirle. İstediğin zaman Ayarlar’dan değiştirebilirsin.';
 
   @override
-  String get onboardingEssentials => 'Temel';
+  String get onboardingEssentials => 'Sade';
 
   @override
-  String get onboardingEssentialsSub => 'Sade ve doğal';
+  String get onboardingEssentialsSub => 'Ferah, sade ve tanıdık';
 
   @override
-  String get onboardingCharacters => 'Karakterli';
+  String get onboardingCharacters => 'Özgün';
 
   @override
-  String get onboardingCharactersSub => 'Aynı uygulama, daha çok kişilik';
+  String get onboardingCharactersSub => 'Aynı uygulama, bambaşka bir hava';
 
   @override
   String get onboardingLightMode => 'Açık mod';
@@ -9927,14 +9927,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingNow => 'Şu an';
 
   @override
-  String get onboardingContinue => 'Devam';
+  String get onboardingContinue => 'Devam et';
 
   @override
-  String get onboardingIconTitle => 'Uygulama simgen';
+  String get onboardingIconTitle => 'Ana ekran simgen';
 
   @override
   String get onboardingIconBody =>
-      'Simgeni koru, temana uymasına izin ver ya da istediğin bir simgeyi seç.';
+      'Mevcut simgeyle devam et, temana otomatik uysun ya da favorini seç.';
 
   @override
   String get onboardingIconIosNote =>
@@ -9945,7 +9945,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ana ekrandaki simge, uygulamadan bir sonraki çıkışında değişir.';
 
   @override
-  String get onboardingGetStarted => 'Başlayalım';
+  String get onboardingGetStarted => 'Hadi başlayalım';
 
   @override
   String get appIconMatchTheme => 'Temaya uy';
@@ -9970,7 +9970,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get loginTitleReturning => 'Tekrar hoş geldin';
 
   @override
-  String get loginTitleFirst => 'MonkeyHub\'a hoş geldin';
+  String get loginTitleFirst => 'MonkeyHub’a hoş geldin!';
 
   @override
   String get loginTitleSignUp => 'Hesabını oluştur';
@@ -9984,10 +9984,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get loginSubtitleFirst =>
-      'Giriş yap ya da birkaç saniyede hesap oluştur.';
+      'Giriş yap ya da saniyeler içinde aramıza katıl.';
 
   @override
-  String get loginSubtitleSignUp => 'Bir kullanıcı adı ve şifre yeterli.';
+  String get loginSubtitleSignUp =>
+      'Bir kullanıcı adı ve şifre yeter, hemen içeridesin.';
 
   @override
   String get loginSubtitleReset =>
@@ -10387,17 +10388,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themePageDarkMode => 'Koyu mod';
 
   @override
-  String get themePageEssentials => 'Temeller';
+  String get themePageEssentials => 'Sade';
 
   @override
-  String get themePageEssentialsFooter => 'Sakin ve doğal, beş renkte.';
+  String get themePageEssentialsFooter => 'Ferah ve sade, beş farklı renk.';
 
   @override
-  String get themePageCharacters => 'Karakterler';
+  String get themePageCharacters => 'Özgün';
 
   @override
   String get themePageCharactersFooter =>
-      'Aynı düzen, kendine has bir kişilik. Önizlemek için bir temaya basılı tut.';
+      'Aynı düzen, bambaşka bir karakter. Önizlemek için bir temaya basılı tut.';
 
   @override
   String get themePageLightBadge => 'Açık';
@@ -14857,16 +14858,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get streakCelebrateLabel => 'gün seri';
 
   @override
-  String get streakCelebrateTier1 => 'İvmeni yakaladın';
+  String get streakCelebrateTier1 => 'Harika gidiyorsun';
 
   @override
-  String get streakCelebrateTier2 => 'Alev alev';
+  String get streakCelebrateTier2 => 'Alev aldın!';
 
   @override
-  String get streakCelebrateTier3 => 'Durdurulamaz';
+  String get streakCelebrateTier3 => 'Durdurulamazsın!';
 
   @override
-  String get streakCelebrateTier4 => 'Efsane';
+  String get streakCelebrateTier4 => 'Tam bir efsane!';
 
   @override
   String get powerSavingHeader => 'Güç tasarrufu';
@@ -15061,7 +15062,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String bananasUnlockFor(int price) {
-    return 'Kilidi aç · 🍌 $price';
+    return 'Hemen aç · 🍌 $price';
   }
 
   @override
@@ -15069,7 +15070,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bananasHostFootnote =>
-      'Oyunu sen başlatınca, sahip olmasalar bile herkes oynar.';
+      'Oyunu sen açtığında arkadaşların sahip olmasa bile herkes seninle oynayabilir.';
 
   @override
   String bananasHostChip(String host) {
@@ -15084,17 +15085,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bananasReasonFighter =>
-      'Çevrimiçi dövüşlerde kullanmak için bu dövüşçünün kilidini aç.';
+      'Çevrimiçi kapışmalarda sahneye çıkmak için bu dövüşçüyü aç.';
 
   @override
-  String get bananasReasonStage => 'Bu sahnede dövüş açmak için kilidini aç.';
+  String get bananasReasonStage =>
+      'Bu arenada dövüş başlatmak için sahneyi aç.';
 
   @override
   String get bananasReasonLook =>
-      'Görünümü beğendin mi? Kalması için kilidini aç.';
+      'Bu tarzı sevdin mi? Kalıcı olması için kilidi aç.';
 
   @override
-  String get bananasReasonGame => 'Bu oyunu kendin başlatmak için kilidini aç.';
+  String get bananasReasonGame =>
+      'Arkadaşlarınla bu oyunu başlatmak için kilidi aç.';
 
   @override
   String get fightFighterTitle => 'Dövüşçü';
@@ -16748,7 +16751,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get bananaSheetTitle => 'Muzlar';
+  String get bananaSheetTitle => 'Muzların';
 
   @override
   String bananaBalance(int count) {
@@ -16765,17 +16768,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananaForGuess => 'Bir tahmin hakkı daha';
 
   @override
-  String get bananaForHint => 'Bir ipucu daha';
+  String get bananaForHint => 'Bir ipucu daha al';
 
   @override
-  String get bananaForUndo => 'Hamleni geri al';
+  String get bananaForUndo => 'Son hamleni geri al';
 
   @override
-  String get bananaForContinue => 'Ayağa kalk, can full';
+  String get bananaForContinue => 'Tam canla geri dön!';
 
   @override
   String bananaForStreak(int count) {
-    return '$count günlük serini koru';
+    return '$count günlük serini kurtar';
   }
 
   @override
@@ -16785,7 +16788,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String bananaWatch(int count) {
-    return 'Video izle, $count muz kazan';
+    return 'Kısa video izle, $count muz kap';
   }
 
   @override
@@ -16793,24 +16796,25 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Çift muza $count video kaldı',
-      one: 'Bu video çift muz veriyor',
+      other: '2 kat muza $count video kaldı',
+      one: 'Bu video 2 kat muz veriyor!',
     );
     return '$_temp0';
   }
 
   @override
-  String get bananaFree => 'Bugünkü bedava muzunu al';
+  String get bananaFree => 'Günün bedava muzunu kap';
 
   @override
   String get bananaAdsDone =>
-      'Bugünlük videolar bu kadar. Yarın yenileri gelir.';
+      'Bugünlük tüm videoları izledin. Yarın yenileri seni bekliyor!';
 
   @override
-  String get bananaNoVideo => 'Şu an video yok. Bir dakika sonra tekrar dene.';
+  String get bananaNoVideo =>
+      'Şu an uygun video yok. Bir dakika sonra tekrar dene.';
 
   @override
-  String get bananaLate => 'Muzun yolda, birazdan gelir.';
+  String get bananaLate => 'Muzun yolda, saniyeler içinde hesabında.';
 
   @override
   String bananaGot(int count) {
@@ -16819,7 +16823,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String bananasSheetUnlockTitle(String name) {
-    return '$name kilidini aç';
+    return '$name aç';
   }
 
   @override
@@ -16828,41 +16832,43 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get bananasSheetForever => 'Sonsuza dek senin, her cihazda.';
+  String get bananasSheetForever =>
+      'Bir kez aç, tüm cihazlarında sonsuza dek senin olsun.';
 
   @override
   String get bananasSheetYourBananas => 'Muzların';
 
   @override
   String bananasSheetAfter(int count) {
-    return 'Açtıktan sonra: 🍌 $count';
+    return 'Kalan muzun: 🍌 $count';
   }
 
   @override
   String bananasSheetShort(int count) {
-    return '🍌 $count muz daha lazım.';
+    return '🍌 $count daha gerekiyor.';
   }
 
   @override
   String get bananasSheetGetBananas => 'Muz al';
 
   @override
-  String get bananasSheetFirstPick => 'Bedava ilk seçimimi kullan';
+  String get bananasSheetFirstPick => 'Ücretsiz ilk hakkımı kullan';
 
   @override
-  String get bananasSheetFirstPickNote => 'İlk dövüşçün ya da sahnen bizden.';
+  String get bananasSheetFirstPickNote =>
+      'İlk dövüşçün ya da sahnen tamamen bizden!';
 
   @override
   String bananasSheetBundleHint(int count, String name, int price) {
-    return 'Ya da $name ile $count öğenin hepsi 🍌 $price';
+    return 'Ya da $name ile $count içeriği birden sadece 🍌 $price karşılığında aç!';
   }
 
   @override
-  String get bananasSheetOwned => 'Bu zaten sende.';
+  String get bananasSheetOwned => 'Bu içerik zaten sende.';
 
   @override
   String bananasSheetUnlocked(String name) {
-    return '$name senin!';
+    return '$name artık senin!';
   }
 
   @override
@@ -16870,16 +16876,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bananasAskBody =>
-      'Anneni ya da babanı iste. Onlara mesaj gidecek.';
+      'Annenden ya da babandan iste. Onlara hemen bildirim gidecek.';
 
   @override
   String get bananasAskNoteHint => 'Not ekle (isteğe bağlı)';
 
   @override
-  String get bananasAskButton => 'Bir yetişkine sor';
+  String get bananasAskButton => 'Ailenden iste';
 
   @override
-  String get bananasAskWaiting => 'İstendi, bir yetişkinin cevabı bekleniyor';
+  String get bananasAskWaiting => 'İstek gönderildi, onay bekleniyor';
 
   @override
   String bananasAskOwn(int have, int price) {
@@ -16887,72 +16893,72 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get bananasAskOwnButton => 'Muzlarımla aç';
+  String get bananasAskOwnButton => 'Kendi muzlarımla aç';
 
   @override
-  String get bananasAskSent => 'İstendi! Bir yetişkine mesaj gidecek.';
+  String get bananasAskSent => 'İsteğin gönderildi! Ailene bildirim gitti.';
 
   @override
   String get bananasAskTooMany => 'Zaten 3 açık isteğin var.';
 
   @override
   String get bananasAskCooldown =>
-      'Bir yetişkin şimdi olmaz dedi. Yarın tekrar dene.';
+      'Ailen şimdilik beklemeni istedi. Yarın tekrar deneyebilirsin.';
 
   @override
   String get bananasAskOff => 'Hesabında istek özelliği kapalı.';
 
   @override
-  String get bananasShopTitle => 'Muz Mağazası';
+  String get bananasShopTitle => 'Muz Dükkanı';
 
   @override
-  String get bananasShopRowSub => 'Dövüşçüler, sahneler, görünümler, oyunlar';
+  String get bananasShopRowSub => 'Dövüşçüler, sahneler, görünümler ve oyunlar';
 
   @override
-  String get bananasShopGetMore => 'Daha fazla muz al';
+  String get bananasShopGetMore => 'Daha fazla muz kap';
 
   @override
   String get bananasShopPacks => 'Muz paketleri';
 
   @override
-  String get bananasShopFirstDouble => 'İlk paketin çift sayılır.';
+  String get bananasShopFirstDouble => 'İlk paketinde 2 kat muz hediye!';
 
   @override
-  String get bananasShopRibbon => 'Muz ×2';
+  String get bananasShopRibbon => '2× MUZ';
 
   @override
-  String get bananasShopEarn => 'Ya da kazan';
+  String get bananasShopEarn => 'Ya da ücretsiz kazan';
 
   @override
-  String get bananasShopEarnRow => 'Video izle ya da bugünkü muzunu al';
+  String get bananasShopEarnRow => 'Video izle ya da günün bedava muzunu kap';
 
   @override
   String get bananasShopAppOnly =>
-      'Paketler telefondaki MonkeyHub uygulamasında satılır. Elindeki muzlar burada da geçerli.';
+      'Muz paketleri telefondaki MonkeyHub uygulamasından alınır. Elindeki muzlar burada da geçerli.';
 
   @override
   String get bananasShopChild =>
-      'Muzlar videolardan, günlük muzdan ve yetişkinlerinden gelir.';
+      'Muzlarını videolardan, günlük hediyenden ve ailenden kazanabilirsin.';
 
   @override
   String get bananasShopNoPacks =>
-      'Paketler şu an yok. Biraz sonra tekrar dene.';
+      'Paketler şu an yüklenemedi. Birazdan tekrar dene.';
 
   @override
-  String get bananasShopFailed => 'Satın alma tamamlanmadı.';
+  String get bananasShopFailed => 'Satın alma tamamlanamadı. Tekrar dene.';
 
   @override
-  String get bananasShopLate => 'Teşekkürler! Muzların yolda.';
+  String get bananasShopLate => 'Teşekkürler! Muzların birazdan hesabında.';
 
   @override
-  String get bananasShopUnlocks => 'Kilitler';
+  String get bananasShopUnlocks => 'Açılabilir içerikler';
 
   @override
-  String get bananasShopFirstPickTitle => 'İlk kilidini seç';
+  String get bananasShopFirstPickTitle => 'İlk hediyeni seç';
 
   @override
   String get bananasShopFirstPickSub =>
-      'Herhangi bir dövüşçü ya da sahne bizden';
+      'İstediğin bir dövüşçü ya da sahne bizden!';
 
   @override
   String get bananasShopFree => 'Bedava';
@@ -16962,16 +16968,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String bananasShopOwnedCount(int owned, int total) {
-    return '$total içinden $owned';
+    return '$owned / $total sende';
   }
 
   @override
   String bananasShopWelcome(int count) {
-    return '+$count hoş geldin muzu';
+    return '+$count hoş geldin muzu!';
   }
 
   @override
-  String get bananasPackHandful => 'Avuç';
+  String get bananasPackHandful => 'Bir Avuç';
 
   @override
   String get bananasPackBasket => 'Sepet';
@@ -16980,10 +16986,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasPackCrate => 'Kasa';
 
   @override
-  String get bananasPackTree => 'Ağaç';
+  String get bananasPackTree => 'Muz Ağacı';
 
   @override
-  String get bananasPackJungle => 'Orman';
+  String get bananasPackJungle => 'Dev Orman';
 
   @override
   String get bananasGroupFighters => 'Jungle Fist dövüşçüleri';
@@ -17017,10 +17023,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bananaPhoneOnly =>
-      'Muzlar telefondaki uygulamada kısa videolarla kazanılır. Elindekileri burada da kullanabilirsin.';
+      'Muzlar telefondaki uygulamada kısa videolarla kazanılır. Mevcut muzlarını burada da harcayabilirsin.';
 
   @override
-  String get bananaLimit => 'Bu bulmacada alabileceğin bu kadar.';
+  String get bananaLimit => 'Bu bulmacadaki tüm hakları kullandın.';
 
   @override
   String get puzzleOutOfGuessesTitle => 'Tahmin hakkın bitti';
@@ -17051,7 +17057,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String streakSaveBody(int count) {
-    return 'Dün oynamadın. Bugün oyna, 2 muzla $count günlük serin devam etsin.';
+    return 'Dün kaçırdın ama sorun değil! Bugün oyna, 2 muzla $count günlük serin bozulmasın.';
   }
 
   @override

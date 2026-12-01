@@ -14,6 +14,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../theme/theme_scope.dart';
 import '../widgets/adaptive_sheet.dart';
 import '../widgets/app_toast.dart';
+import '../widgets/sheet_drag.dart' show SheetScrollBody;
 import '../widgets/sheet_kit.dart' show SheetFrame;
 import '../widgets/action_buttons.dart' show SheetActionButton;
 import 'banana_shop.dart';
@@ -52,7 +53,9 @@ Future<bool> showUnlockSheet(
           : l10n.bananasSheetUnlockTitle(name),
       showClose: true,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
-      child: _UnlockPanel(userId: userId, itemId: itemId, reason: reason),
+      child: SheetScrollBody(
+        child: _UnlockPanel(userId: userId, itemId: itemId, reason: reason),
+      ),
     ),
   );
   return done == true || wallet.ownsItem(itemId);
@@ -621,7 +624,10 @@ class _BalanceRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: theme.body.copyWith(color: theme.inkSoft)),
+        Flexible(
+          child: Text(label, style: theme.body.copyWith(color: theme.inkSoft)),
+        ),
+        const SizedBox(width: 12),
         Text(value, style: theme.bodyEmph.copyWith(color: theme.ink)),
       ],
     );

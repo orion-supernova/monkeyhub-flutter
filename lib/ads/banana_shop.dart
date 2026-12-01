@@ -167,23 +167,36 @@ class _ShopPanelState extends State<_ShopPanel> {
     }
     if (packs.isEmpty) return [_Note(l10n.bananasShopNoPacks)];
     return [
-      GridView.count(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisCount: 2,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        childAspectRatio: 1.25,
-        children: [
-          for (final p in packs)
-            _PackCard(
-              pack: p,
-              doubled: _wallet.firstPackBonus,
-              busy: _buying == p.id,
-              onTap: _buying == null ? () => _buy(p) : null,
-            ),
-        ],
-      ),
+      for (var i = 0; i < packs.length; i += 2) ...[
+        if (i > 0) const SizedBox(height: 10),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _PackCard(
+                  pack: packs[i],
+                  doubled: _wallet.firstPackBonus,
+                  busy: _buying == packs[i].id,
+                  onTap: _buying == null ? () => _buy(packs[i]) : null,
+                ),
+              ),
+              const SizedBox(width: 10),
+              if (i + 1 < packs.length)
+                Expanded(
+                  child: _PackCard(
+                    pack: packs[i + 1],
+                    doubled: _wallet.firstPackBonus,
+                    busy: _buying == packs[i + 1].id,
+                    onTap: _buying == null ? () => _buy(packs[i + 1]) : null,
+                  ),
+                )
+              else
+                const Spacer(),
+            ],
+          ),
+        ),
+      ],
       if (_wallet.firstPackBonus) ...[
         const SizedBox(height: 8),
         Text(
@@ -328,6 +341,7 @@ class _LinkRow extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(width: 8),
             if (trailing != null)
               Text(
                 trailing!,
@@ -380,33 +394,45 @@ class _PackCard extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: theme.surfaceSunken,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.surfaceSunken,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+              child: SizedBox(
+                width: double.infinity,
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     PackIcon(id: pack.id),
                     const SizedBox(height: 6),
                     Text(
                       _name(l10n),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: theme.bodyEmph.copyWith(color: theme.ink),
                     ),
+                    const SizedBox(height: 2),
                     Text(
                       '\u{1F34C} ${doubled ? pack.bananas * 2 : pack.bananas}',
+                      textAlign: TextAlign.center,
                       style: theme.caption.copyWith(color: theme.inkSoft),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     busy
                         ? const CupertinoActivityIndicator()
-                        : Text(
-                            pack.priceString,
-                            style: theme.bodyEmph.copyWith(color: theme.accent),
+                        : FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              pack.priceString,
+                              style: theme.bodyEmph.copyWith(
+                                color: theme.accent,
+                              ),
+                            ),
                           ),
                   ],
                 ),

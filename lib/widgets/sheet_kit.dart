@@ -324,19 +324,21 @@ class SheetBar extends StatelessWidget {
     final theme = ThemeScope.of(context);
     final density = Density.of(context);
     final slot = sheetButtonSize(context);
-    return SizedBox(
-      height: density.sheetBarHeight + (subtitle == null ? 0 : 8),
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minHeight: density.sheetBarHeight + (subtitle == null ? 0 : 8),
+      ),
       child: Padding(
         // 18 to the side matches the ~19 the bar leaves above the disc, so a
         // 40-44pt button sits concentric with the sheet's 38pt corner instead
         // of crowding its curve.
-        padding: const EdgeInsets.symmetric(horizontal: 18),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
         child: Stack(
           alignment: Alignment.center,
           children: [
             if (title != null)
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: slot + 14),
+                padding: EdgeInsets.symmetric(horizontal: slot + 10),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -348,9 +350,9 @@ class SheetBar extends StatelessWidget {
                       child: Text(
                         title!,
                         key: ValueKey(title),
-                        style: sheetTitleStyle(theme),
+                        style: sheetTitleStyle(theme).copyWith(height: 1.2),
                         textAlign: TextAlign.center,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -363,7 +365,7 @@ class SheetBar extends StatelessWidget {
                           color: theme.inkMuted,
                         ),
                         textAlign: TextAlign.center,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
