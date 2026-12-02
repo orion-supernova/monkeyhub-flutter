@@ -2623,24 +2623,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bananasErrGeneric => 'うまくいきませんでした。もう一度お試しください。';
 
   @override
-  String get bananasBundleAnimals => 'どうぶつファイター';
-
-  @override
-  String get bananasBundleLegends => 'レジェンドファイター';
-
-  @override
-  String get bananasBundleStages => '全ステージ';
-
-  @override
-  String get bananasBundleLooks => '両方の見た目';
-
-  @override
-  String get bananasBundleFist => 'Jungle Fist コンプリート';
-
-  @override
-  String get bananasBundleGamenight => 'ゲームナイト';
-
-  @override
   String get bananasItemFallback => 'アンロック';
 
   @override
@@ -16351,6 +16333,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bananasGroupBundles => 'バンドル';
 
   @override
+  String get bananasBundleAnimals => 'どうぶつファイター';
+
+  @override
+  String get bananasBundleLegends => 'レジェンドファイター';
+
+  @override
+  String get bananasBundleStages => '全ステージ';
+
+  @override
+  String get bananasBundleLooks => '両方の見た目';
+
+  @override
+  String get bananasBundleFist => 'Jungle Fist コンプリート';
+
+  @override
+  String get bananasBundleGamenight => 'ゲームナイト';
+
+  @override
   String get bananasStageTemple => '神殿';
 
   @override
@@ -16775,4 +16775,114 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => '試してみる';
+
+  @override
+  String get accountMergeTitle => 'アカウントを統合';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return 'この$providerのサインインはすでに@$usernameのものです。ひとつのアカウントにまとめますか？';
+  }
+
+  @override
+  String get accountMergeKeepHeader => '残すアカウント';
+
+  @override
+  String get accountMergeSignedInHere => 'この端末でサインイン中';
+
+  @override
+  String accountMergeSince(String date) {
+    return '$dateから';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のチャット',
+      zero: 'チャットなし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '$count件以上のチャット';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '友だち$count人',
+      zero: 'まだ友だちなし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '友だち$count人以上';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      'チャット、友だち、写真、モーメント、ゲーム記録、バナナ、サインイン方法など、すべてが残すアカウントに移ります。その後、もう一方のアカウントは削除されます。';
+
+  @override
+  String get accountMergeKeptKeeps =>
+      '残すアカウントのユーザー名とパスワードはそのままです。同じ相手との2つのチャットはひとつになります。';
+
+  @override
+  String accountMergeAction(String username) {
+    return '@$usernameを残して統合';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return '@$usernameを残す';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return '@$usernameを削除しますか？';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return 'まず@$fromのすべてが@$toに移り、その後@$fromは削除されます。';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return 'まず@$fromのすべてが@$toに移り、その後@$fromは削除されます。この端末は@$toに切り替わります。';
+  }
+
+  @override
+  String get accountMergeConfirmAction => '統合する';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return '@$usernameをこのアカウントに統合しています。チャットと友だちは1分ほどで表示されます。';
+  }
+
+  @override
+  String get authErrorMergeOfferGone =>
+      'この統合の提案は期限切れです。統合するにはもう一度アカウントをリンクしてください。';
+
+  @override
+  String get authErrorSocialProofMismatch =>
+      'このアカウントのサインインに使っているAppleまたはGoogleアカウントではありません。';
+
+  @override
+  String get authErrorMergeRefused => 'この2つのアカウントは統合できません。';
+
+  @override
+  String get linkedAccountsProofTitle => '本人確認';
+
+  @override
+  String get linkedAccountsProofSubtitle =>
+      'ほかの人がサインイン方法を追加できないよう、ここで使っているアカウントでもう一度サインインしてください。';
 }

@@ -7,10 +7,13 @@ import '../auth/auth_service.dart';
 import '../auth/social_sign_in.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../theme/theme_scope.dart';
+import 'account_merge_screen.dart';
 import '../widgets/account_kit.dart';
+import '../widgets/adaptive_sheet.dart';
 import '../widgets/ios_kit.dart';
 import '../widgets/labeled_field.dart' show FormErrorBanner;
 import '../widgets/password_prompt_sheet.dart';
+import '../widgets/provider_proof_sheet.dart';
 import '../widgets/social_sign_in_buttons.dart';
 import '../widgets/status_pill.dart';
 
@@ -46,6 +49,13 @@ class _LinkedAccountsScreenState extends State<LinkedAccountsScreen> {
   SocialProvider? _busy;
   String? _error;
 
+  /// Whether this account has a password to prove itself with. False for an
+  /// account made with Apple/Google, which proves itself by signing in again
+  /// with a provider it already has instead. Null (not known yet, or an older
+  /// backend) is treated as "has one", the profile screen's rule: a password
+  /// prompt nobody can satisfy beats a link attempted with no proof.
+  bool? _hasPassword;
+
   @override
   void initState() {
     super.initState();
@@ -56,19 +66,32 @@ class _LinkedAccountsScreenState extends State<LinkedAccountsScreen> {
     final auth = widget.auth;
     if (auth.isChild || !auth.isSignedIn) return;
     try {
-      final linked = await auth.linkedProviders();
-      if (mounted) setState(() => _linked = linked);
+      final userId = auth.session!.userId;
+      final results = await Future.wait([
+        auth.linkedProviders(),
+        auth.api
+            .getProfile(userId, viewerUserId: userId)
+            .then<Object?>((u) => u?.hasPassword)
+            .catchError((Object _) => null),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _linked = results[0] as List<SocialProvider>;
+        _hasPassword = results[1] as bool?;
+      });
     } catch (_) {
       // Offline or an older backend. Null keeps the cards honest about not
       // knowing.
     }
   }
 
-  /// Attaches or detaches a provider, password-gated in both directions.
+  /// Attaches or detaches a provider, proof-gated in both directions.
   ///
-  /// Linking runs the native provider sheet FIRST and asks for the password
+  /// Linking runs the native provider sheet FIRST and asks for the proof
   /// second: the provider flow is the one that can be cancelled casually, and
   /// making someone type their password before finding that out would be rude.
+  /// A sign-in that already belongs to another account opens the merge page
+  /// ([AccountMergeScreen]) instead of failing.
   Future<void> _toggle(SocialProvider provider) async {
     final auth = widget.auth;
     if (auth.isChild || _busy != null) return;
@@ -94,23 +117,25 @@ class _LinkedAccountsScreenState extends State<LinkedAccountsScreen> {
       } else {
         final credential = await SocialSignIn.forProvider(provider);
         if (!mounted) return;
-        final password = await _askPassword(
-          title: AppLocalizations.of(
-            context,
-          ).laLinkProvider(provider.label),
-          actionLabel: AppLocalizations.of(
-            context,
-          ).laLink,
-          subtitle: AppLocalizations.of(
-            context,
-          ).linkedAccountsScreenLinkSubtitle(provider.label),
-        );
-        if (password == null) return;
+        final proof = await _proveOwnership(provider);
+        if (proof == null || !mounted) return;
         setState(() => _busy = provider);
-        await auth.linkSocialIdentity(
-          password: password,
+        final offer = await auth.linkSocialIdentity(
+          password: proof.password,
+          proof: proof.credential,
           credential: credential,
         );
+        if (offer != null && mounted) {
+          // The sign-in belongs to another of this person's accounts. The card
+          // stops spinning: the decision is the merge page's now.
+          setState(() => _busy = null);
+          await Navigator.of(context).push<bool>(
+            MaterialPageRoute(
+              builder: (_) => AccountMergeScreen(auth: auth, offer: offer),
+            ),
+          );
+          if (!mounted) return;
+        }
       }
       await _refresh();
     } on SocialSignInCancelled {
@@ -124,6 +149,41 @@ class _LinkedAccountsScreenState extends State<LinkedAccountsScreen> {
     } finally {
       if (mounted) setState(() => _busy = null);
     }
+  }
+
+  /// The proof that whoever holds the phone owns THIS account, collected
+  /// after the provider sheet (which is the step people back out of casually).
+  /// A password when the account has one; otherwise a fresh sign-in with a
+  /// provider already linked here. Null when the person backed out.
+  Future<({String? password, SocialCredential? credential})?> _proveOwnership(
+    SocialProvider adding,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final linked = (_linked ?? const <SocialProvider>[])
+        .where((p) => p != adding)
+        .toList();
+    if (_hasPassword != false || linked.isEmpty) {
+      final password = await _askPassword(
+        title: l10n.laLinkProvider(adding.label),
+        actionLabel: l10n.laLink,
+        subtitle: l10n.linkedAccountsScreenLinkSubtitle(adding.label),
+      );
+      return password == null ? null : (password: password, credential: null);
+    }
+    final pick = await showAdaptiveSheet<SocialProvider>(
+      context,
+      builder: (_) => ProviderProofSheet(
+        providers: linked,
+        title: l10n.linkedAccountsProofTitle,
+        subtitle: l10n.linkedAccountsProofSubtitle,
+      ),
+    );
+    if (pick == null) return null;
+    // Without this the SDK hands back the last account silently, and the
+    // "proof" becomes a token nobody re-authorised.
+    await SocialSignIn.forgetProviders();
+    final credential = await SocialSignIn.forProvider(pick);
+    return (password: null, credential: credential);
   }
 
   Future<String?> _askPassword({

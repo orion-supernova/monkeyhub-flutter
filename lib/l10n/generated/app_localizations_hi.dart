@@ -2728,24 +2728,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bananasErrGeneric => 'यह नहीं हो पाया। फिर कोशिश करें।';
 
   @override
-  String get bananasBundleAnimals => 'जानवर फाइटर';
-
-  @override
-  String get bananasBundleLegends => 'लेजेंड फाइटर';
-
-  @override
-  String get bananasBundleStages => 'सभी स्टेज';
-
-  @override
-  String get bananasBundleLooks => 'दोनों लुक';
-
-  @override
-  String get bananasBundleFist => 'पूरा Jungle Fist';
-
-  @override
-  String get bananasBundleGamenight => 'गेम नाइट';
-
-  @override
   String get bananasItemFallback => 'एक अनलॉक';
 
   @override
@@ -17056,6 +17038,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bananasGroupBundles => 'बंडल';
 
   @override
+  String get bananasBundleAnimals => 'जानवर फाइटर';
+
+  @override
+  String get bananasBundleLegends => 'लेजेंड फाइटर';
+
+  @override
+  String get bananasBundleStages => 'सभी स्टेज';
+
+  @override
+  String get bananasBundleLooks => 'दोनों लुक';
+
+  @override
+  String get bananasBundleFist => 'पूरा Jungle Fist';
+
+  @override
+  String get bananasBundleGamenight => 'गेम नाइट';
+
+  @override
   String get bananasStageTemple => 'मंदिर';
 
   @override
@@ -17495,4 +17495,116 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => 'आज़माकर देखें';
+
+  @override
+  String get accountMergeTitle => 'खाते मिलाएं';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return 'यह $provider साइन-इन पहले से @$username का है। क्या दोनों को एक खाता बना दें?';
+  }
+
+  @override
+  String get accountMergeKeepHeader => 'कौन सा खाता रखें?';
+
+  @override
+  String get accountMergeSignedInHere => 'यहां साइन इन है';
+
+  @override
+  String accountMergeSince(String date) {
+    return '$date से';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चैट',
+      one: '1 चैट',
+      zero: 'कोई चैट नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '$count+ चैट';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दोस्त',
+      one: '1 दोस्त',
+      zero: 'अभी कोई दोस्त नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '$count+ दोस्त';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      'सब कुछ उस खाते में चला जाता है जिसे आप रखते हैं: चैट, दोस्त, फ़ोटो, मोमेंट, गेम रिकॉर्ड, केले और साइन-इन। फिर दूसरा खाता हटा दिया जाता है।';
+
+  @override
+  String get accountMergeKeptKeeps =>
+      'रखा गया खाता अपना यूज़रनेम और पासवर्ड बनाए रखता है। एक ही व्यक्ति के साथ दो चैट एक हो जाती हैं।';
+
+  @override
+  String accountMergeAction(String username) {
+    return '@$username रखें और मिलाएं';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return '@$username रखें';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return '@$username हटाएं?';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return 'पहले @$from का सब कुछ @$to में चला जाता है, फिर @$from हटा दिया जाता है।';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return 'पहले @$from का सब कुछ @$to में चला जाता है, फिर @$from हटा दिया जाता है। यह डिवाइस @$to पर चला जाएगा।';
+  }
+
+  @override
+  String get accountMergeConfirmAction => 'मिलाएं';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return '@$username को इस खाते में मिलाया जा रहा है। चैट और दोस्त अगले एक मिनट में आ जाएंगे।';
+  }
+
+  @override
+  String get authErrorMergeOfferGone =>
+      'मिलाने का यह विकल्प समाप्त हो गया। मिलाने के लिए खाता फिर से लिंक करें।';
+
+  @override
+  String get authErrorSocialProofMismatch =>
+      'यह वह Apple या Google खाता नहीं है जिससे यह खाता साइन इन करता है।';
+
+  @override
+  String get authErrorMergeRefused => 'इन दोनों खातों को मिलाया नहीं जा सकता।';
+
+  @override
+  String get linkedAccountsProofTitle => 'पुष्टि करें कि यह आप हैं';
+
+  @override
+  String get linkedAccountsProofSubtitle =>
+      'यहां इस्तेमाल होने वाले खाते से फिर से साइन इन करें, ताकि कोई और इसमें साइन-इन न जोड़ सके।';
 }

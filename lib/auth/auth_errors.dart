@@ -83,6 +83,14 @@ Map<String, String> authErrorMessages(AppLocalizations l10n) => {
   'SOCIAL_LINKED_TO_OTHER_ACCOUNT': l10n.authErrorSocialLinkedToOtherAccount,
   'SOCIAL_ALREADY_LINKED': l10n.authErrorSocialAlreadyLinked,
   'SOCIAL_NOT_LINKED': l10n.authErrorSocialNotLinked,
+  // socialAuth.ERR_PROOF_MISMATCH: the re-confirm sign-in of a password-less
+  // account resolved to some other account (or none).
+  'SOCIAL_PROOF_MISMATCH': l10n.authErrorSocialProofMismatch,
+  // accountMergeLink.ERR_OFFER_GONE: spent, dismissed or past its ten minutes.
+  'MERGE_OFFER_GONE': l10n.authErrorMergeOfferGone,
+  // accountMergeCore.ERR_MERGE_REFUSED (`MERGE_REFUSED:<why>`): one account
+  // was suspended, deleted or became ineligible after the offer was made.
+  'MERGE_REFUSED': l10n.authErrorMergeRefused,
   // socialAuth.ERR_LAST_CREDENTIAL. There is no email in this app, so an
   // account with nothing left to sign in with is gone for good.
   'SOCIAL_LAST_CREDENTIAL': l10n.authErrorSocialLastCredential,

@@ -114,15 +114,45 @@ rows found and the collisions, the DM renames and folds, the survivor fields it
 would fill and any refusal. `npx convex run accountMerge:staffMerge` with the
 same args starts the job and returns its id; `deletions:summary` shows progress.
 
-**In app (next):** Settings > Linked accounts > Link Google/Apple. Today a
-sign-in that belongs to another account answers `SOCIAL_LINKED_TO_OTHER_ACCOUNT`.
-Instead the server stores a **merge offer** (10 minutes, one per user: the
-verified provider token is the proof she owns the other account) and the app
-shows: "This Google account is already MonkeyHub @ecgi. Merge them?" with both
-accounts (avatar, handle, member since) and a choice of which to keep. Confirm
-starts the same job. If she keeps the other account, the reply carries a session
-for it and the app switches. Refused for child accounts, staff accounts,
-suspended accounts and a guardian whose child is the other account.
+**In app (built 2026-12-02):** Settings > Linked accounts > Link Google/Apple.
+
+1. The provider sheet runs first (the step people back out of casually), then
+   the proof that the person holding the phone owns THIS account: the password,
+   or, for an account with no password (Apple/Google only), a fresh sign-in
+   with a provider already linked to it (`ProviderProofSheet`, the same proof
+   the rename flow uses). `socialAuth.link` now takes either; before this a
+   password-less account could not link a second provider at all.
+2. When the sign-in belongs to another account, `link` (sent with
+   `offerMerge: true`) answers with a **merge offer** instead of
+   `SOCIAL_LINKED_TO_OTHER_ACCOUNT` (`accountMergeLink.ts`). The verified
+   provider token is the proof of owning the other account. The offer is
+   bound to this account, lives 10 minutes, one per user (a new one replaces
+   it), and is spent by the first confirm or dismiss; a scheduled job deletes
+   an unused one. Builds that don't send `offerMerge` keep the old error.
+   Accounts that cannot merge (child, staff, suspended, going away) also keep
+   it. 10 offers per account per hour (`mergeoffer:` throttle).
+3. `AccountMergeScreen` (a page, because a sheet never holds a choice) shows
+   both accounts: face, name, handle, "Since <month>", chats and friends
+   (counted to 200, then "200+"), "Signed in here" on this device's account.
+   The fuller account (chats + friends, older on a tie) is preselected. The
+   button names the kept account; the confirm sheet names the one deleted.
+   Backing out or "Not now" dismisses the offer.
+4. `accountMergeLink.confirmLinkMerge` re-checks every refusal and starts the
+   same job (`reason: "linkMerge"`).
+   - **Keep this account:** the job merges the other in. A toast says chats
+     and friends arrive over the next minute.
+   - **Keep the other account:** this account is merged away, its sessions
+     (this device's included) revoked, and the reply carries a session for
+     the kept account, bound to this device. The app switches in place:
+     splash, old account's teardown (awaited), new account attached. The
+     session guard is latched for the confirm call so the old session's
+     revocation, reported by its live subscriptions, cannot sign the device
+     out mid-switch.
+
+The source's sign-ins (Apple/Google) move to the survivor in the start
+transaction, not only in the job: a sign-in with either provider lands in the
+kept account from that moment (`mintSession` refuses a tombstoned source, so
+before this a sign-in during the job failed for those seconds).
 
 ## Gates while the job runs
 
@@ -146,7 +176,8 @@ poison-row skipping and staff alerts.
 | Per moved row | 1 | 1 | subscriptions on that row (a moved message re-runs its room's open chat once) | 0 |
 | `walk` per source room | messages of that room, in pages | 1 per hit | as above | 0 |
 | Verify pass | 1 probe per rule (~150) plus the walks | 0 | none | 0 |
-| Merge offer (in app) | 2 | 1 (replaced, deleted on use or expiry check) | none | 0 |
+| Merge offer (in app) | 2 users + 2 `userRoomCounts` + up to 2×201 `friendships` (counted to 200) + 1 old offer | 1 insert (+ old one deleted) + 1 scheduled expiry | none | 0 |
+| Confirm | the offer + the start transaction above | 1 delete + the start transaction | as Start | 0 |
 
 This merge: ~40 moved rows, 2 folds (DM with muratcankoc, Saved Messages).
 A heavy account (100k messages) is about 70 transactions, minutes of background
@@ -161,5 +192,10 @@ indexed.
   is what a single account would have had.
 - **Append seqs, don't renumber.** Renumbering the kept room would invalidate
   every member's read cursor and every device's cached pages.
+- **A page, not a sheet, for the choice** (ui-architecture §10: a sheet is
+  the last stop and never holds a choice). The confirm sheet only confirms.
+- **Proof for password-less accounts is a fresh provider sign-in**, never the
+  session alone: an unlocked phone must not be enough to bolt a sign-in onto
+  an account, or to merge it into someone else's.
 - **Rejected: scanning whole tables for unindexed fields.** Bounded but grows
   with every user's data; the source's rooms are where those fields can be.

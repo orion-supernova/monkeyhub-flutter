@@ -2766,24 +2766,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bananasErrGeneric => 'لم تنجح العملية. حاول مرة أخرى.';
 
   @override
-  String get bananasBundleAnimals => 'المقاتلون الحيوانات';
-
-  @override
-  String get bananasBundleLegends => 'المقاتلون الأساطير';
-
-  @override
-  String get bananasBundleStages => 'كل الساحات';
-
-  @override
-  String get bananasBundleLooks => 'الشكلان معًا';
-
-  @override
-  String get bananasBundleFist => 'Jungle Fist كاملة';
-
-  @override
-  String get bananasBundleGamenight => 'ليلة الألعاب';
-
-  @override
   String get bananasItemFallback => 'عنصر مقفل';
 
   @override
@@ -17329,6 +17311,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bananasGroupBundles => 'الحزم';
 
   @override
+  String get bananasBundleAnimals => 'المقاتلون الحيوانات';
+
+  @override
+  String get bananasBundleLegends => 'المقاتلون الأساطير';
+
+  @override
+  String get bananasBundleStages => 'كل الساحات';
+
+  @override
+  String get bananasBundleLooks => 'الشكلان معًا';
+
+  @override
+  String get bananasBundleFist => 'Jungle Fist كاملة';
+
+  @override
+  String get bananasBundleGamenight => 'ليلة الألعاب';
+
+  @override
   String get bananasStageTemple => 'المعبد';
 
   @override
@@ -17772,4 +17772,122 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => 'جرّبها';
+
+  @override
+  String get accountMergeTitle => 'دمج الحسابين';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return 'تسجيل الدخول عبر $provider هذا مرتبط بالفعل بـ @$username. هل تريد جعلهما حسابًا واحدًا؟';
+  }
+
+  @override
+  String get accountMergeKeepHeader => 'أي حساب تريد الإبقاء عليه؟';
+
+  @override
+  String get accountMergeSignedInHere => 'مسجّل الدخول هنا';
+
+  @override
+  String accountMergeSince(String date) {
+    return 'منذ $date';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count محادثة',
+      many: '$count محادثة',
+      few: '$count محادثات',
+      two: 'محادثتان',
+      one: 'محادثة واحدة',
+      zero: 'لا محادثات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '+$count محادثة';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صديق',
+      many: '$count صديقًا',
+      few: '$count أصدقاء',
+      two: 'صديقان',
+      one: 'صديق واحد',
+      zero: 'لا أصدقاء بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '+$count صديق';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      'ينتقل كل شيء إلى الحساب الذي تحتفظ به: المحادثات والأصدقاء والصور واللحظات وسجلات الألعاب والموز وطرق تسجيل الدخول. ثم يُحذف الحساب الآخر.';
+
+  @override
+  String get accountMergeKeptKeeps =>
+      'يحتفظ الحساب الباقي باسم المستخدم وكلمة المرور. وتصبح محادثتان مع الشخص نفسه محادثة واحدة.';
+
+  @override
+  String accountMergeAction(String username) {
+    return 'الإبقاء على @$username والدمج';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return 'الإبقاء على @$username';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return 'حذف @$username؟';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return 'ينتقل كل ما في @$from إلى @$to أولًا، ثم يُحذف @$from.';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return 'ينتقل كل ما في @$from إلى @$to أولًا، ثم يُحذف @$from. وينتقل هذا الجهاز إلى @$to.';
+  }
+
+  @override
+  String get accountMergeConfirmAction => 'دمج';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return 'جارٍ دمج @$username في هذا الحساب. ستصل المحادثات والأصدقاء خلال الدقيقة القادمة.';
+  }
+
+  @override
+  String get authErrorMergeOfferGone =>
+      'انتهت صلاحية عرض الدمج هذا. اربط الحساب مرة أخرى للدمج.';
+
+  @override
+  String get authErrorSocialProofMismatch =>
+      'هذا ليس حساب Apple أو Google الذي يُستخدم لتسجيل الدخول إلى هذا الحساب.';
+
+  @override
+  String get authErrorMergeRefused => 'لا يمكن دمج هذين الحسابين.';
+
+  @override
+  String get linkedAccountsProofTitle => 'أكّد أنك أنت';
+
+  @override
+  String get linkedAccountsProofSubtitle =>
+      'سجّل الدخول مرة أخرى بالحساب الذي تستخدمه هنا، حتى لا يتمكن أحد غيرك من إضافة طريقة دخول إليه.';
 }

@@ -279,6 +279,18 @@ class SessionGuard {
     onSessionLost?.call();
   }
 
+  /// This device is about to lose its session ON PURPOSE: a merge that keeps
+  /// the other account revokes this one server-side, and the old account's
+  /// subscriptions report it before the switch has finished. Latches the
+  /// guard so that news does not sign the device out mid-switch. The next
+  /// sign-in's [reset] re-arms it; [cancelExpectedLoss] does if the call
+  /// failed and the session lives on.
+  void expectLoss() => _lost = true;
+
+  /// Undoes [expectLoss] when the call that would have ended the session did
+  /// not.
+  void cancelExpectedLoss() => _lost = false;
+
   /// Re-arm after a successful sign-in, so a later loss is noticed again.
   void reset() {
     _lost = false;

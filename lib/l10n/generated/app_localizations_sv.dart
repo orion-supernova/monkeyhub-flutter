@@ -2739,24 +2739,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get bananasErrGeneric => 'Det funkade inte. Försök igen.';
 
   @override
-  String get bananasBundleAnimals => 'Djurfighters';
-
-  @override
-  String get bananasBundleLegends => 'Legendfighters';
-
-  @override
-  String get bananasBundleStages => 'Alla banor';
-
-  @override
-  String get bananasBundleLooks => 'Båda looksen';
-
-  @override
-  String get bananasBundleFist => 'Jungle Fist, komplett';
-
-  @override
-  String get bananasBundleGamenight => 'Spelkväll';
-
-  @override
   String get bananasItemFallback => 'en upplåsning';
 
   @override
@@ -17121,6 +17103,24 @@ class AppLocalizationsSv extends AppLocalizations {
   String get bananasGroupBundles => 'Paket';
 
   @override
+  String get bananasBundleAnimals => 'Djurfighters';
+
+  @override
+  String get bananasBundleLegends => 'Legendfighters';
+
+  @override
+  String get bananasBundleStages => 'Alla banor';
+
+  @override
+  String get bananasBundleLooks => 'Båda looksen';
+
+  @override
+  String get bananasBundleFist => 'Jungle Fist, komplett';
+
+  @override
+  String get bananasBundleGamenight => 'Spelkväll';
+
+  @override
   String get bananasStageTemple => 'Templet';
 
   @override
@@ -17565,4 +17565,116 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => 'Prova dem';
+
+  @override
+  String get accountMergeTitle => 'Slå ihop konton';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return 'Den här $provider-inloggningen hör redan till @$username. Vill du göra dem till ett konto?';
+  }
+
+  @override
+  String get accountMergeKeepHeader => 'Vilket konto ska vara kvar?';
+
+  @override
+  String get accountMergeSignedInHere => 'Inloggad här';
+
+  @override
+  String accountMergeSince(String date) {
+    return 'Sedan $date';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chattar',
+      one: '1 chatt',
+      zero: 'Inga chattar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '$count+ chattar';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vänner',
+      one: '1 vän',
+      zero: 'Inga vänner än',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '$count+ vänner';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      'Allt flyttas till kontot du behåller: chattar, vänner, foton, ögonblick, spelrekord, bananer och inloggningar. Sedan raderas det andra kontot.';
+
+  @override
+  String get accountMergeKeptKeeps =>
+      'Kontot du behåller behåller sitt användarnamn och lösenord. Två chattar med samma person blir en.';
+
+  @override
+  String accountMergeAction(String username) {
+    return 'Behåll @$username och slå ihop';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return 'Behåll @$username';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return 'Radera @$username?';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return 'Allt i @$from flyttas först till @$to, sedan raderas @$from.';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return 'Allt i @$from flyttas först till @$to, sedan raderas @$from. Den här enheten byter till @$to.';
+  }
+
+  @override
+  String get accountMergeConfirmAction => 'Slå ihop';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return 'Slår ihop @$username med det här kontot. Chattar och vänner kommer inom en minut.';
+  }
+
+  @override
+  String get authErrorMergeOfferGone =>
+      'Erbjudandet att slå ihop har gått ut. Länka kontot igen för att slå ihop.';
+
+  @override
+  String get authErrorSocialProofMismatch =>
+      'Det är inte Apple- eller Google-kontot som det här kontot loggar in med.';
+
+  @override
+  String get authErrorMergeRefused => 'De här två kontona kan inte slås ihop.';
+
+  @override
+  String get linkedAccountsProofTitle => 'Bekräfta att det är du';
+
+  @override
+  String get linkedAccountsProofSubtitle =>
+      'Logga in igen med kontot du använder här, så att ingen annan kan lägga till en inloggning.';
 }

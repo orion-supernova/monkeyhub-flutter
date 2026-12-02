@@ -66,6 +66,10 @@ void main() {
       'SOCIAL_LINKED_TO_OTHER_ACCOUNT',
       'SOCIAL_NOT_LINKED',
       'SOCIAL_LAST_CREDENTIAL',
+      'SOCIAL_PROOF_MISMATCH',
+      // accountMergeLink.ts / accountMergeCore.ts: the in-app merge offer.
+      'MERGE_OFFER_GONE',
+      'MERGE_REFUSED',
       // socialAuth.normaliseUsername, shared with users.applyUsernameChange —
       // so this now reaches the rename sheet as well as the three signup paths.
       'USERNAME_INVALID',

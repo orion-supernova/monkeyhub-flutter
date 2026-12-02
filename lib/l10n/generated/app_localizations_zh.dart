@@ -2588,24 +2588,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bananasErrGeneric => '没成功，请再试一次。';
 
   @override
-  String get bananasBundleAnimals => '动物角色';
-
-  @override
-  String get bananasBundleLegends => '传奇角色';
-
-  @override
-  String get bananasBundleStages => '全部场景';
-
-  @override
-  String get bananasBundleLooks => '两种画风';
-
-  @override
-  String get bananasBundleFist => 'Jungle Fist 全套';
-
-  @override
-  String get bananasBundleGamenight => '游戏之夜';
-
-  @override
   String get bananasItemFallback => '一项解锁';
 
   @override
@@ -16206,6 +16188,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bananasGroupBundles => '套装';
 
   @override
+  String get bananasBundleAnimals => '动物角色';
+
+  @override
+  String get bananasBundleLegends => '传奇角色';
+
+  @override
+  String get bananasBundleStages => '全部场景';
+
+  @override
+  String get bananasBundleLooks => '两种画风';
+
+  @override
+  String get bananasBundleFist => 'Jungle Fist 全套';
+
+  @override
+  String get bananasBundleGamenight => '游戏之夜';
+
+  @override
   String get bananasStageTemple => '神殿';
 
   @override
@@ -16629,4 +16629,110 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => '试用看看';
+
+  @override
+  String get accountMergeTitle => '合并账号';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return '此 $provider 登录已属于 @$username。要把两个账号合并成一个吗？';
+  }
+
+  @override
+  String get accountMergeKeepHeader => '保留哪个账号？';
+
+  @override
+  String get accountMergeSignedInHere => '本设备已登录';
+
+  @override
+  String accountMergeSince(String date) {
+    return '自 $date 起';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个聊天',
+      zero: '没有聊天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '$count+ 个聊天';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 位好友',
+      zero: '还没有好友',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '$count+ 位好友';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      '所有内容都会移到你保留的账号：聊天、好友、照片、瞬间、游戏记录、香蕉和登录方式。随后另一个账号会被删除。';
+
+  @override
+  String get accountMergeKeptKeeps => '保留的账号沿用其用户名和密码。与同一个人的两个聊天会合并为一个。';
+
+  @override
+  String accountMergeAction(String username) {
+    return '保留 @$username 并合并';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return '保留 @$username';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return '删除 @$username？';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return '@$from 中的所有内容会先移到 @$to，然后 @$from 会被删除。';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return '@$from 中的所有内容会先移到 @$to，然后 @$from 会被删除。本设备将切换到 @$to。';
+  }
+
+  @override
+  String get accountMergeConfirmAction => '合并';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return '正在把 @$username 合并到此账号。聊天和好友将在一分钟内出现。';
+  }
+
+  @override
+  String get authErrorMergeOfferGone => '此合并邀请已过期。请重新关联该账号再合并。';
+
+  @override
+  String get authErrorSocialProofMismatch => '这不是此账号用来登录的 Apple 或 Google 账号。';
+
+  @override
+  String get authErrorMergeRefused => '这两个账号无法合并。';
+
+  @override
+  String get linkedAccountsProofTitle => '确认是你本人';
+
+  @override
+  String get linkedAccountsProofSubtitle => '请用你在这里使用的账号重新登录，以免他人为它添加登录方式。';
 }

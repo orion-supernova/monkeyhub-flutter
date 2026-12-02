@@ -43,6 +43,7 @@ import '../widgets/recovery_banner.dart';
 import '../widgets/sheet_kit.dart';
 import '../widgets/social_sign_in_buttons.dart';
 import '../widgets/report_sheet.dart';
+import '../widgets/provider_proof_sheet.dart';
 import '../widgets/user_avatar.dart';
 import '../widgets/username_status_label.dart';
 import 'approvals_screen.dart';
@@ -431,7 +432,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
     return showAdaptiveSheet<SocialProvider>(
       context,
-      builder: (_) => _RenameProviderSheet(providers: linked),
+      builder: (_) => ProviderProofSheet(
+        providers: linked,
+        title: AppLocalizations.of(context).profileScreenUsernameProviderTitle,
+      ),
     );
   }
 
@@ -1712,23 +1716,6 @@ class _GuardiansRow extends StatelessWidget {
 /// vendor-branded down to the hex and supply their own titles — Apple's comes
 /// from AuthenticationServices, never from an ARB key — so this contributes a
 /// heading and nothing else.
-class _RenameProviderSheet extends StatelessWidget {
-  const _RenameProviderSheet({required this.providers});
-
-  final List<SocialProvider> providers;
-
-  @override
-  Widget build(BuildContext context) => SheetFrame(
-        title: AppLocalizations.of(context).profileScreenUsernameProviderTitle,
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-        child: SocialSignInButtons(
-          only: providers,
-          dividerLabel: null,
-          onProvider: (p) => Navigator.of(context).pop(p),
-        ),
-      );
-}
-
 class _EditFieldSheet extends StatefulWidget {
   const _EditFieldSheet({
     required this.title,

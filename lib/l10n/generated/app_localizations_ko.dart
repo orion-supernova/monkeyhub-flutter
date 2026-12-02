@@ -2624,24 +2624,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bananasErrGeneric => '실패했어요. 다시 시도해 주세요.';
 
   @override
-  String get bananasBundleAnimals => '동물 파이터';
-
-  @override
-  String get bananasBundleLegends => '전설 파이터';
-
-  @override
-  String get bananasBundleStages => '모든 스테이지';
-
-  @override
-  String get bananasBundleLooks => '두 가지 룩';
-
-  @override
-  String get bananasBundleFist => 'Jungle Fist 올인원';
-
-  @override
-  String get bananasBundleGamenight => '게임의 밤';
-
-  @override
   String get bananasItemFallback => '잠금 해제 항목';
 
   @override
@@ -16382,6 +16364,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bananasGroupBundles => '번들';
 
   @override
+  String get bananasBundleAnimals => '동물 파이터';
+
+  @override
+  String get bananasBundleLegends => '전설 파이터';
+
+  @override
+  String get bananasBundleStages => '모든 스테이지';
+
+  @override
+  String get bananasBundleLooks => '두 가지 룩';
+
+  @override
+  String get bananasBundleFist => 'Jungle Fist 올인원';
+
+  @override
+  String get bananasBundleGamenight => '게임의 밤';
+
+  @override
   String get bananasStageTemple => '사원';
 
   @override
@@ -16807,4 +16807,113 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => '미리 보기';
+
+  @override
+  String get accountMergeTitle => '계정 합치기';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return '이 $provider 로그인은 이미 @$username 계정에 연결되어 있어요. 하나의 계정으로 합칠까요?';
+  }
+
+  @override
+  String get accountMergeKeepHeader => '남길 계정';
+
+  @override
+  String get accountMergeSignedInHere => '이 기기에서 로그인됨';
+
+  @override
+  String accountMergeSince(String date) {
+    return '$date부터';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '채팅 $count개',
+      zero: '채팅 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '채팅 $count개 이상';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '친구 $count명',
+      zero: '아직 친구 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '친구 $count명 이상';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      '채팅, 친구, 사진, 모먼트, 게임 기록, 바나나, 로그인 방법까지 모두 남기는 계정으로 옮겨져요. 그다음 다른 계정은 삭제돼요.';
+
+  @override
+  String get accountMergeKeptKeeps =>
+      '남기는 계정의 사용자 이름과 비밀번호는 그대로예요. 같은 사람과의 채팅 두 개는 하나로 합쳐져요.';
+
+  @override
+  String accountMergeAction(String username) {
+    return '@$username 남기고 합치기';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return '@$username 남기기';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return '@$username을(를) 삭제할까요?';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return '먼저 @$from의 모든 것이 @$to(으)로 옮겨진 뒤 @$from은(는) 삭제돼요.';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return '먼저 @$from의 모든 것이 @$to(으)로 옮겨진 뒤 @$from은(는) 삭제돼요. 이 기기는 @$to(으)로 전환돼요.';
+  }
+
+  @override
+  String get accountMergeConfirmAction => '합치기';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return '@$username을(를) 이 계정으로 합치는 중이에요. 채팅과 친구는 1분 안에 들어와요.';
+  }
+
+  @override
+  String get authErrorMergeOfferGone => '합치기 제안이 만료됐어요. 합치려면 계정을 다시 연결해 주세요.';
+
+  @override
+  String get authErrorSocialProofMismatch =>
+      '이 계정에 로그인할 때 쓰는 Apple 또는 Google 계정이 아니에요.';
+
+  @override
+  String get authErrorMergeRefused => '이 두 계정은 합칠 수 없어요.';
+
+  @override
+  String get linkedAccountsProofTitle => '본인 확인';
+
+  @override
+  String get linkedAccountsProofSubtitle =>
+      '다른 사람이 로그인 방법을 추가하지 못하도록, 여기서 쓰는 계정으로 다시 로그인해 주세요.';
 }

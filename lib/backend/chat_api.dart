@@ -5,6 +5,7 @@ import '../auth/recovery_phrase.dart';
 import '../auth/session_store.dart';
 import '../auth/social_sign_in.dart';
 import '../legal_links.dart';
+import '../models/account_merge.dart';
 import '../models/chat_message.dart';
 import '../models/chat_room.dart';
 import '../models/chat_user.dart';
@@ -335,22 +336,67 @@ class ChatApi {
 
   /// Attaches a provider to an account that already exists.
   ///
-  /// Password-authenticated for the same reason [setRecoveryKey] is: without it
-  /// this would let anyone who learned a `userId` bolt their own Apple ID onto
-  /// that account and sign in as it.
-  Future<void> linkSocialIdentity({
+  /// Proved, beyond the session, by the [password] or, for an account that
+  /// signs in only with Apple/Google, by [proof]: a fresh credential from a
+  /// provider already linked to it. Without that this would let anyone holding
+  /// an unlocked phone bolt their own Apple ID onto the account.
+  ///
+  /// Returns a [MergeOffer] when the sign-in already belongs to another
+  /// account (sent with `offerMerge`), null when it was linked.
+  Future<MergeOffer?> linkSocialIdentity({
     required String userId,
-    required String password,
+    String? password,
+    SocialCredential? proof,
     required SocialCredential credential,
   }) async {
-    await _cv.action('socialAuth:link', {
+    final res = await _cv.action('socialAuth:link', {
       'userId': userId,
-      'passwordHash': sha256Hash(password),
+      if (password != null) 'passwordHash': sha256Hash(password),
       'provider': credential.provider.wire,
       'idToken': credential.idToken,
       if (credential.rawNonce != null) 'rawNonce': credential.rawNonce,
       if (credential.authorizationCode != null)
         'authorizationCode': credential.authorizationCode,
+      if (proof != null) ...{
+        'proofProvider': proof.provider.wire,
+        'proofIdToken': proof.idToken,
+        if (proof.rawNonce != null) 'proofRawNonce': proof.rawNonce,
+      },
+      'offerMerge': true,
+    });
+    return MergeOffer.maybeFromJson(res);
+  }
+
+  /// Confirms a [MergeOffer]. Keeping the current account merges the other
+  /// into it and returns null; keeping the other merges this one away and
+  /// returns a session for the other account, bound to this device.
+  Future<AuthResult?> confirmLinkMerge({
+    required String userId,
+    required String offerId,
+    required bool keepCurrent,
+  }) async {
+    final res = await _cv.mutation('accountMergeLink:confirmLinkMerge', {
+      'userId': userId,
+      'offerId': offerId,
+      'keep': keepCurrent ? 'current' : 'other',
+      'deviceId': await DeviceIdentity.ensure(),
+      'deviceSecret': await DeviceIdentity.ensureSecret(),
+    });
+    if (res is Map && res['status'] == 'switched') {
+      return AuthResult.fromJson(res.cast<String, dynamic>());
+    }
+    return null;
+  }
+
+  /// Drops an offer the person decided against. Best effort: it expires on
+  /// its own within minutes.
+  Future<void> dismissLinkMerge({
+    required String userId,
+    required String offerId,
+  }) async {
+    await _cv.mutation('accountMergeLink:dismissLinkMerge', {
+      'userId': userId,
+      'offerId': offerId,
     });
   }
 

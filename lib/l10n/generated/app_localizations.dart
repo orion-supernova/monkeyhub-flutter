@@ -4761,42 +4761,6 @@ abstract class AppLocalizations {
   /// **'That didn’t work. Try again.'**
   String get bananasErrGeneric;
 
-  /// Bundle name: Animals.
-  ///
-  /// In en, this message translates to:
-  /// **'Animal fighters'**
-  String get bananasBundleAnimals;
-
-  /// Bundle name: Legends.
-  ///
-  /// In en, this message translates to:
-  /// **'Legend fighters'**
-  String get bananasBundleLegends;
-
-  /// Bundle name: Stages.
-  ///
-  /// In en, this message translates to:
-  /// **'All stages'**
-  String get bananasBundleStages;
-
-  /// Bundle name: Looks.
-  ///
-  /// In en, this message translates to:
-  /// **'Both looks'**
-  String get bananasBundleLooks;
-
-  /// Bundle name: Fist.
-  ///
-  /// In en, this message translates to:
-  /// **'Jungle Fist, complete'**
-  String get bananasBundleFist;
-
-  /// Bundle name: Gamenight.
-  ///
-  /// In en, this message translates to:
-  /// **'Game night'**
-  String get bananasBundleGamenight;
-
   /// Fallback when an item id is not known to this app version.
   ///
   /// In en, this message translates to:
@@ -28153,6 +28117,42 @@ abstract class AppLocalizations {
   /// **'Bundles'**
   String get bananasGroupBundles;
 
+  /// Bundle name: Animals.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal fighters'**
+  String get bananasBundleAnimals;
+
+  /// Bundle name: Legends.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend fighters'**
+  String get bananasBundleLegends;
+
+  /// Bundle name: Stages.
+  ///
+  /// In en, this message translates to:
+  /// **'All stages'**
+  String get bananasBundleStages;
+
+  /// Bundle name: Looks.
+  ///
+  /// In en, this message translates to:
+  /// **'Both looks'**
+  String get bananasBundleLooks;
+
+  /// Bundle name: Fist.
+  ///
+  /// In en, this message translates to:
+  /// **'Jungle Fist, complete'**
+  String get bananasBundleFist;
+
+  /// Bundle name: Gamenight.
+  ///
+  /// In en, this message translates to:
+  /// **'Game night'**
+  String get bananasBundleGamenight;
+
   /// Name of the Temple fight stage.
   ///
   /// In en, this message translates to:
@@ -28896,6 +28896,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try them on'**
   String get bananasShopTryOn;
+
+  /// Large title of the page offered when an Apple/Google sign-in being linked already belongs to another MonkeyHub account.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge accounts'**
+  String get accountMergeTitle;
+
+  /// Under the merge page title. provider is Apple or Google; username is the other MonkeyHub account's handle (no @, the string adds it).
+  ///
+  /// In en, this message translates to:
+  /// **'This {provider} sign-in already belongs to @{username}. Make them one account?'**
+  String accountMergeSubtitle(String provider, String username);
+
+  /// Section header above the two account cards on the merge page; the person picks the one to keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep which account?'**
+  String get accountMergeKeepHeader;
+
+  /// Small tag on the merge page's card for the account this device is signed in to.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in here'**
+  String get accountMergeSignedInHere;
+
+  /// On a merge page account card: when the account was created. date is a localized month and year, e.g. 'Sep 2026'.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String accountMergeSince(String date);
+
+  /// On a merge page account card: how many chats the account is in.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No chats} one{1 chat} other{{count} chats}}'**
+  String accountMergeChats(int count);
+
+  /// On a merge page account card when the chat count is above the cap; count is the cap (200), shown as '200+ chats'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}+ chats'**
+  String accountMergeChatsCapped(int count);
+
+  /// On a merge page account card: how many friends the account has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No friends yet} one{1 friend} other{{count} friends}}'**
+  String accountMergeFriends(int count);
+
+  /// On a merge page account card when the friend count is above the cap; count is the cap (200), shown as '200+ friends'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}+ friends'**
+  String accountMergeFriendsCapped(int count);
+
+  /// Note on the merge page explaining what happens.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything moves to the account you keep: chats, friends, photos, moments, game records, bananas and sign-ins. Then the other account is deleted.'**
+  String get accountMergeWhatMoves;
+
+  /// Second note on the merge page: what the kept account keeps, and that duplicate chats fold.
+  ///
+  /// In en, this message translates to:
+  /// **'The kept account keeps its username and password. Two chats with the same person become one.'**
+  String get accountMergeKeptKeeps;
+
+  /// Merge page main button; username is the account picked to keep (no @, the string adds it).
+  ///
+  /// In en, this message translates to:
+  /// **'Keep @{username} and merge'**
+  String accountMergeAction(String username);
+
+  /// Screen-reader label for an account card on the merge page; username has no @.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep @{username}'**
+  String accountMergeKeepSemantic(String username);
+
+  /// Headline of the final confirmation before a merge; username is the account that will be deleted (no @).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete @{username}?'**
+  String accountMergeConfirmHeadline(String username);
+
+  /// Body of the final merge confirmation when this device keeps its account. from is deleted, to is kept (handles, no @).
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in @{from} moves to @{to} first, then @{from} is deleted.'**
+  String accountMergeConfirmBodyStay(String from, String to);
+
+  /// Body of the final merge confirmation when the person keeps the OTHER account, so this device switches to it. from is deleted, to is kept (handles, no @).
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in @{from} moves to @{to} first, then @{from} is deleted. This device switches to @{to}.'**
+  String accountMergeConfirmBodySwitch(String from, String to);
+
+  /// Confirm button of the final merge confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get accountMergeConfirmAction;
+
+  /// Toast after a merge into this account started; username is the account being merged in (no @).
+  ///
+  /// In en, this message translates to:
+  /// **'Merging @{username} into this account. Chats and friends arrive over the next minute.'**
+  String accountMergeStartedToast(String username);
+
+  /// Shown when MERGE_OFFER_GONE comes back: the merge offer expired or was already used.
+  ///
+  /// In en, this message translates to:
+  /// **'That merge offer expired. Link the account again to merge.'**
+  String get authErrorMergeOfferGone;
+
+  /// Shown when SOCIAL_PROOF_MISMATCH comes back: the re-confirm sign-in is not one this account uses.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t the Apple or Google account this account signs in with.'**
+  String get authErrorSocialProofMismatch;
+
+  /// Shown when MERGE_REFUSED comes back: one of the accounts can no longer be merged (suspended, deleted, supervised).
+  ///
+  /// In en, this message translates to:
+  /// **'These two accounts can\'t be merged.'**
+  String get authErrorMergeRefused;
+
+  /// Title of the sheet asking a password-less account to sign in again with a provider it already uses, before linking another.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get linkedAccountsProofTitle;
+
+  /// Under linkedAccountsProofTitle: why the extra sign-in is asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again with the account you use here, so nobody else can add a sign-in to it.'**
+  String get linkedAccountsProofSubtitle;
 }
 
 class _AppLocalizationsDelegate

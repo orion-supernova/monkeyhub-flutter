@@ -7,6 +7,7 @@ import '../backend/chat_api.dart';
 import '../backend/convex_client.dart';
 import '../data/cache_store.dart';
 import '../diagnostics/diag_log.dart';
+import '../models/account_merge.dart';
 import '../models/family.dart';
 import '../push/device_identity.dart';
 import '../push/push_manager.dart';
@@ -143,19 +144,111 @@ class AuthService extends ChangeNotifier {
     await _adoptSession(res);
   }
 
-  /// Attaches a provider to the signed-in account, from Profile. The password
-  /// is what proves ownership — see `chat_api.linkSocialIdentity`.
-  Future<void> linkSocialIdentity({
-    required String password,
+  /// Attaches a provider to the signed-in account, from Linked Accounts.
+  ///
+  /// Proved by the [password], or by [proof] (a fresh sign-in with a provider
+  /// already on this account) when the account has no password. Returns a
+  /// [MergeOffer] when the sign-in belongs to another account.
+  Future<MergeOffer?> linkSocialIdentity({
+    String? password,
+    SocialCredential? proof,
     required SocialCredential credential,
   }) async {
     final s = _session;
-    if (s == null || s.isChild) return;
-    await _api.linkSocialIdentity(
+    if (s == null || s.isChild) return null;
+    return _api.linkSocialIdentity(
       userId: s.userId,
       password: password,
+      proof: proof,
       credential: credential,
     );
+  }
+
+  /// Confirms a merge offer. Keeping the current account returns once the
+  /// merge has started (it finishes in the background). Keeping the other
+  /// account switches this device to it: see [_switchAccount].
+  Future<void> confirmLinkMerge(
+    MergeOffer offer, {
+    required bool keepCurrent,
+  }) async {
+    final s = _session;
+    if (s == null || s.isChild) return;
+    // Keeping the other account revokes this session in the same call; see
+    // [SessionGuard.expectLoss].
+    if (!keepCurrent) SessionGuard.instance.expectLoss();
+    final AuthResult? res;
+    try {
+      res = await _api.confirmLinkMerge(
+        userId: s.userId,
+        offerId: offer.offerId,
+        keepCurrent: keepCurrent,
+      );
+    } catch (_) {
+      if (!keepCurrent) SessionGuard.instance.cancelExpectedLoss();
+      rethrow;
+    }
+    if (res != null) await _switchAccount(res);
+  }
+
+  /// Best effort; the offer expires by itself.
+  Future<void> dismissLinkMerge(MergeOffer offer) async {
+    final s = _session;
+    if (s == null) return;
+    try {
+      await _api.dismissLinkMerge(userId: s.userId, offerId: offer.offerId);
+    } catch (e) {
+      debugPrint('[auth] dismissLinkMerge failed: $e');
+    }
+  }
+
+  /// Handle on the app's teardown/attach after an auth change, which
+  /// [_switchAccount] must wait on between the two accounts. Set by the app
+  /// (`_MonkeyHubAppState`); null in tests, where there is nothing to wait on.
+  Future<void> Function()? awaitAuthTransition;
+
+  /// The handle being switched to while [_switchAccount] runs, so the shell
+  /// can show the splash instead of flashing the login screen.
+  String? get switchingTo => _switchingTo;
+  String? _switchingTo;
+
+  /// Leaves the current account for [res], on this device, without a trip
+  /// through the login screen.
+  ///
+  /// Goes through "signed out" on purpose: the app's teardown (subscriptions,
+  /// calls, push row, media caches) is the one tested way to leave an account,
+  /// and attaching the next one before it finished would interleave the two.
+  /// The server already revoked the old session, so there is no `auth:logout`.
+  Future<void> _switchAccount(AuthResult res) async {
+    final leaving = _session;
+    _switchingTo = res.username;
+    try {
+      if (leaving != null) {
+        try {
+          await CacheStore.instance.clearFor(leaving.userId);
+        } catch (e) {
+          debugPrint('[auth] switch: clearing the cache failed: $e');
+        }
+      }
+      try {
+        await SessionStore.instance.clearSession().timeout(_localSignOutTimeout);
+      } catch (e) {
+        debugPrint('[auth] switch: clearing the stored session failed: $e');
+      }
+      unawaited(PushManager.instance.clearPushInbox());
+      _session = null;
+      _needsPhraseRotation = false;
+      _pendingRotationPassword = null;
+      notifyListeners();
+      try {
+        await awaitAuthTransition?.call().timeout(const Duration(seconds: 20));
+      } catch (e) {
+        debugPrint('[auth] switch: teardown did not settle: $e');
+      }
+      await _adoptSession(res);
+    } finally {
+      _switchingTo = null;
+      notifyListeners();
+    }
   }
 
   Future<void> unlinkSocialIdentity({

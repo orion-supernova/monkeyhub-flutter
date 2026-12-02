@@ -3146,30 +3146,6 @@
   "@bananasErrGeneric": {
     "description": "Generic banana error."
   },
-  "bananasBundleAnimals": "All animal fighters",
-  "@bananasBundleAnimals": {
-    "description": "Name of the animal fighters bundle."
-  },
-  "bananasBundleLegends": "All legend fighters",
-  "@bananasBundleLegends": {
-    "description": "Name of the legend fighters bundle."
-  },
-  "bananasBundleStages": "All stages",
-  "@bananasBundleStages": {
-    "description": "Name of the stages bundle."
-  },
-  "bananasBundleLooks": "All looks",
-  "@bananasBundleLooks": {
-    "description": "Name of the looks bundle."
-  },
-  "bananasBundleFist": "The whole Jungle Fist pack",
-  "@bananasBundleFist": {
-    "description": "Name of the all-in Jungle Fist bundle."
-  },
-  "bananasBundleGamenight": "The game night pack",
-  "@bananasBundleGamenight": {
-    "description": "Name of the chat games bundle."
-  },
   "bananasItemFallback": "an unlock",
   "@bananasItemFallback": {
     "description": "Fallback when an item id is not known to this app version."
@@ -20547,5 +20523,166 @@
   "bananasShopTryOn": "Try them on",
   "@bananasShopTryOn": {
     "description": "Banana Shop, Jungle Fist section: button that opens a live preview page where fighters, stages and looks can be tried before unlocking."
+  },
+  "accountMergeTitle": "Merge accounts",
+  "@accountMergeTitle": {
+    "description": "Large title of the page offered when an Apple/Google sign-in being linked already belongs to another MonkeyHub account."
+  },
+  "accountMergeSubtitle": "This {provider} sign-in already belongs to @{username}. Make them one account?",
+  "@accountMergeSubtitle": {
+    "description": "Under the merge page title. provider is Apple or Google; username is the other MonkeyHub account's handle (no @, the string adds it).",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMergeKeepHeader": "Keep which account?",
+  "@accountMergeKeepHeader": {
+    "description": "Section header above the two account cards on the merge page; the person picks the one to keep."
+  },
+  "accountMergeSignedInHere": "Signed in here",
+  "@accountMergeSignedInHere": {
+    "description": "Small tag on the merge page's card for the account this device is signed in to."
+  },
+  "accountMergeSince": "Since {date}",
+  "@accountMergeSince": {
+    "description": "On a merge page account card: when the account was created. date is a localized month and year, e.g. 'Sep 2026'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMergeChats": "{count, plural, =0{No chats} one{1 chat} other{{count} chats}}",
+  "@accountMergeChats": {
+    "description": "On a merge page account card: how many chats the account is in.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountMergeChatsCapped": "{count}+ chats",
+  "@accountMergeChatsCapped": {
+    "description": "On a merge page account card when the chat count is above the cap; count is the cap (200), shown as '200+ chats'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountMergeFriends": "{count, plural, =0{No friends yet} one{1 friend} other{{count} friends}}",
+  "@accountMergeFriends": {
+    "description": "On a merge page account card: how many friends the account has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountMergeFriendsCapped": "{count}+ friends",
+  "@accountMergeFriendsCapped": {
+    "description": "On a merge page account card when the friend count is above the cap; count is the cap (200), shown as '200+ friends'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountMergeWhatMoves": "Everything moves to the account you keep: chats, friends, photos, moments, game records, bananas and sign-ins. Then the other account is deleted.",
+  "@accountMergeWhatMoves": {
+    "description": "Note on the merge page explaining what happens."
+  },
+  "accountMergeKeptKeeps": "The kept account keeps its username and password. Two chats with the same person become one.",
+  "@accountMergeKeptKeeps": {
+    "description": "Second note on the merge page: what the kept account keeps, and that duplicate chats fold."
+  },
+  "accountMergeAction": "Keep @{username} and merge",
+  "@accountMergeAction": {
+    "description": "Merge page main button; username is the account picked to keep (no @, the string adds it).",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMergeKeepSemantic": "Keep @{username}",
+  "@accountMergeKeepSemantic": {
+    "description": "Screen-reader label for an account card on the merge page; username has no @.",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMergeConfirmHeadline": "Delete @{username}?",
+  "@accountMergeConfirmHeadline": {
+    "description": "Headline of the final confirmation before a merge; username is the account that will be deleted (no @).",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMergeConfirmBodyStay": "Everything in @{from} moves to @{to} first, then @{from} is deleted.",
+  "@accountMergeConfirmBodyStay": {
+    "description": "Body of the final merge confirmation when this device keeps its account. from is deleted, to is kept (handles, no @).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMergeConfirmBodySwitch": "Everything in @{from} moves to @{to} first, then @{from} is deleted. This device switches to @{to}.",
+  "@accountMergeConfirmBodySwitch": {
+    "description": "Body of the final merge confirmation when the person keeps the OTHER account, so this device switches to it. from is deleted, to is kept (handles, no @).",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMergeConfirmAction": "Merge",
+  "@accountMergeConfirmAction": {
+    "description": "Confirm button of the final merge confirmation."
+  },
+  "accountMergeStartedToast": "Merging @{username} into this account. Chats and friends arrive over the next minute.",
+  "@accountMergeStartedToast": {
+    "description": "Toast after a merge into this account started; username is the account being merged in (no @).",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "authErrorMergeOfferGone": "That merge offer expired. Link the account again to merge.",
+  "@authErrorMergeOfferGone": {
+    "description": "Shown when MERGE_OFFER_GONE comes back: the merge offer expired or was already used."
+  },
+  "authErrorSocialProofMismatch": "That isn't the Apple or Google account this account signs in with.",
+  "@authErrorSocialProofMismatch": {
+    "description": "Shown when SOCIAL_PROOF_MISMATCH comes back: the re-confirm sign-in is not one this account uses."
+  },
+  "authErrorMergeRefused": "These two accounts can't be merged.",
+  "@authErrorMergeRefused": {
+    "description": "Shown when MERGE_REFUSED comes back: one of the accounts can no longer be merged (suspended, deleted, supervised)."
+  },
+  "linkedAccountsProofTitle": "Confirm it's you",
+  "@linkedAccountsProofTitle": {
+    "description": "Title of the sheet asking a password-less account to sign in again with a provider it already uses, before linking another."
+  },
+  "linkedAccountsProofSubtitle": "Sign in again with the account you use here, so nobody else can add a sign-in to it.",
+  "@linkedAccountsProofSubtitle": {
+    "description": "Under linkedAccountsProofTitle: why the extra sign-in is asked."
   }
 }

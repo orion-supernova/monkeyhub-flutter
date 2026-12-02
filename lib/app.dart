@@ -649,6 +649,9 @@ class _MonkeyHubAppState extends State<MonkeyHubApp>
       return true;
     });
     _auth.addListener(_onAuthChange);
+    // An in-place account switch (a merge that keeps the other account) waits
+    // for the old account's teardown before the new one attaches.
+    _auth.awaitAuthTransition = () async => await _authTransition;
     // Every appearance change lands in SettingsStore — the settings screen,
     // the first-launch picker, a keychain that became readable late — and this
     // is the one place that turns it into the theme on screen.
@@ -3433,6 +3436,9 @@ class _AppHomeState extends State<_AppHome> {
     }
     final theme = widget.themeController.theme;
     final signedIn = widget.auth.isSignedIn;
+    // Between two accounts (a merge that kept the other one): the splash, not
+    // a flash of the login screen.
+    if (!signedIn && widget.auth.switchingTo != null) return const _Splash();
     if (signedIn) {
       return HomeShell(
         key: ValueKey('home_${theme.id}'),

@@ -2707,24 +2707,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasErrGeneric => 'Olmadı. Tekrar dene.';
 
   @override
-  String get bananasBundleAnimals => 'Hayvan Dövüşçüler';
-
-  @override
-  String get bananasBundleLegends => 'Efsane Dövüşçüler';
-
-  @override
-  String get bananasBundleStages => 'Tüm Sahneler';
-
-  @override
-  String get bananasBundleLooks => 'İki Görünüm Birden';
-
-  @override
-  String get bananasBundleFist => 'Jungle Fist Tam Paket';
-
-  @override
-  String get bananasBundleGamenight => 'Oyun Gecesi Paketi';
-
-  @override
   String get bananasItemFallback => 'bir içerik';
 
   @override
@@ -17007,6 +16989,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get bananasGroupBundles => 'Setler';
 
   @override
+  String get bananasBundleAnimals => 'Hayvan Dövüşçüler';
+
+  @override
+  String get bananasBundleLegends => 'Efsane Dövüşçüler';
+
+  @override
+  String get bananasBundleStages => 'Tüm Sahneler';
+
+  @override
+  String get bananasBundleLooks => 'İki Görünüm Birden';
+
+  @override
+  String get bananasBundleFist => 'Jungle Fist Tam Paket';
+
+  @override
+  String get bananasBundleGamenight => 'Oyun Gecesi Paketi';
+
+  @override
   String get bananasStageTemple => 'Tapınak';
 
   @override
@@ -17447,4 +17447,114 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => 'Dene ve gör';
+
+  @override
+  String get accountMergeTitle => 'Hesapları birleştir';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return 'Bu $provider girişi zaten @$username hesabına ait. İkisini tek hesap yapalım mı?';
+  }
+
+  @override
+  String get accountMergeKeepHeader => 'Hangi hesap kalsın?';
+
+  @override
+  String get accountMergeSignedInHere => 'Bu cihazda açık';
+
+  @override
+  String accountMergeSince(String date) {
+    return '$date tarihinden beri';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sohbet',
+      zero: 'Sohbet yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '$count+ sohbet';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count arkadaş',
+      zero: 'Henüz arkadaş yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '$count+ arkadaş';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      'Her şey tuttuğun hesaba taşınır: sohbetler, arkadaşlar, fotoğraflar, anlar, oyun rekorları, muzlar ve giriş yöntemleri. Sonra diğer hesap silinir.';
+
+  @override
+  String get accountMergeKeptKeeps =>
+      'Kalan hesap kullanıcı adını ve şifresini korur. Aynı kişiyle olan iki sohbet tek sohbet olur.';
+
+  @override
+  String accountMergeAction(String username) {
+    return '@$username kalsın ve birleştir';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return '@$username kalsın';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return '@$username silinsin mi?';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return '@$from içindeki her şey önce @$to hesabına taşınır, sonra @$from silinir.';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return '@$from içindeki her şey önce @$to hesabına taşınır, sonra @$from silinir. Bu cihaz @$to hesabına geçer.';
+  }
+
+  @override
+  String get accountMergeConfirmAction => 'Birleştir';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return '@$username bu hesaba birleştiriliyor. Sohbetler ve arkadaşlar bir dakika içinde gelir.';
+  }
+
+  @override
+  String get authErrorMergeOfferGone =>
+      'Bu birleştirme teklifinin süresi doldu. Birleştirmek için hesabı yeniden bağla.';
+
+  @override
+  String get authErrorSocialProofMismatch =>
+      'Bu hesabın giriş yaptığı Apple veya Google hesabı bu değil.';
+
+  @override
+  String get authErrorMergeRefused => 'Bu iki hesap birleştirilemez.';
+
+  @override
+  String get linkedAccountsProofTitle => 'Sen olduğunu doğrula';
+
+  @override
+  String get linkedAccountsProofSubtitle =>
+      'Başkası bu hesaba giriş yöntemi ekleyemesin diye burada kullandığın hesapla yeniden giriş yap.';
 }

@@ -2710,24 +2710,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bananasErrGeneric => 'That didn’t work. Try again.';
 
   @override
-  String get bananasBundleAnimals => 'Animal fighters';
-
-  @override
-  String get bananasBundleLegends => 'Legend fighters';
-
-  @override
-  String get bananasBundleStages => 'All stages';
-
-  @override
-  String get bananasBundleLooks => 'Both looks';
-
-  @override
-  String get bananasBundleFist => 'Jungle Fist, complete';
-
-  @override
-  String get bananasBundleGamenight => 'Game night';
-
-  @override
   String get bananasItemFallback => 'an unlock';
 
   @override
@@ -17080,6 +17062,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bananasGroupBundles => 'Bundles';
 
   @override
+  String get bananasBundleAnimals => 'Animal fighters';
+
+  @override
+  String get bananasBundleLegends => 'Legend fighters';
+
+  @override
+  String get bananasBundleStages => 'All stages';
+
+  @override
+  String get bananasBundleLooks => 'Both looks';
+
+  @override
+  String get bananasBundleFist => 'Jungle Fist, complete';
+
+  @override
+  String get bananasBundleGamenight => 'Game night';
+
+  @override
   String get bananasStageTemple => 'Temple';
 
   @override
@@ -17519,4 +17519,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bananasShopTryOn => 'Try them on';
+
+  @override
+  String get accountMergeTitle => 'Merge accounts';
+
+  @override
+  String accountMergeSubtitle(String provider, String username) {
+    return 'This $provider sign-in already belongs to @$username. Make them one account?';
+  }
+
+  @override
+  String get accountMergeKeepHeader => 'Keep which account?';
+
+  @override
+  String get accountMergeSignedInHere => 'Signed in here';
+
+  @override
+  String accountMergeSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String accountMergeChats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chats',
+      one: '1 chat',
+      zero: 'No chats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeChatsCapped(int count) {
+    return '$count+ chats';
+  }
+
+  @override
+  String accountMergeFriends(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends',
+      one: '1 friend',
+      zero: 'No friends yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String accountMergeFriendsCapped(int count) {
+    return '$count+ friends';
+  }
+
+  @override
+  String get accountMergeWhatMoves =>
+      'Everything moves to the account you keep: chats, friends, photos, moments, game records, bananas and sign-ins. Then the other account is deleted.';
+
+  @override
+  String get accountMergeKeptKeeps =>
+      'The kept account keeps its username and password. Two chats with the same person become one.';
+
+  @override
+  String accountMergeAction(String username) {
+    return 'Keep @$username and merge';
+  }
+
+  @override
+  String accountMergeKeepSemantic(String username) {
+    return 'Keep @$username';
+  }
+
+  @override
+  String accountMergeConfirmHeadline(String username) {
+    return 'Delete @$username?';
+  }
+
+  @override
+  String accountMergeConfirmBodyStay(String from, String to) {
+    return 'Everything in @$from moves to @$to first, then @$from is deleted.';
+  }
+
+  @override
+  String accountMergeConfirmBodySwitch(String from, String to) {
+    return 'Everything in @$from moves to @$to first, then @$from is deleted. This device switches to @$to.';
+  }
+
+  @override
+  String get accountMergeConfirmAction => 'Merge';
+
+  @override
+  String accountMergeStartedToast(String username) {
+    return 'Merging @$username into this account. Chats and friends arrive over the next minute.';
+  }
+
+  @override
+  String get authErrorMergeOfferGone =>
+      'That merge offer expired. Link the account again to merge.';
+
+  @override
+  String get authErrorSocialProofMismatch =>
+      'That isn\'t the Apple or Google account this account signs in with.';
+
+  @override
+  String get authErrorMergeRefused => 'These two accounts can\'t be merged.';
+
+  @override
+  String get linkedAccountsProofTitle => 'Confirm it\'s you';
+
+  @override
+  String get linkedAccountsProofSubtitle =>
+      'Sign in again with the account you use here, so nobody else can add a sign-in to it.';
 }
