@@ -33,6 +33,11 @@ export interface StepResult {
   done: boolean;
   /** Where to resume when not done; `null`/absent for steps that re-query. */
   cursor?: string | null;
+  /**
+   * Go back to the plan's first step (with `done: false`). Only a merge's last
+   * step uses it: a pass that still found rows to fix runs the plan again.
+   */
+  restart?: boolean;
 }
 
 export interface Step {
@@ -76,6 +81,13 @@ export const tuning = {
 export class Budget {
   reads = 0;
   writes = 0;
+  /**
+   * Rows a merge step found still pointing at the old id and repaired, and the
+   * rule keys they were under (first 20). A merge pass that ends with zero
+   * fixes proves nothing is left (`accountMergeCore`); deletes never use it.
+   */
+  fixes = 0;
+  fixedKeys: string[] = [];
   readonly maxReads: number;
   readonly maxWrites: number;
 
@@ -90,6 +102,11 @@ export class Budget {
 
   write(n = 1): void {
     this.writes += n;
+  }
+
+  fix(key: string): void {
+    this.fixes++;
+    if (this.fixedKeys.length < 20 && !this.fixedKeys.includes(key)) this.fixedKeys.push(key);
   }
 
   spent(): boolean {

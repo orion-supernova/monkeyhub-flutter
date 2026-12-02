@@ -8,6 +8,9 @@
  * @module
  */
 
+import type * as accountMerge from "../accountMerge.js";
+import type * as accountMergeCore from "../accountMergeCore.js";
+import type * as accountMergeRules from "../accountMergeRules.js";
 import type * as adSsv from "../adSsv.js";
 import type * as age from "../age.js";
 import type * as ageCore from "../ageCore.js";
@@ -183,6 +186,9 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  accountMerge: typeof accountMerge;
+  accountMergeCore: typeof accountMergeCore;
+  accountMergeRules: typeof accountMergeRules;
   adSsv: typeof adSsv;
   age: typeof age;
   ageCore: typeof ageCore;

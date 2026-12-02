@@ -103,10 +103,17 @@ export const stepInner = internalMutation({
     const startIdx = idx;
     const startCursor = cursor;
     let finished = plan.length === 0;
+    let restarted = false;
     while (!finished) {
       const s = plan[idx];
       await testHooks.beforeStep?.(ctx, job, s, b);
       const r = await s.run(ctx, { ...job, stepId: s.id, cursor }, b);
+      if (r.restart) {
+        idx = 0;
+        cursor = null;
+        restarted = true;
+        break;
+      }
       if (!r.done) {
         cursor = r.cursor ?? null;
         break;
@@ -117,6 +124,10 @@ export const stepInner = internalMutation({
       else if (b.spent()) break;
     }
 
+    // A step that ended the job itself (a merge that stays dirty marks it
+    // `failed` with its reason) owns the row from here.
+    if ((await ctx.db.get(jobId))?.state !== "running") return;
+
     const now = Date.now();
     // Real progress: a step finished, a cursor moved, or something was written.
     // A slice that did none of that (a shrunk budget too small to get anywhere,
@@ -124,8 +135,18 @@ export const stepInner = internalMutation({
     // failure count, or a job could alternate between failing and idling for
     // ever; it counts as a failed attempt instead.
     const progressed =
-      finished || idx !== startIdx || cursor !== startCursor || b.writes > 0;
+      finished || restarted || idx !== startIdx || cursor !== startCursor || b.writes > 0;
+    // Merge passes: what this slice repaired, summed per pass on the job's
+    // args (read by the merge's last step; see `accountMergeCore`).
+    // Re-read: a merge step may have written the job's args in this slice.
+    let args = b.fixes > 0 ? (await ctx.db.get(jobId))?.args : job.args;
+    if (b.fixes > 0) {
+      const keys: string[] = args?.passKeys ?? [];
+      for (const k of b.fixedKeys) if (keys.length < 20 && !keys.includes(k)) keys.push(k);
+      args = { ...(args ?? {}), passFixes: (args?.passFixes ?? 0) + b.fixes, passKeys: keys };
+    }
     const patch = {
+      ...(args !== job.args ? { args } : {}),
       stepId: finished ? (plan[plan.length - 1]?.id ?? "") : plan[idx].id,
       cursor,
       lastProgressAt: now,

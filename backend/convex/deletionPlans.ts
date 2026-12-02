@@ -28,6 +28,7 @@ import { messageSteps } from "./deletionSteps/messageSteps";
 import { momentSteps } from "./deletionSteps/momentSteps";
 import { roomSteps } from "./deletionSteps/roomSteps";
 import { userSteps } from "./deletionSteps/userSteps";
+import { mergeSteps } from "./accountMergeCore";
 import type { MutationCtx } from "./_generated/server";
 
 /** The table whose rows a kind's `targetId` names; null for kinds with none. */
@@ -38,6 +39,8 @@ export const KIND_TABLE: Record<DeletionKind, string | null> = {
   moment: "moments",
   match: "matches",
   comment: "momentComments",
+  // A merge re-points instead of deleting: no generic delete steps.
+  mergeUser: null,
 };
 
 export const CUSTOM_STEPS: Record<DeletionKind, Step[]> = {
@@ -47,6 +50,7 @@ export const CUSTOM_STEPS: Record<DeletionKind, Step[]> = {
   moment: momentSteps,
   match: matchSteps,
   comment: commentSteps,
+  mergeUser: mergeSteps,
 };
 
 export const GENERIC_TIER = 50;

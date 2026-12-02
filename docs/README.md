@@ -24,6 +24,7 @@ copy a rule into a second doc; link to its owner instead.
 | `design/age-check.md` | Age check: 9+ with family accounts for 9 to 12, own account at 13, the age sheet, restriction, staff reset/lower, cost table. |
 | `design/e2ee.html` | End-to-end encryption: protocol (MLS), data model, push decrypt, media, history, phases, cost table. |
 | `design/friend-requests.md` | Friend requests: approve, ignore, decline/delete, what the sender sees, the Ignored list, cost table. |
+| `design/account-merge.md` | Account merge: rules for every user/room reference, the coverage tests, DM folds, bananas, verify-before-delete, staff and in-app flows, cost table. |
 | `fighting-game/` | Jungle Fist plan and its style and roster labs. |
 | `store/app-store-keywords.html` | App Store keywords for both records (MonkeyHub set on 1.3.149, legacy MonkeyChat set), per language, and the keyword experiment log. |
 | `GLASS_SPEC.md` | The Signal iOS 26 visual and motion target for sheets and glass (reference frames in `glass_reference/`). |

@@ -3731,6 +3731,9 @@ export default defineSchema({
       v.literal("moment"),
       v.literal("match"),
       v.literal("comment"),
+      // Not a delete: an account merge (`accountMergeCore`). `targetId` is
+      // the source account, `args.into` the survivor.
+      v.literal("mergeUser"),
     ),
     targetId: v.string(),
     state: v.union(
@@ -3742,9 +3745,10 @@ export default defineSchema({
     stepId: v.string(),
     cursor: v.union(v.string(), v.null()),
     // user {avatarStorageId?, suspended?}; room {avatarStorageId?, system?};
-    // message {deletedStorageIds?}; match {skipBubbles?}.
+    // message {deletedStorageIds?}; match {skipBubbles?};
+    // mergeUser {into, pass, passFixes, passKeys, rooms, folds}.
     args: v.optional(v.record(v.string(), v.any())),
-    // self | guardian | lastMember | blockDm | cutoff | owner
+    // self | guardian | lastMember | blockDm | cutoff | owner | staffMerge | linkMerge
     reason: v.optional(v.string()),
     createdAt: v.number(),
     lastProgressAt: v.number(),
