@@ -14,6 +14,7 @@ import { v } from "convex/values";
 import { MERGE_RULES } from "./accountMergeRules";
 import {
   MERGE_REFS,
+  dropUserCounters,
   filledFields,
   indexFields,
   mergeRefusal,
@@ -21,6 +22,7 @@ import {
   startUserMerge,
 } from "./accountMergeCore";
 import { internalQuery } from "./_generated/server";
+import { Budget } from "./deletionCore";
 import { internalMutation } from "./dbHooks";
 
 async function byHandle(ctx: any, username: string) {
@@ -118,5 +120,24 @@ export const staffMerge = internalMutation({
     const from = await byHandle(ctx, source);
     const to = await byHandle(ctx, survivor);
     return await startUserMerge(ctx, from._id, to._id, "staffMerge");
+  },
+});
+
+/**
+ * Repair for a merge that finished before the `counters` step existed (the
+ * first production merge, 2026-12-02): deletes a gone account's throttle
+ * windows and failed-login counters. Refuses a live account.
+ *
+ *   npx convex run accountMerge:dropCounters '{"userId":"<source id>"}'
+ */
+export const dropCounters = internalMutation({
+  args: { userId: v.string() },
+  returns: v.number(),
+  handler: async (ctx, { userId }) => {
+    const id = ctx.db.normalizeId("users", userId);
+    if (id && (await ctx.db.get(id))) throw new Error("ACCOUNT_STILL_EXISTS");
+    let dropped = 0;
+    await dropUserCounters(ctx, userId, new Budget(), () => dropped++);
+    return dropped;
   },
 });

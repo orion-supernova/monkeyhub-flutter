@@ -229,12 +229,40 @@ export const MERGE_RULES: Record<string, MergeRule> = {
  */
 export const STRING_ID_FIELDS: Record<
   string,
-  { holds: "user" | "room" | "userOrRoom" | "notAnId" | "history"; handledBy?: string }
+  {
+    holds: "user" | "room" | "userOrRoom" | "userKeyed" | "notAnId" | "history" | "secret";
+    handledBy?: string;
+  }
 > = {
   "rooms.name": { holds: "userOrRoom", handledBy: "collect" },
   "fileRefs.holderId": { holds: "userOrRoom", handledBy: "fileRefs" },
   "reports.targetId": { holds: "userOrRoom", handledBy: "reports" },
   "deletions.targetId": { holds: "history" },
+  // `<scope>:<userId>…` counters: the merge's `counters` step deletes the
+  // source's; the rest are swept within a day (gcRateBuckets / gcAuthAttempts).
+  "rateBuckets.key": { holds: "userKeyed", handledBy: "counters" },
+  "authAttempts.key": { holds: "userKeyed", handledBy: "counters" },
+  "integrityCounts.counts[].key": { holds: "notAnId" },
+  "bannedIdentities.hash": { holds: "secret" },
+  "continueKeys.keyHash": { holds: "secret" },
+  "deviceLoginRequests.codeHash": { holds: "secret" },
+  "pairingCodes.codeHash": { holds: "secret" },
+  "releaseCodes.codeHash": { holds: "secret" },
+  "rooms.passwordHash": { holds: "secret" },
+  "sessions.deviceSecretHash": { holds: "secret" },
+  "sessions.tokenHash": { holds: "secret" },
+  "users.passwordHash": { holds: "secret" },
+  "users.recoveryKeyHash": { holds: "secret" },
+  "gameChallenges.dayKey": { holds: "notAnId" },
+  "gameRecords.dayKey": { holds: "notAnId" },
+  "gameRecords.lastSolvedDayKey": { holds: "notAnId" },
+  "gameResults.dayKey": { holds: "notAnId" },
+  "gameResultYears.dayKey": { holds: "notAnId" },
+  "gameResultYears.firstSolvedDayKey": { holds: "notAnId" },
+  "gameResultYears.lastSolvedDayKey": { holds: "notAnId" },
+  "moments.dayKey": { holds: "notAnId" },
+  "puzzleResults.dayKey": { holds: "notAnId" },
+  "users.lastNudgedDayKey": { holds: "notAnId" },
   "deletions.stepId": { holds: "notAnId" },
   "calls.acceptingDeviceId": { holds: "notAnId" },
   "calls.callerDeviceId": { holds: "notAnId" },
@@ -263,5 +291,9 @@ export const STRING_ID_FIELDS: Record<
   "userPushState.devices[].deviceRowId": { holds: "notAnId" },
 };
 
-/** The name pattern `STRING_ID_FIELDS` must cover. */
-export const STRING_ID_PATTERN = /(Id|Ids)$/;
+/**
+ * The name pattern `STRING_ID_FIELDS` must cover: ids, and keys/hashes, since
+ * a key may embed an id (`rateBuckets.key` = `presence:<userId>`; found after
+ * the first production merge, 2026-12-02, which the `Id$` pattern missed).
+ */
+export const STRING_ID_PATTERN = /(Id|Ids|^key|Key|^hash|Hash)$/;

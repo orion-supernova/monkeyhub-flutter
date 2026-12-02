@@ -22,9 +22,15 @@ mechanisms make that hold for fields that do not exist yet:
 2. **Ids hidden in strings are registered.** `schemaRefs` cannot see an id
    inside a string: DM room names (`dm:regular:<a>:<b>`, `dm:secret:…`, legacy
    `dm:<a>:<b>`, `dm:self:<id>`), `fileRefs.holderId`, `reports.targetId`,
-   `deletions.targetId`. `STRING_ID_FIELDS` lists every string field whose name
-   ends in `Id`/`Ids`/`holderId` with a verdict (`user` / `room` / `notAnId`),
-   and the same test fails on an unlisted one.
+   `deletions.targetId`, and throttle keys (`rateBuckets.key` =
+   `presence:<userId>`, `authAttempts.key` = `login:<userId>`).
+   `STRING_ID_FIELDS` lists every string field whose name ends in `Id`/`Ids`
+   or is a key or hash (`key`, `*Key`, `hash`, `*Hash`) with a verdict (`user`
+   / `room` / `userKeyed` / `notAnId` / `secret` / `history`), and the same test
+   fails on an unlisted one. The key/hash half was added after the first
+   production merge (2026-12-02) left two `rateBuckets` rows the `Id$` pattern
+   could not see; the `counters` step now deletes them, and
+   `accountMerge:dropCounters` repaired that merge.
 3. **Verify before delete.** The last step re-probes every rule's range for the
    source id (and, for room folds, the absorbed room id). Anything found sends
    the plan back to the start (rows written by other people while the job ran);

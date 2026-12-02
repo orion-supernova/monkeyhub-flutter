@@ -78,6 +78,9 @@ async function leftovers(t: T, ids: string[]): Promise<string[]> {
           if (rewritePatch(row, [p], id, "__X__")) found.push(`${table}.${p} = ${id} (row ${row._id})`);
         }
         if (table === "rooms" && String(row.name).includes(id)) found.push(`rooms.name ${row.name}`);
+        if ((table === "rateBuckets" || table === "authAttempts") && String(row.key).includes(id)) {
+          found.push(`${table}.key ${row.key}`);
+        }
         if (table === "users" && row._id === id) found.push(`users row ${id} still exists`);
         if (table === "rooms" && row._id === id) found.push(`rooms row ${id} still exists`);
       }
@@ -150,11 +153,16 @@ describe("account merge", () => {
     const xCall = await ins(t, "callLog", { ...call, userId: x, peerId: s, direction: "in" });
     await ins(t, "reports", { targetType: "user", targetId: s, reason: "spam", createdAt: 1, reporterId: y });
     await ins(t, "sessions", { userId: s, tokenHash: "h", deviceId: "d", createdAt: 1, lastSeenAt: 1 });
+    // Throttle counters keyed by the id (missed by the first production run).
+    await ins(t, "rateBuckets", { key: `presence:${s}`, windowStart: 1, count: 1 });
+    await ins(t, "rateBuckets", { key: `reactmsg:${s}:m1`, windowStart: 1, count: 1 });
+    await ins(t, "rateBuckets", { key: `presence:${z}`, windowStart: 1, count: 1 });
+    await ins(t, "authAttempts", { key: `login:${s}`, failures: 1, windowStartedAt: 1, updatedAt: 1 });
 
     // The scanner below must be able to fail: before the merge it sees s everywhere.
     const before = await leftovers(t, [s, dmSX, selfS]);
     expect(before.length).toBeGreaterThan(30);
-    for (const path of ["callLog.peerId", "messages.mentions[].userId", "reports.targetId", "roomUserState.dmPeerId"]) {
+    for (const path of ["rateBuckets.key", "authAttempts.key", "callLog.peerId", "messages.mentions[].userId", "reports.targetId", "roomUserState.dmPeerId"]) {
       expect(before.some((f) => f.startsWith(path)), path).toBe(true);
     }
 
@@ -232,6 +240,10 @@ describe("account merge", () => {
     expect(xRow.roomId).toBe(dms[0]._id);
     expect(await all(t, "blocks")).toHaveLength(1);
     expect(await all(t, "sessions")).toHaveLength(0);
+
+    // The source's counters are gone; the survivor's own stays.
+    expect((await all(t, "rateBuckets")).map((r) => r.key)).toEqual([`presence:${z}`]);
+    expect(await all(t, "authAttempts")).toEqual([]);
 
     // The report follows the person.
     expect((await all(t, "reports"))[0].targetId).toBe(z);

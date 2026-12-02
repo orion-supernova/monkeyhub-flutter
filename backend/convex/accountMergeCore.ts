@@ -1156,6 +1156,68 @@ const reportsStep: Step = {
   },
 };
 
+/**
+ * Throttle scopes keyed `<scope>:<userId>` (or `<scope>:<userId>:<more>`) in
+ * `rateBuckets` (`rateLimit.consume` call sites). Keys where the user is NOT
+ * first (`ring:<caller>:<callee>`, `freqpair:<a>:<b>` seen from b,
+ * `invitepair:<room>:<invitee>`) are left to `gcRateBuckets`, which drops any
+ * window idle for a day: a counter, never data.
+ */
+export const USER_KEY_SCOPES = [
+  "callq", "callfav", "ring", "ringh", "ice", "chatfolder", "upload", "freq", "freqpair",
+  "gcallh", "gcallr", "edit", "read", "presence", "report", "react", "reactmsg", "invite",
+  "roomcreate",
+];
+
+/**
+ * Deletes `userId`'s throttle windows and failed-login counters, up to a
+ * page per scope; calls `fix` per row. Returns false when the budget ran out.
+ */
+export async function dropUserCounters(
+  ctx: MutationCtx,
+  userId: string,
+  b: Budget,
+  fix: (key: string) => void,
+): Promise<boolean> {
+  for (const key of [`login:${userId}`, `recovery:${userId}`]) {
+    const rows = await ctx.db
+      .query("authAttempts")
+      .withIndex("by_key", (q) => q.eq("key", key))
+      .take(10);
+    b.read(rows.length + 1);
+    for (const r of rows) {
+      await ctx.db.delete(r._id);
+      b.write();
+      fix("authAttempts.key");
+    }
+  }
+  for (const scope of USER_KEY_SCOPES) {
+    if (b.spent()) return false;
+    const prefix = `${scope}:${userId}`;
+    const rows = await ctx.db
+      .query("rateBuckets")
+      .withIndex("by_key", (q) => q.gte("key", prefix).lt("key", `${prefix}\uffff`))
+      .take(200);
+    b.read(rows.length + 1);
+    for (const r of rows) {
+      await ctx.db.delete(r._id);
+      b.write();
+      fix("rateBuckets.key");
+    }
+  }
+  return true;
+}
+
+const countersStep: Step = {
+  id: "counters",
+  tier: 48,
+  /** The source's throttle windows and failed-login counters go. */
+  async run(ctx, job, b) {
+    const done = await dropUserCounters(ctx, job.targetId, b, (k) => b.fix(k));
+    return { done };
+  },
+};
+
 // ── Finish ──────────────────────────────────────────────────────────────────
 
 /** Fold bookkeeping once nothing points at the absorbed room any more. */
@@ -1239,6 +1301,7 @@ function buildMergeSteps(): Step[] {
     identitiesStep,
     fileRefsStep,
     reportsStep,
+    countersStep,
     finishStep,
   ];
   for (const [key, rule] of Object.entries(MERGE_RULES)) {
@@ -1253,7 +1316,7 @@ function buildMergeSteps(): Step[] {
 export const mergeSteps: Step[] = buildMergeSteps();
 
 /** Custom step ids `MERGE_RULES` may name (`custom.step`), checked by the test. */
-export const CUSTOM_MERGE_STEPS = new Set(["folders", "identities", "fileRefs", "reports", "foldMessages"]);
+export const CUSTOM_MERGE_STEPS = new Set(["folders", "identities", "fileRefs", "reports", "foldMessages", "counters"]);
 /** Walk names that have a step, checked by the test. */
 export const WALK_STEPS = new Set<WalkName>(["rooms", "callPeers", "family", "momentThreads", "folders"]);
 
