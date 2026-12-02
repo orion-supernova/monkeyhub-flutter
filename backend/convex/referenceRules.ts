@@ -302,6 +302,8 @@ export const REFERENCE_RULES: Record<string, ReferenceRule> = {
   "scheduledMessages.roomId": { rule: "cascade", index: "by_room_user_due", why: "purgeScheduledForRoom (also on leave, via purgeScheduledForRoomUser)." },
   "scheduledMessages.userId": { rule: "cascade", index: "by_user", why: "purgeScheduledForUser (cancels the job, releases the photo)." },
   "sessions.userId": { rule: "cascade", index: "by_user", why: "A session for a deleted account must not outlive it.", today: "revoked at purge and deleted later by gcRevokedSessions (800 a day), so rows keep a dead id until then, by design" },
+  "mergeOffers.userId": { rule: "cascade", index: "by_user", why: "A pending merge offer is the account's own; it dies with it." },
+  "mergeOffers.otherUserId": { rule: "ephemeral", why: "Lives OFFER_TTL_MS (10 minutes) and is deleted by its expiry job; confirm re-checks the other account is live." },
   "socialIdentities.userId": { rule: "cascade", index: "by_user", why: "An orphan identity would sign people into a ghost account." },
   "speakerColors.roomId": { rule: "cascade", index: "by_room_subject", why: "Room plan, generic step." },
   "speakerColors.subjectId": { rule: "cascade", index: "by_subject", why: "purgeSpeakerColorsForUser / ForMember." },

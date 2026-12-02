@@ -10,6 +10,7 @@
 
 import type * as accountMerge from "../accountMerge.js";
 import type * as accountMergeCore from "../accountMergeCore.js";
+import type * as accountMergeLink from "../accountMergeLink.js";
 import type * as accountMergeRules from "../accountMergeRules.js";
 import type * as adSsv from "../adSsv.js";
 import type * as age from "../age.js";
@@ -188,6 +189,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   accountMerge: typeof accountMerge;
   accountMergeCore: typeof accountMergeCore;
+  accountMergeLink: typeof accountMergeLink;
   accountMergeRules: typeof accountMergeRules;
   adSsv: typeof adSsv;
   age: typeof age;

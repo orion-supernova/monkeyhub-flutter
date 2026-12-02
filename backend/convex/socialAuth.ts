@@ -51,6 +51,8 @@ import {
 import { isRetiredHandle } from "./retiredHandles";
 import { verifyPassword } from "./passwords";
 import { refusal } from "./rateLimit";
+import { offerMerge } from "./accountMergeLink";
+import { mergeOfferValidator } from "./accountMergeTypes";
 import { throttleSignup } from "./rateLimit";
 
 /**
@@ -68,6 +70,8 @@ export const ERR_ALREADY_LINKED = "SOCIAL_ALREADY_LINKED";
 export const ERR_LINKED_ELSEWHERE = "SOCIAL_LINKED_TO_OTHER_ACCOUNT";
 export const ERR_NOT_LINKED = "SOCIAL_NOT_LINKED";
 export const ERR_LAST_CREDENTIAL = "SOCIAL_LAST_CREDENTIAL";
+/** The re-authorisation sign-in is not one of THIS account's. */
+export const ERR_PROOF_MISMATCH = "SOCIAL_PROOF_MISMATCH";
 
 const providerValidator = v.union(v.literal("apple"), v.literal("google"));
 
@@ -384,39 +388,57 @@ export const deleteSuspendedByIdentity = internalMutation({
 /**
  * Attach a provider to an EXISTING account, from Profile.
  *
- * Password-gated for the same reason `auth.setRecoveryKey` is: without it, this
- * would be a complete account-takeover primitive — anyone who learned a `userId`
- * could bolt their own Apple ID onto that account and then sign in as it. The
- * password is the only credential available here, so the password is the gate.
+ * Gated, beyond the session, by a fresh proof that the person holding the
+ * phone owns THIS account: the password, or (for an account that signs in only
+ * with Apple/Google, whose stored password is a sentinel nobody can type) a
+ * fresh token from a provider already linked to it, the same equal-strength
+ * proof `changeUsernameWithIdentity` uses. Without a gate this would be an
+ * account-takeover primitive: whoever picked up an unlocked phone could bolt
+ * their own Apple ID onto the account and sign in as it forever.
+ *
+ * `offerMerge`: when the sign-in being linked already belongs to ANOTHER
+ * account, answer with a merge offer (`accountMergeLink.ts`) instead of
+ * `SOCIAL_LINKED_TO_OTHER_ACCOUNT`. Builds that don't send it keep the error.
  */
 export const link = action({
   args: {
     userId: v.id("users"),
-    passwordHash: v.string(),
+    passwordHash: v.optional(v.string()),
     provider: providerValidator,
     idToken: v.string(),
     rawNonce: v.optional(v.string()),
     authorizationCode: v.optional(v.string()),
+    // The re-authorisation, for accounts without a password.
+    proofProvider: v.optional(providerValidator),
+    proofIdToken: v.optional(v.string()),
+    proofRawNonce: v.optional(v.string()),
+    offerMerge: v.optional(v.boolean()),
   },
-  returns: v.null(),
-  handler: async (ctx, args) => {
+  returns: v.union(v.null(), mergeOfferValidator),
+  handler: async (ctx, args): Promise<Infer<typeof mergeOfferValidator> | null> => {
     const identity = await verifyIdToken(args.provider, args.idToken, args.rawNonce);
+    const proof =
+      args.proofProvider !== undefined && args.proofIdToken !== undefined
+        ? await verifyIdToken(args.proofProvider, args.proofIdToken, args.proofRawNonce)
+        : null;
     const appleRefreshToken = await captureAppleRefresh(
       args.provider,
       args.authorizationCode,
       identity.audience,
     );
 
-    await ctx.runMutation(internal.socialAuth.attachIdentity, {
+    return await ctx.runMutation(internal.socialAuth.attachIdentity, {
       userId: args.userId,
       passwordHash: args.passwordHash,
+      proofProvider: proof?.provider,
+      proofSubject: proof?.subject,
       provider: identity.provider,
       subject: identity.subject,
       email: identity.email,
       isPrivateRelay: identity.isPrivateRelay,
       appleRefreshToken,
+      offerMerge: args.offerMerge,
     });
-    return null;
   },
 });
 
@@ -964,14 +986,18 @@ export const attachToExistingAccount = internalMutation({
 export const attachIdentity = internalMutation({
   args: {
     userId: v.id("users"),
-    passwordHash: v.string(),
+    passwordHash: v.optional(v.string()),
+    // A verified sign-in that must already be one of this account's.
+    proofProvider: v.optional(v.string()),
+    proofSubject: v.optional(v.string()),
     provider: v.string(),
     subject: v.string(),
     email: v.optional(v.string()),
     isPrivateRelay: v.optional(v.boolean()),
     appleRefreshToken: v.optional(v.string()),
+    offerMerge: v.optional(v.boolean()),
   },
-  returns: v.null(),
+  returns: v.union(v.null(), mergeOfferValidator),
   handler: async (ctx, args) => {
     const user = await ctx.db.get(args.userId);
     if (!user) throw new Error("USER_NOT_FOUND");
@@ -983,8 +1009,23 @@ export const attachIdentity = internalMutation({
 
     const key = loginKey(user._id);
     await assertNotLocked(ctx, key);
-    if (user.passwordHash !== args.passwordHash) {
-      await noteFailure(ctx, key);
+    if (args.passwordHash !== undefined) {
+      if (user.passwordHash !== args.passwordHash) {
+        await noteFailure(ctx, key);
+        throw new Error("WRONG_PASSWORD");
+      }
+    } else if (args.proofProvider !== undefined && args.proofSubject !== undefined) {
+      const proof = await ctx.db
+        .query("socialIdentities")
+        .withIndex("by_provider_subject", (q) =>
+          q.eq("provider", args.proofProvider!).eq("subject", args.proofSubject!),
+        )
+        .first();
+      if (!proof || proof.userId !== user._id) {
+        await noteFailure(ctx, key);
+        throw new Error(ERR_PROOF_MISMATCH);
+      }
+    } else {
       throw new Error("WRONG_PASSWORD");
     }
     await clearFailures(ctx, key);
@@ -996,6 +1037,12 @@ export const attachIdentity = internalMutation({
         q.eq("provider", args.provider).eq("subject", args.subject),
       )
       .first();
+    if (existing && existing.userId !== args.userId && args.offerMerge === true) {
+      // Same person, two accounts: offer to make them one. Null when they
+      // cannot merge (child, staff, suspended), and then the error below.
+      const offer = await offerMerge(ctx, user, existing.userId, args.provider);
+      if (offer) return offer;
+    }
     if (existing) {
       // Distinguished on purpose: "you already did this" is a no-op the UI can
       // ignore, whereas "this Apple ID belongs to a different account" needs a

@@ -1003,6 +1003,45 @@ const foldersStep: Step = {
 
 // ── Custom string-id and identity steps ─────────────────────────────────────
 
+/**
+ * Moves `fromId`'s sign-ins to `toId`, one per provider: when `toId` already
+ * has that provider, `fromId`'s goes (its Apple grant revoked, since that
+ * Apple ID will never sign in to this account again). Bounded (a few rows), so
+ * `startUserMerge` runs it in the first transaction and a sign-in with the
+ * source's Apple/Google lands in the survivor from that moment; the step
+ * re-runs it as the verify pass's backstop.
+ */
+async function moveIdentities(
+  ctx: MutationCtx,
+  fromId: Id<"users">,
+  toId: Id<"users">,
+  read: (n: number) => void = () => {},
+  moved: () => void = () => {},
+) {
+  const theirs = await ctx.db
+    .query("socialIdentities")
+    .withIndex("by_user", (q) => q.eq("userId", fromId))
+    .take(20);
+  const mine = await ctx.db
+    .query("socialIdentities")
+    .withIndex("by_user", (q) => q.eq("userId", toId))
+    .take(20);
+  read(theirs.length + mine.length + 2);
+  for (const identity of theirs) {
+    moved();
+    if (mine.some((m) => m.provider === identity.provider)) {
+      if (identity.appleRefreshToken) {
+        await ctx.scheduler.runAfter(0, internal.socialAuth.revokeAppleGrant, {
+          refreshToken: identity.appleRefreshToken,
+        });
+      }
+      await ctx.db.delete(identity._id);
+    } else {
+      await ctx.db.patch(identity._id, { userId: toId });
+    }
+  }
+}
+
 const identitiesStep: Step = {
   id: "identities",
   tier: 48,
@@ -1016,29 +1055,10 @@ const identitiesStep: Step = {
     const fromId = ctx.db.normalizeId("users", job.targetId);
     const toId = ctx.db.normalizeId("users", a.into);
     if (!fromId || !toId) return { done: true };
-    const theirs = await ctx.db
-      .query("socialIdentities")
-      .withIndex("by_user", (q) => q.eq("userId", fromId))
-      .take(20);
-    const mine = await ctx.db
-      .query("socialIdentities")
-      .withIndex("by_user", (q) => q.eq("userId", toId))
-      .take(20);
-    b.read(theirs.length + mine.length + 2);
-    for (const identity of theirs) {
+    await moveIdentities(ctx, fromId, toId, (n) => b.read(n), () => {
       b.fix("socialIdentities.userId");
       b.write();
-      if (mine.some((m) => m.provider === identity.provider)) {
-        if (identity.appleRefreshToken) {
-          await ctx.scheduler.runAfter(0, internal.socialAuth.revokeAppleGrant, {
-            refreshToken: identity.appleRefreshToken,
-          });
-        }
-        await ctx.db.delete(identity._id);
-      } else {
-        await ctx.db.patch(identity._id, { userId: toId });
-      }
-    }
+    });
     return { done: true };
   },
 };
@@ -1166,7 +1186,7 @@ const reportsStep: Step = {
 export const USER_KEY_SCOPES = [
   "callq", "callfav", "ring", "ringh", "ice", "chatfolder", "upload", "freq", "freqpair",
   "gcallh", "gcallr", "edit", "read", "presence", "report", "react", "reactmsg", "invite",
-  "roomcreate",
+  "roomcreate", "mergeoffer",
 ];
 
 /**
@@ -1393,6 +1413,7 @@ export async function startUserMerge(
     .take(FIRST_TX_SESSIONS);
   for (const s of sessions) await ctx.db.patch(s._id, { revokedAt: now, revokedReason: "deleted" });
   await clearPresence(ctx, sourceId);
+  await moveIdentities(ctx, sourceId, survivorId);
 
   return await enqueueDeletion(ctx, {
     kind: "mergeUser",

@@ -149,6 +149,8 @@ export const MERGE_RULES: Record<string, MergeRule> = {
   "scheduledMessages.userId": { rule: "repoint", index: "by_user" },
   "sendBuckets.userId": { rule: "drop", index: "by_user" },
   "sessions.userId": { rule: "drop", index: "by_user" },
+  "mergeOffers.userId": { rule: "drop", index: "by_user" },
+  "mergeOffers.otherUserId": { rule: "ignore", why: "10-minute offer; confirm re-checks both accounts are live, expiry deletes it." },
   "socialIdentities.userId": { rule: "custom", step: "identities" },
   "speakerColors.subjectId": { rule: "unique", index: "by_subject", twin: "by_viewer_room_subject", resolve: "keepTo", pair: ["viewerId"] },
   "speakerColors.viewerId": { rule: "unique", index: "by_viewer_room_subject", twin: "by_viewer_room_subject", resolve: "keepTo", pair: ["subjectId"] },

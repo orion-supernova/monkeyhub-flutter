@@ -3416,6 +3416,20 @@ export default defineSchema({
     .index("by_hash", ["hash"])
     .index("by_user", ["userId"]),
 
+  // A merge the app offered after linking a sign-in that already belongs to
+  // another account (docs/design/account-merge.md, "In app"). The verified
+  // provider token was the proof of owning `otherUserId`; the offer lets
+  // `userId` confirm it, keeping either account, for OFFER_TTL_MS. One per
+  // user (a new offer replaces the old); deleted on use, on dismiss or by
+  // the expiry job scheduled with it.
+  mergeOffers: defineTable({
+    userId: v.id("users"),
+    otherUserId: v.id("users"),
+    provider: v.string(),
+    createdAt: v.number(),
+    expiresAt: v.number(),
+  }).index("by_user", ["userId"]),
+
   socialIdentities: defineTable({
     provider: v.string(), // "apple" | "google"
     subject: v.string(), // the provider's `sub` claim
