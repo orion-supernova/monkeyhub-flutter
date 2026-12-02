@@ -319,3 +319,9 @@ Fix (`cargokit/build_pod.sh`): unset `MACOSX_DEPLOYMENT_TARGET` for
 `PLATFORM_NAME=macosx`. rustc's defaults (11.0 arm64, 10.12 x86_64) are below
 the app's 12.0, which links without complaint. Revisit if the app's macOS
 deployment target ever drops below 11.0, or once rustc no longer breaks.
+
+## Android: Gradle 9 removed `Project.exec`
+
+`cargokit/gradle/plugin.gradle` runs cargo through an injected `ExecOperations`
+instead. Same commands and environment.
+It also compiles against SDK 36 (was 33): AGP 9 checks AAR metadata on libraries.

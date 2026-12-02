@@ -11,6 +11,7 @@ import '../services/link_opener.dart';
 import '../theme/motion.dart';
 import '../theme/theme_preference.dart';
 import '../theme/theme_scope.dart';
+import '../ui/foundation/caps.dart';
 import '../update/update_destination.dart' show kDownloadPageUrl;
 import '../widgets/action_buttons.dart' show SheetActionButton;
 import '../widgets/app_toast.dart';
@@ -187,6 +188,10 @@ class _BananaShopPageState extends State<BananaShopPage> with ShopBuying {
       child: Text(text, style: theme.body.copyWith(color: theme.inkSoft)),
     );
     if (wallet.childAccount) return [note(l10n.bananasShopChild)];
+    // A phone whose store is not set up yet: never send it to "the phone app".
+    if (!_store.available && Caps.nativeMobile) {
+      return [note(l10n.bananasShopNoPacks)];
+    }
     if (!_store.available) {
       return [
         note(l10n.bananasShopAppOnly),

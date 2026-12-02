@@ -63,6 +63,12 @@ val mapsApiKey: String = (
         ?: ""
     ).trim()
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 android {
     // Note: Android applicationId disallows '-' in package segments,
     // so we drop the hyphen from v02's iOS bundle id (com.walhallaa.chatTest-20241220)
@@ -78,9 +84,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
 
     defaultConfig {
         applicationId = "com.walhallaa.chattest20241220"
