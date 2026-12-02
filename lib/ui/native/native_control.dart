@@ -1256,6 +1256,8 @@ final Map<IconData, String> _symbols = {
   CupertinoIcons.chat_bubble: 'bubble',
   CupertinoIcons.doc_on_doc: 'doc.on.doc',
   CupertinoIcons.star_fill: 'star.fill',
+  CupertinoIcons.tag_fill: 'tag.fill',
+  CupertinoIcons.gift: 'gift',
   CupertinoIcons.star_slash_fill: 'star.slash.fill',
   CupertinoIcons.arrow_down_left: 'arrow.down.left',
   CupertinoIcons.arrow_up_right: 'arrow.up.right',
